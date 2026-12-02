@@ -21,8 +21,8 @@ function side(){
   const dl=A.filter(a=>a.deadline&&live(a)).sort((x,y)=>x.deadline<y.deadline?-1:1);
   const dday=d=>{const n=Math.round((new Date(d)-new Date(today()))/864e5);return n===0?"오늘":"D-"+n};
   return `<aside class="side">
-  ${dl.length?`<section><div class="box-h">마감 임박</div><ul class="dl">${dl.map(a=>`<li><b>${dday(a.deadline)}</b><a class="t" href="#a-${a.id}">${esc(a.deadlineLabel||a.title)}<small>${fmt(a.deadline)}까지</small></a></li>`).join("")}</ul></section>`:""}
-  <section><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
+  ${dl.length?`<section class="sec-dl"><div class="box-h">마감 임박</div><ul class="dl">${dl.map(a=>`<li><b>${dday(a.deadline)}</b><a class="t" href="#a-${a.id}">${esc(a.deadlineLabel||a.title)}<small>${fmt(a.deadline)}까지</small></a></li>`).join("")}</ul></section>`:""}
+  <section class="sec-latest"><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
   <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253</p><a class="btn solid" href="#report">제보 방법 보기</a></section>
   </aside>`;
 }
@@ -115,6 +115,7 @@ function route(){
   else html=home();
   view.innerHTML=html;
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`+Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")+Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("");
+  document.querySelectorAll(".tabbar a").forEach(x=>x.classList.toggle("on",x.dataset.t===(on||h)));
   window.scrollTo(0,0);
 }
 const d=new Date();

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KAF뉴스</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,6 +205,73 @@ footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
 .dl-on{color:var(--accent);font-weight:700}.dl-off{color:var(--sub);font-weight:700}
 @media (max-width:1020px){.vod-g.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:680px){.vod-g{grid-template-columns:repeat(2,minmax(0,1fr))}.voice{padding:20px 16px 24px}.vlink{grid-template-columns:120px minmax(0,1fr)}}
+
+.tabbar{display:none}
+@media (max-width:680px){
+  body{font-size:16px;padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  .draft{font-size:12px;padding:5px 0}
+  .util nav{display:none}
+  .util .wrap{padding-top:6px;padding-bottom:6px;font-size:12px}
+  .mast .wrap{grid-template-columns:auto 1fr;justify-items:start;padding-top:12px;padding-bottom:10px;gap:10px}
+  .logo-box{text-align:left}
+  .logo{font-size:32px}
+  .logo-sub{font-size:8px;letter-spacing:.2em;margin-top:4px}
+  .mast .acts{justify-content:flex-end;justify-self:end}
+  .mast .acts .btn{padding:7px 11px;font-size:13px}
+  .mast .acts .btn:first-child{display:none}
+  .gnb a{font-size:15px;padding:11px 12px}
+  .tick .wrap{font-size:14px;padding-top:8px;padding-bottom:8px;gap:10px}
+  main{padding:0 0 32px}
+  .top{display:flex;flex-direction:column;gap:0;border-bottom:0;padding-bottom:0}
+  .hero{order:1}
+  .hero>a .ph{margin:0 -16px;width:calc(100% + 32px)}
+  .hero h2{font-size:24px;margin:14px 0 8px}
+  .hero p{font-size:15px}
+  .hero .subs{grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:16px}
+  .subs h3{font-size:15px;margin-top:8px}
+  .side{display:contents}
+  .sec-dl{order:2;margin-top:22px;background:var(--wash);padding:4px 14px 6px;border-top:3px solid var(--accent)}
+  .sec-dl .box-h{border-top:0}
+  .sec-latest{display:none}
+  .heads{order:3;margin-top:22px;border-top:2px solid var(--ink)}
+  .heads a,.heads a:first-child{padding:14px 0}
+  .heads h3{font-size:18px}
+  .tip{order:9;margin:26px 0 0;border:1px solid var(--line);padding:0 14px 16px}
+  .secs{gap:30px;padding:30px 0 28px}
+  .sec .lead{display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px;align-items:start}
+  .sec .lead h3{font-size:17px;margin:0;grid-column:2}
+  .sec .lead .ph{grid-row:1/3}
+  .sec .lead .meta{display:none}
+  .sec li{padding:12px 0 12px 12px;font-size:16px}
+  .sec li::before{top:22px}
+  .voice{margin:0 -16px 0;padding:22px 16px 24px}
+  .voice .sec-h h2{font-size:22px}
+  .voice-lead{font-size:15px}
+  .vod{padding:24px 0 26px}
+  .vod-g,.vod-g.six{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  .vod-g::-webkit-scrollbar{display:none}
+  .vod-g>a{flex:0 0 64%;min-width:0;scroll-snap-align:start}
+  .vod-g.six>a{flex:0 0 38%}
+  .vod-g h3{font-size:14px}
+  .vgrid{grid-template-columns:1fr 1fr;gap:18px 12px}
+  .vgrid h3{font-size:14px}
+  .page-h{font-size:24px;margin-top:20px}
+  .list a{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:14px 0}
+  .list h3{font-size:16px;margin:2px 0 4px}
+  .art{padding-top:18px}
+  .art h1{font-size:25px}
+  .art .by{font-size:12px;gap:10px;margin-bottom:16px}
+  .art .txt{font-size:17px;line-height:1.8;gap:18px;margin-top:16px}
+  .art .txt .sub{font-size:18px}
+  .doc{font-size:15px}
+  footer{padding:24px 0 28px;font-size:13px}
+  footer dl{flex-direction:column;gap:3px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;font-size:11px;font-weight:600;color:var(--sub)}
+  .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar a.on{color:var(--brand)}
+  .tabbar a.call{color:var(--accent)}
+}
 </style>
 </head>
 <body>
@@ -265,6 +332,13 @@ footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
   </div>
 </div></footer>
 
+<nav class="tabbar" aria-label="빠른 이동">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>홈</a>
+  <a href="#support" data-t="support"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>지원사업</a>
+  <a href="#voice" data-t="voice"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>농민의 목소리</a>
+  <a href="#video" data-t="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>영상</a>
+  <a href="#report" data-t="report" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
+</nav>
 <script src="app.js"></script>
 </body>
 </html>
