@@ -25,7 +25,7 @@ function side(){
   return `<aside class="side">
   ${dl.length?`<section class="sec-dl"><div class="box-h">마감 임박</div><ul class="dl">${dl.map(a=>`<li><b>${dday(a.deadline)}</b><a class="t" href="#a-${a.id}">${esc(a.deadlineLabel||a.title)}<small>${fmt(a.deadline)}까지</small></a></li>`).join("")}</ul></section>`:""}
   <section class="sec-latest"><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
-  <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253</p><a class="btn solid" href="#report">제보 방법 보기</a></section>
+  <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253</p><a class="btn solid" href="#voice">영상 제보 방법 보기</a></section>
   </aside>`;
 }
 function home(){
@@ -92,7 +92,7 @@ function voicePage(who){
       <ol><li><b>가로로</b> 들고 찍습니다.</li><li><b>얼굴 먼저</b> 보이고 "어디에서 무엇을 하는 누구"인지 말합니다.</li><li><b>무슨 일</b>인지 현장을 보여 주며 말합니다.</li><li><b>언제부터, 얼마나</b>인지 아는 만큼 말합니다.</li><li><b>바라는 것</b> 한 가지를 말합니다.</li></ol>
       <p class="note">병해충이나 가축 질병이 의심되면 영상보다 신고가 먼저입니다. 의심 식물·가축은 만지지 말고 시·군 농업기술센터(식물)나 가축전염병 신고 전화 1588-9060·1588-4060(가축)으로 알려 주십시오. 배 위에서는 안전이 먼저이며 조업 중에는 찍지 마십시오.</p></div>
     <div class="rep-send"><h2>보내는 곳</h2>
-      <p class="tel">010-8216-1253</p><p>문자·카카오톡으로 영상과 함께 <b>지역, 품목(작물·축종·어종), 이름</b>을 보내 주십시오.</p><p>이메일 tourpd@naver.com</p>
+      <a class="kbtn" href="https://pf.kakao.com/_tySHxj/chat">카카오톡으로 제보하기</a><p>카카오톡에서 채널 <b>한국농수산TV</b>(검색 아이디 tourpd)를 찾아 채팅으로 보내셔도 됩니다. 영상과 함께 <b>지역, 품목(작물·축종·어종), 이름</b>을 적어 주십시오.</p><p>전화·문자 010-8216-1253 · 이메일 tourpd@naver.com</p>
       <p class="agree">보내 주신 영상은 KAF뉴스와 한국농수산TV에서 보도에 쓰입니다. 얼굴과 이름을 가리길 원하면 함께 적어 주십시오. 특정 업체나 사람을 지목한 제보는 상대의 답을 들은 뒤 보도합니다.</p></div>
   </div>
   <div class="sec-h" style="margin-top:34px"><h2>답을 받아 드립니다</h2></div>
