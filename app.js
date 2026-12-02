@@ -1,6 +1,8 @@
 // KAF뉴스 — 기사는 data/articles.json, 영상은 data/videos.json 에서 읽는다
 const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e"],weather:["날씨·재해","#2c4a7c"],livestock:["축산","#8a2f2a"],fishery:["수산·어촌","#12606b"],forest:["산림","#2f6b3a"],tech:["재배기술","#3d6b2f"]};
-const EXTRA={voice:"농민의 목소리",video:"영상뉴스"};
+const EXTRA={voice:"현장의 목소리",video:"영상뉴스"};
+const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
+let Q=[];
 let A=[],V=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -46,8 +48,8 @@ function home(){
     ${side()}
   </div>
   <div class="secs">${secs}</div>
-  <section class="voice"><div class="sec-h"><h2>농민의 목소리</h2><a href="#voice">전체 보기 ›</a></div>
-    <p class="voice-lead">책상이 아니라 밭에서 나온 말을 그대로 전합니다. 하고 싶은 말이 있는 농어민은 누구나 제보할 수 있습니다.</p>
+  <section class="voice"><div class="sec-h"><h2>현장의 목소리</h2><a href="#voice">제보하기 ›</a></div>
+    <p class="voice-lead">농민·축산인·어민이 직접 찍어 보낸 현장을 그대로 전하고, 담당 기관에 묻고, 답을 받아 다시 알립니다.</p>
     <div class="vod-g">${voice.slice(0,4).map(vcard).join("")}</div></section>
   <section class="vod"><div><div class="sec-h"><h2>KAF 영상 뉴스</h2><a href="#video">전체 보기 ›</a></div>
     <div class="vod-g">${news.slice(0,4).map(vcard).join("")}</div>
@@ -76,11 +78,27 @@ function art(a){
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}
     </div></article>${side()}</div>`;
 }
-function voicePage(){
-  const v=vsec("voice");
-  return `<h1 class="page-h">농민의 목소리</h1><div class="doc"><p>정책은 서울에서 만들어지지만 결과는 밭과 바다에서 나타납니다. KAF뉴스는 농어민이 직접 한 말을 고치지 않고 전합니다. 병해충 피해, 보상 문제, 제도의 빈틈처럼 알려야 할 일이 있으면 연락해 주십시오. 취재해서 영상과 기사로 싣겠습니다.</p>
-  <table><tbody><tr><th>제보 전화</th><td>010-8216-1253</td></tr><tr><th>이메일</th><td>tourpd@naver.com</td></tr></tbody></table></div>
-  <div class="vgrid" style="margin-top:28px">${v.map(vcard).join("")}</div>`;
+function voicePage(who){
+  const v=vsec("voice").filter(x=>!who||(x.who||"farm")===who);
+  const q=Q.filter(x=>!who||x.who===who);
+  const days=d=>Math.max(0,Math.round((new Date(today())-new Date(d))/864e5));
+  const tabs=`<div class="wtabs"><a href="#voice" class="${!who?"on":""}">전체</a>${Object.keys(WHO).map(k=>`<a href="#voice-${k}" class="${who===k?"on":""}">${WHO[k]}</a>`).join("")}</div>`;
+  const qa=q.length?`<ul class="qa">${q.map(x=>`<li><span class="qs ${x.answered?"ok":"wait"}">${x.answered?"답변 받음":"질의 "+days(x.asked)+"일째"}</span><span><b>${esc(x.title)}</b><small>${esc(WHO[x.who]||"")} · ${esc(x.region||"")} · ${esc(x.agency||"")} · 질의 ${fmt(x.asked)}${x.answered?" · 답변 "+fmt(x.answered):""}</small>${x.note?`<small>${esc(x.note)}</small>`:""}</span></li>`).join("")}</ul>`:`<p class="empty sm">아직 기관에 보낸 질의가 없습니다. 첫 제보를 기다립니다.</p>`;
+  return `<h1 class="page-h">현장의 목소리</h1>
+  <p class="voice-lead" style="margin-top:14px">정책은 서울에서 만들어지지만 결과는 밭과 축사와 바다에서 나타납니다. 농민·축산인·어민이 직접 찍어 보낸 현장을 그대로 전하고, 담당 기관에 묻고, 답을 받아 다시 알립니다.</p>
+  ${tabs}
+  <div class="rep">
+    <div class="rep-how"><h2>제보하는 법 — 휴대폰으로 1분</h2>
+      <ol><li><b>가로로</b> 들고 찍습니다.</li><li><b>얼굴 먼저</b> 보이고 "어디에서 무엇을 하는 누구"인지 말합니다.</li><li><b>무슨 일</b>인지 현장을 보여 주며 말합니다.</li><li><b>언제부터, 얼마나</b>인지 아는 만큼 말합니다.</li><li><b>바라는 것</b> 한 가지를 말합니다.</li></ol>
+      <p class="note">병해충이나 가축 질병이 의심되면 영상보다 신고가 먼저입니다. 의심 식물·가축은 만지지 말고 시·군 농업기술센터(식물)나 가축전염병 신고 전화 1588-9060·1588-4060(가축)으로 알려 주십시오. 배 위에서는 안전이 먼저이며 조업 중에는 찍지 마십시오.</p></div>
+    <div class="rep-send"><h2>보내는 곳</h2>
+      <p class="tel">010-8216-1253</p><p>문자·카카오톡으로 영상과 함께 <b>지역, 품목(작물·축종·어종), 이름</b>을 보내 주십시오.</p><p>이메일 tourpd@naver.com</p>
+      <p class="agree">보내 주신 영상은 KAF뉴스와 한국농수산TV에서 보도에 쓰입니다. 얼굴과 이름을 가리길 원하면 함께 적어 주십시오. 특정 업체나 사람을 지목한 제보는 상대의 답을 들은 뒤 보도합니다.</p></div>
+  </div>
+  <div class="sec-h" style="margin-top:34px"><h2>답을 받아 드립니다</h2></div>
+  <p class="meta" style="margin-bottom:8px">제보를 바탕으로 KAF뉴스가 담당 기관에 보낸 질의와 답변 현황입니다.</p>${qa}
+  <div class="sec-h" style="margin-top:34px"><h2>현장 영상</h2></div>
+  ${v.length?`<div class="vgrid">${v.map(vcard).join("")}</div>`:`<p class="empty sm">${who?esc(WHO[who])+" 영상을 기다립니다. 첫 제보의 주인공이 되어 주십시오.":"영상을 준비하고 있습니다."}</p>`}`;
 }
 function videoPage(){
   const blk=(t,s)=>{const l=vsec(s);return l.length?`<div class="sec-h" style="margin-top:28px"><h2>${t}</h2></div><div class="vgrid">${l.map(vcard).join("")}</div>`:""};
@@ -91,7 +109,7 @@ const DOCS={
 about:["회사소개",`<p>KAF뉴스는 주식회사 한국농수산티브이가 발행하는 농어업 전문 인터넷신문입니다. 유튜브 채널 한국농수산TV가 농업 현장에서 쌓아 온 취재를 글 기사로 전합니다.</p>
 <table><tbody>${row("제호","KAF뉴스")}${row("발행 법인","주식회사 한국농수산티브이")}${row("발행인·편집인","조세환")}${row("발행소","충청남도 홍성군 홍성읍 내포로251번길 45")}${row("보도 분야","농정·정책, 지원사업, 재배기술, 날씨·재해, 축산, 수산·어촌, 산림")}${row("보도 원칙","지원사업과 제도 기사는 정부·지방정부의 발표와 공고 원문을 근거로 씁니다. 마감이 지난 사업은 첫 화면에 싣지 않습니다. 농산물 가격 전망과 판매 시기 조언은 다루지 않습니다.")}</tbody></table>`],
 report:["기사제보 · 광고·제휴 문의",`<p>농어업 현장의 일, 피해, 제도에서 겪은 불편을 알려 주십시오. 제보자의 신원은 본인 동의 없이 밝히지 않습니다.</p>
-<table><tbody>${row("전화","010-8216-1253")}${row("이메일","tourpd@naver.com")}${row("보내실 내용","언제·어디서·무슨 일인지, 연락받을 번호, 사진이나 영상")}${row("광고·제휴","회사명, 담당자 연락처, 제안 내용을 이메일로 보내 주십시오.")}</tbody></table>`],
+<table><tbody>${row("전화","010-8216-1253")}${row("이메일","tourpd@naver.com")}${row("보내실 내용","언제·어디서·무슨 일인지, 연락받을 번호, 사진이나 영상")}${row("영상 제보","<a class=\"t\" href=\"#voice\" style=\"color:var(--brand);text-decoration:underline\">현장의 목소리 — 1분 촬영법과 보내는 곳 보기</a>")}${row("광고·제휴","회사명, 담당자 연락처, 제안 내용을 이메일로 보내 주십시오.")}</tbody></table>`],
 youth:["청소년보호정책",`<p>KAF뉴스는 청소년이 유해한 정보에 노출되지 않도록 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」과 「청소년 보호법」에 따라 청소년보호정책을 시행합니다.</p>
 <h3>1. 유해 정보 차단</h3><p>청소년에게 해로운 기사·광고·댓글이 실리지 않도록 게재 전에 확인하고, 발견하면 바로 내립니다.</p>
 <h3>2. 신고와 처리</h3><p>유해하다고 판단되는 내용을 아래 책임자에게 알려 주시면 확인 뒤 조치하고 결과를 알려 드립니다.</p>
@@ -109,7 +127,7 @@ function route(){
   const a=h.startsWith("a-")?A.find(x=>x.id===h.slice(2)):null;
   if(a){html=art(a);on=a.cat}
   else if(CATS[h]){html=cat(h);on=h}
-  else if(h==="voice"){html=voicePage();on=h}
+  else if(h==="voice"||(h.startsWith("voice-")&&WHO[h.slice(6)])){html=voicePage(h.slice(6)||null);on="voice"}
   else if(h==="video"){html=videoPage();on=h}
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
@@ -127,6 +145,7 @@ async function boot(){
   try{[A,V]=await Promise.all([fetch("data/articles.json").then(r=>r.json()),fetch("data/videos.json").then(r=>r.json())])}
   catch(e){view.innerHTML=`<p class="empty">기사를 불러오지 못했습니다. 화면을 새로 고쳐 주십시오.</p>`;return}
   A.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));
+  try{Q=await fetch("data/voices.json").then(r=>r.json())}catch(e){Q=[]}
   window.addEventListener("hashchange",route);route();tick();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,4000);
 }

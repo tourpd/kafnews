@@ -209,6 +209,23 @@ footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
 .vod-g>*:not(a),.vgrid>*:not(a){display:none!important}
 main{padding-bottom:0}
 #view>:last-child:not(.vod){margin-bottom:56px}
+.wtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.wtabs a{border:1px solid var(--line);padding:8px 14px;font-weight:600;font-size:15px;border-radius:2px}
+.wtabs a.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.rep{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.rep h2{font-size:20px;margin-bottom:10px}
+.rep-how{border-top:3px solid var(--brand);padding-top:16px}
+.rep-how ol{margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:17px}
+.rep-send{background:var(--wash);border-top:3px solid var(--accent);padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.rep-send .tel{font-family:var(--display);font-weight:900;font-size:28px;color:var(--brand)}
+.rep-send .agree{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}
+.qa{list-style:none;margin:0;padding:0}
+.qa li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.qa small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.qs{flex:none;min-width:92px;text-align:center;font-size:13px;font-weight:700;padding:3px 8px;color:#fff}
+.qs.wait{background:var(--accent)}.qs.ok{background:var(--brand-2)}
+.empty.sm{padding:22px 0;text-align:left}
+@media (max-width:680px){.rep{grid-template-columns:minmax(0,1fr)}.rep-how ol{font-size:16px}.wtabs a{font-size:14px;padding:7px 11px}}
 .tabbar{display:none}
 @media (max-width:680px){
   body{font-size:16px;padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
@@ -338,10 +355,10 @@ main{padding-bottom:0}
 <nav class="tabbar" aria-label="빠른 이동">
   <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>홈</a>
   <a href="#support" data-t="support"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>지원사업</a>
-  <a href="#voice" data-t="voice"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>농민의 목소리</a>
+  <a href="#voice" data-t="voice"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>현장의 목소리</a>
   <a href="#video" data-t="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>영상</a>
   <a href="#report" data-t="report" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
