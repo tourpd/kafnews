@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kafnews.co.kr/sitemap.xml

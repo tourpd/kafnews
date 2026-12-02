@@ -76,6 +76,7 @@ function art(a){
       ${a.video?`<a class="vlink" href="${yurl(a.video,a.videoKind)}">${ph(cc(a.cat),"영상으로 보기",a.video,true)}<span>이 소식을 한국농수산TV 영상으로 보기 ›</span></a>`:""}
       ${(a.body||[]).map(p=>`<p>${esc(p)}</p>`).join("")}
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}
+      <div class="share"><button class="k" data-share="${a.id}">이 기사 보내기</button><button data-copy="${a.id}">주소 복사</button></div>
     </div></article>${side()}</div>`;
 }
 function voicePage(who){
@@ -120,9 +121,17 @@ ethics:["윤리강령",`<p>KAF뉴스는 사실을 확인한 뒤 보도합니다.
 };
 const doc=k=>`<h1 class="page-h">${DOCS[k][0]}</h1><div class="doc">${DOCS[k][1]}</div>`;
 
+const PID=(location.pathname.match(/\/a\/([\w-]+)\.html$/)||[])[1];
+const aurl=id=>"https://kafnews.co.kr/a/"+id+".html";
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-share],[data-copy]");if(!b)return;
+  const id=b.dataset.share||b.dataset.copy,a=A.find(x=>x.id===id);if(!a)return;
+  if(b.dataset.share&&navigator.share){try{await navigator.share({title:a.title,text:a.title,url:aurl(id)})}catch(_){}return}
+  try{await navigator.clipboard.writeText(aurl(id));b.textContent="주소를 복사했습니다"}catch(_){prompt("주소를 길게 눌러 복사하십시오",aurl(id))}
+});
 const gnb=document.getElementById("gnb"),view=document.getElementById("view");
 function route(){
-  const h=(location.hash||"#home").slice(1);
+  const h=PID&&!location.hash?"a-"+PID:(location.hash||"#home").slice(1);
   let html,on="home";
   const a=h.startsWith("a-")?A.find(x=>x.id===h.slice(2)):null;
   if(a){html=art(a);on=a.cat}
@@ -132,6 +141,7 @@ function route(){
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
   view.innerHTML=html;
+  document.title=a?a.title+" - KAF뉴스":"KAF뉴스";
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`+Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")+Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("");
   document.querySelectorAll(".tabbar a").forEach(x=>x.classList.toggle("on",x.dataset.t===(on||h)));
   window.scrollTo(0,0);
