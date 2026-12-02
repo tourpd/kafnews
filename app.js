@@ -121,23 +121,28 @@ ethics:["윤리강령",`<p>KAF뉴스는 사실을 확인한 뒤 보도합니다.
 };
 
 const PAPERS={all:"종합판",farm:"농업판",livestock:"축산판",fishery:"수산판"};
+const CROPS=["딸기","배추","무","사과","배","양파","마늘","벼"];
+function myCrops(){try{const v=JSON.parse(localStorage.getItem("kaf_crops")||"[]");if(Array.isArray(v))return v.filter(c=>CROPS.includes(c))}catch(_){}return []}
 function myCats(){try{const v=JSON.parse(localStorage.getItem("kaf_my")||"null");if(Array.isArray(v)&&v.length)return v.filter(c=>CATS[c])}catch(_){}return null}
 function myPage(){
   const pick=myCats(),on=pick||Object.keys(CATS);
-  const L=A.filter(a=>live(a)&&on.includes(a.cat)).slice(0,10);
+  const cr=myCrops(),hit=a=>(a.crops||[]).some(c=>cr.includes(c));
+  const L=A.filter(a=>live(a)&&on.includes(a.cat)&&(!cr.length||!(a.crops||[]).length||hit(a))).sort((x,y)=>(hit(y)?1:0)-(hit(x)?1:0)).slice(0,10);
   const d=new Date(),day=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
   const lead=L[0],rest=L.slice(1);
   const dls=L.filter(a=>a.deadline).sort((x,y)=>x.deadline<y.deadline?-1:1).slice(0,5);
   return `<section class="my-set"><h1 class="page-h">나의 신문</h1>
     <p>받아 보고 싶은 분야를 고르십시오. 고른 분야의 기사만 모아 매일 한 장짜리 신문으로 보여 드립니다. 고른 내용은 이 기기에만 저장됩니다.</p>
     <div class="my-cats">${Object.keys(CATS).map(c=>`<label><input type="checkbox" data-mycat="${c}" ${on.includes(c)?"checked":""}> ${cn(c)}</label>`).join("")}</div>
+    <p style="margin-top:14px">기르는 작물을 고르면 그 작물 기사를 맨 앞에 싣고, 다른 작물만 다룬 기사는 뺍니다. 고르지 않으면 모두 싣습니다.</p>
+    <div class="my-cats">${CROPS.map(c=>`<label><input type="checkbox" data-mycrop="${c}" ${cr.includes(c)?"checked":""}> ${c}</label>`).join("")}</div>
     <div class="share"><button class="k" data-myprint>내 신문 PDF로 저장·인쇄</button></div>
     <h2 class="my-h">지면으로 받기</h2>
     <p>매일 아침 새로 찍는 지면(PDF)입니다. 주소가 늘 같아서 한 번 저장해 두면 날마다 새 신문이 열립니다.</p>
     <div class="my-pdf">${Object.keys(PAPERS).map(k=>`<a href="paper/latest-${k}.pdf">${PAPERS[k]} 지면</a>`).join("")}</div>
   </section>
   <article class="paper">
-    <header class="p-mast"><b>KAF<i>뉴스</i></b><span>나의 신문 · ${day} · ${on.map(cn).join(" · ")}</span></header>
+    <header class="p-mast"><b>KAF<i>뉴스</i></b><span>나의 신문 · ${day}${cr.length?" · "+cr.join("·"):""}</span></header>
     ${lead?`<div class="p-lead"><p class="kick">${cn(lead.cat)}</p><h2><a href="#a-${lead.id}">${esc(lead.title)}</a></h2><p class="sub">${esc(lead.lead)}</p><div class="p-cols">${(lead.body||[]).map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>`:`<p class="empty">고른 분야에 새 기사가 없습니다. 분야를 더 골라 보십시오.</p>`}
     <div class="p-rest">
       ${dls.length?`<div class="p-dl"><b>놓치면 안 되는 마감</b>${dls.map(a=>`<div>${esc(a.deadlineLabel||a.title)}<span>${fmt(a.deadline)}까지</span></div>`).join("")}</div>`:""}
@@ -147,10 +152,11 @@ function myPage(){
   </article>`;
 }
 document.addEventListener("change",e=>{
-  if(!e.target.matches("[data-mycat]"))return;
+  if(!e.target.matches("[data-mycat],[data-mycrop]"))return;
   const v=[...document.querySelectorAll("[data-mycat]:checked")].map(x=>x.dataset.mycat);
-  try{localStorage.setItem("kaf_my",JSON.stringify(v))}catch(_){}
-  try{if(window.gtag)gtag("event","my_pick",{cats:v.join(",")})}catch(_){}
+  const c=[...document.querySelectorAll("[data-mycrop]:checked")].map(x=>x.dataset.mycrop);
+  try{localStorage.setItem("kaf_my",JSON.stringify(v));localStorage.setItem("kaf_crops",JSON.stringify(c))}catch(_){}
+  try{if(window.gtag)gtag("event","my_pick",{cats:v.join(","),crops:c.join(",")})}catch(_){}
   const y=window.scrollY;route();window.scrollTo(0,y);
 });
 document.addEventListener("click",e=>{if(e.target.closest("[data-myprint]"))window.print()});
