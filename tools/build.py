@@ -44,6 +44,12 @@ def when(a):
 
 
 def main():
+    try:  # 영상·사진 없는 기사에 넣을 그림
+        import subprocess
+        r = subprocess.run([sys.executable, str(ROOT / "tools/cards.py")], capture_output=True, text=True, timeout=300)
+        print((r.stdout or r.stderr).strip()[-200:])
+    except Exception as ex:
+        print("기사 그림 건너뜀: %s" % ex)
     arts = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
     arts.sort(key=lambda a: (a["date"], a["id"]), reverse=True)
     tpl = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -52,7 +58,7 @@ def main():
     keep = set()
     for a in arts:
         url = "%s/a/%s.html" % (SITE, a["id"])
-        img = ("https://i.ytimg.com/vi/%s/hqdefault.jpg" % a["video"]) if a.get("video") else SITE + "/og.png"
+        img = ("https://i.ytimg.com/vi/%s/hqdefault.jpg" % a["video"]) if a.get("video") else "%s/img/%s.png" % (SITE, a["id"])
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
               "description": a["lead"], "datePublished": when(a).isoformat(), "image": [img],
               "mainEntityOfPage": url, "articleSection": CATS.get(a["cat"], ""),
@@ -66,8 +72,8 @@ def main():
                       for s in a.get("src", []))
         body = ("<article class=\"art\"><p class=\"crumb\">%s</p><h1>%s</h1>"
                 "<div class=\"by meta\"><span>%s</span><span>입력 %s</span></div>"
-                "<div class=\"txt\"><p class=\"sub\">%s</p>%s%s</div></article>"
-                % (e(CATS.get(a["cat"], "")), e(a["title"]), NAME, e(a["date"]), e(a["lead"]),
+                "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"></figure>%s%s</div></article>"
+                % (e(CATS.get(a["cat"], "")), e(a["title"]), NAME, e(a["date"]), e(a["lead"]), e(img), e(a["title"]),
                    "".join("<p>%s</p>" % e(p) for p in a.get("body", [])),
                    ("<div class=\"srcbox\"><b>근거 자료</b><ul>%s</ul></div>" % src) if src else ""))
         page = region(tpl, "HEAD", head("%s - %s" % (a["title"], NAME), a["lead"], url, img, extra))
