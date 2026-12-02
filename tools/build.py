@@ -14,7 +14,7 @@ SITE = "https://kafnews.co.kr"
 NAME = "KAF뉴스"
 DESC = "농민·축산인·어민에게 필요한 농정, 지원사업, 날씨·재해, 재배기술 소식을 전하는 농수산 전문 인터넷신문"
 CATS = {"policy": "농정·정책", "support": "지원사업", "weather": "날씨·재해", "livestock": "축산",
-        "fishery": "수산·어촌", "forest": "산림", "tech": "재배기술"}
+        "fishery": "수산·어촌", "forest": "산림", "tech": "재배기술", "notice": "알림"}
 KST = datetime.timezone(datetime.timedelta(hours=9))
 e = lambda s: html.escape(str(s), quote=True)
 

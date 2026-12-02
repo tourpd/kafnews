@@ -6,7 +6,7 @@ let Q=[];
 let A=[],V=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const cn=c=>(CATS[c]||["뉴스"])[0], cc=c=>(CATS[c]||["","#3a4a44"])[1];
+const cn=c=>c==="notice"?"알림":(CATS[c]||["뉴스"])[0], cc=c=>(CATS[c]||["","#3a4a44"])[1];
 const live=a=>!a.deadline||a.deadline>=today();
 const vlive=v=>!v.until||v.until>=today();
 const fmt=d=>{const p=d.split("-");return p[0]+"."+p[1]+"."+p[2]};
