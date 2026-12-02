@@ -134,6 +134,7 @@ function route(){
   const h=PID&&!location.hash?"a-"+PID:(location.hash||"#home").slice(1);
   let html,on="home";
   const a=h.startsWith("a-")?A.find(x=>x.id===h.slice(2)):null;
+  if(PID&&!location.hash&&!a)return;
   if(a){html=art(a);on=a.cat}
   else if(CATS[h]){html=cat(h);on=h}
   else if(h==="voice"||(h.startsWith("voice-")&&WHO[h.slice(6)])){html=voicePage(h.slice(6)||null);on="voice"}
@@ -152,10 +153,10 @@ const tk=document.getElementById("tick");let ti=0;
 function tick(){const L=A.filter(live).slice(0,6);if(!L.length)return;const a=L[ti%L.length];tk.textContent=a.title;tk.href="#a-"+a.id;ti++}
 async function boot(){
   view.innerHTML=`<p class="empty">기사를 불러오는 중입니다.</p>`;
-  try{[A,V]=await Promise.all([fetch("data/articles.json").then(r=>r.json()),fetch("data/videos.json").then(r=>r.json())])}
+  try{[A,V]=await Promise.all([fetch("data/articles.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json())])}
   catch(e){view.innerHTML=`<p class="empty">기사를 불러오지 못했습니다. 화면을 새로 고쳐 주십시오.</p>`;return}
   A.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));
-  try{Q=await fetch("data/voices.json").then(r=>r.json())}catch(e){Q=[]}
+  try{Q=await fetch("data/voices.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){Q=[]}
   window.addEventListener("hashchange",route);route();tick();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,4000);
 }
