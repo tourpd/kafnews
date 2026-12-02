@@ -105,6 +105,13 @@ def main():
         encoding="utf-8")
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf-8")
     print("기사 %d건, 고정 주소 %d개, sitemap·rss·robots 갱신" % (len(arts), len(keep)))
+    # 지면 PDF(판별). 실패해도 사이트 발행은 계속한다.
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, str(ROOT / "tools/paper.py")], capture_output=True, text=True, timeout=600)
+        print((r.stdout or r.stderr).strip()[-300:])
+    except Exception as ex:
+        print("지면 PDF 건너뜀: %s" % ex)
 
 
 if __name__ == "__main__":

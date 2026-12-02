@@ -1,6 +1,6 @@
 // KAF뉴스 — 기사는 data/articles.json, 영상은 data/videos.json 에서 읽는다
 const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e"],weather:["날씨·재해","#2c4a7c"],livestock:["축산","#8a2f2a"],fishery:["수산·어촌","#12606b"],forest:["산림","#2f6b3a"],tech:["재배기술","#3d6b2f"]};
-const EXTRA={voice:"현장의 목소리",video:"영상뉴스"};
+const EXTRA={voice:"현장의 목소리",video:"영상뉴스",my:"나의 신문"};
 const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
 let Q=[];
 let A=[],V=[];
@@ -119,6 +119,41 @@ youth:["청소년보호정책",`<p>KAF뉴스는 청소년이 유해한 정보에
 privacy:["개인정보처리방침",`<p>KAF뉴스는 어떤 기사가 많이 읽히는지 알기 위해 구글 애널리틱스로 방문 통계(본 화면, 들어온 경로, 기기 종류)를 모읍니다. 이름이나 연락처는 여기에 들어가지 않습니다.</p><p>KAF뉴스는 기사제보와 문의에 답하는 데 필요한 정보(이름, 연락처, 제보 내용)만 받습니다. 받은 정보는 답변과 취재 확인에만 쓰고, 목적을 이루면 지체 없이 지웁니다.</p><table><tbody>${row("개인정보 보호책임자","조세환")}${row("문의","tourpd70@gmail.com · 010-8216-1253 · 010-8556-1010")}</tbody></table><p class="note">회원가입·댓글 기능을 붙이면 항목을 다시 써야 하는 초안입니다.</p>`],
 ethics:["윤리강령",`<p>KAF뉴스는 사실을 확인한 뒤 보도합니다. 근거는 공문과 공고 원문에서 찾고, 틀린 내용은 바로잡아 알립니다.</p><p>협찬·광고가 들어간 콘텐츠는 기사와 구분해 표시합니다. 취재원에게서 금품이나 부당한 편의를 받지 않습니다.</p><p>농어민의 사생활과 명예를 존중하고, 제보자의 신원을 보호합니다.</p>`]
 };
+
+const PAPERS={all:"종합판",farm:"농업판",livestock:"축산판",fishery:"수산판"};
+function myCats(){try{const v=JSON.parse(localStorage.getItem("kaf_my")||"null");if(Array.isArray(v)&&v.length)return v.filter(c=>CATS[c])}catch(_){}return null}
+function myPage(){
+  const pick=myCats(),on=pick||Object.keys(CATS);
+  const L=A.filter(a=>live(a)&&on.includes(a.cat)).slice(0,10);
+  const d=new Date(),day=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+  const lead=L[0],rest=L.slice(1);
+  const dls=L.filter(a=>a.deadline).sort((x,y)=>x.deadline<y.deadline?-1:1).slice(0,5);
+  return `<section class="my-set"><h1 class="page-h">나의 신문</h1>
+    <p>받아 보고 싶은 분야를 고르십시오. 고른 분야의 기사만 모아 매일 한 장짜리 신문으로 보여 드립니다. 고른 내용은 이 기기에만 저장됩니다.</p>
+    <div class="my-cats">${Object.keys(CATS).map(c=>`<label><input type="checkbox" data-mycat="${c}" ${on.includes(c)?"checked":""}> ${cn(c)}</label>`).join("")}</div>
+    <div class="share"><button class="k" data-myprint>내 신문 PDF로 저장·인쇄</button></div>
+    <h2 class="my-h">지면으로 받기</h2>
+    <p>매일 아침 새로 찍는 지면(PDF)입니다. 주소가 늘 같아서 한 번 저장해 두면 날마다 새 신문이 열립니다.</p>
+    <div class="my-pdf">${Object.keys(PAPERS).map(k=>`<a href="paper/latest-${k}.pdf">${PAPERS[k]} 지면</a>`).join("")}</div>
+  </section>
+  <article class="paper">
+    <header class="p-mast"><b>KAF<i>뉴스</i></b><span>나의 신문 · ${day} · ${on.map(cn).join(" · ")}</span></header>
+    ${lead?`<div class="p-lead"><p class="kick">${cn(lead.cat)}</p><h2><a href="#a-${lead.id}">${esc(lead.title)}</a></h2><p class="sub">${esc(lead.lead)}</p><div class="p-cols">${(lead.body||[]).map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>`:`<p class="empty">고른 분야에 새 기사가 없습니다. 분야를 더 골라 보십시오.</p>`}
+    <div class="p-rest">
+      ${dls.length?`<div class="p-dl"><b>놓치면 안 되는 마감</b>${dls.map(a=>`<div>${esc(a.deadlineLabel||a.title)}<span>${fmt(a.deadline)}까지</span></div>`).join("")}</div>`:""}
+      ${rest.map(a=>`<div class="p-it"><p class="kick">${cn(a.cat)}</p><h3><a href="#a-${a.id}">${esc(a.title)}</a></h3><p class="ld">${esc(a.lead)}</p>${(a.body||[]).slice(0,2).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("")}
+    </div>
+    <footer class="p-foot">kafnews.co.kr · 현장 제보는 카카오톡 채널 한국농수산TV</footer>
+  </article>`;
+}
+document.addEventListener("change",e=>{
+  if(!e.target.matches("[data-mycat]"))return;
+  const v=[...document.querySelectorAll("[data-mycat]:checked")].map(x=>x.dataset.mycat);
+  try{localStorage.setItem("kaf_my",JSON.stringify(v))}catch(_){}
+  try{if(window.gtag)gtag("event","my_pick",{cats:v.join(",")})}catch(_){}
+  const y=window.scrollY;route();window.scrollTo(0,y);
+});
+document.addEventListener("click",e=>{if(e.target.closest("[data-myprint]"))window.print()});
 const doc=k=>`<h1 class="page-h">${DOCS[k][0]}</h1><div class="doc">${DOCS[k][1]}</div>`;
 
 const PID=(location.pathname.match(/\/a\/([\w-]+)\.html$/)||[])[1];
@@ -139,6 +174,7 @@ function route(){
   else if(CATS[h]){html=cat(h);on=h}
   else if(h==="voice"||(h.startsWith("voice-")&&WHO[h.slice(6)])){html=voicePage(h.slice(6)||null);on="voice"}
   else if(h==="video"){html=videoPage();on=h}
+  else if(h==="my"){html=myPage();on=h}
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
   view.innerHTML=html;
