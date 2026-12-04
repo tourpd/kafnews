@@ -12,7 +12,7 @@ import json, html, datetime, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CATS = {"policy": "농정·정책", "support": "지원사업", "weather": "날씨·재해", "livestock": "축산",
-        "fishery": "수산·어촌", "forest": "산림", "tech": "재배기술", "notice": "알림"}
+        "fishery": "수산·어촌", "forest": "산림", "tech": "재배기술", "machine": "농자재·농기계", "notice": "알림"}
 EDITIONS = {
     "all": ("종합판", None),
     "farm": ("농업판", {"policy", "support", "weather", "forest", "tech", "notice"}),

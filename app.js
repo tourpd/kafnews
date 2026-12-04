@@ -1,14 +1,17 @@
 // KAF뉴스 — 기사는 data/articles.json, 영상은 data/videos.json 에서 읽는다
-const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e"],weather:["날씨·재해","#2c4a7c"],livestock:["축산","#8a2f2a"],fishery:["수산·어촌","#12606b"],forest:["산림","#2f6b3a"],tech:["재배기술","#3d6b2f"]};
+const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e"],weather:["날씨·재해","#2c4a7c"],livestock:["축산","#8a2f2a"],fishery:["수산·어촌","#12606b"],forest:["산림","#2f6b3a"],tech:["재배기술","#3d6b2f"],machine:["농자재·농기계","#4a4a52"]};
 const EXTRA={voice:"현장의 목소리",video:"영상뉴스",my:"나의 신문"};
 const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
 let Q=[];
-let A=[],V=[];
+let A=[],V=[],AD=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const cn=c=>c==="notice"?"알림":(CATS[c]||["뉴스"])[0], cc=c=>(CATS[c]||["","#3a4a44"])[1];
 const live=a=>!a.deadline||a.deadline>=today();
 const vlive=v=>!v.until||v.until>=today();
+const adsOf=slot=>AD.filter(x=>x.slot===slot&&(!x.until||x.until>=today()));
+const adBox=x=>`<a class="adbox" href="${esc(x.url)}" target="_blank" rel="sponsored noopener"><span class="adtag">광고</span>${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:""}<span class="adb">${esc(x.brand)}</span><strong>${esc(x.name)}</strong><span class="adc">${esc(x.copy)}</span>${x.price?`<span class="adp">${esc(x.price)}</span>`:""}<span class="adgo">${esc(x.cta||"자세히 보기")} ›</span></a>`;
+const adBand=x=>`<a class="adband" href="${esc(x.url)}" target="_blank" rel="sponsored noopener"><span class="adtag">광고</span>${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:""}<span class="adbt"><span class="adb">${esc(x.brand)}</span><strong>${esc(x.name)}</strong><span class="adc">${esc(x.copy)}</span></span>${x.price?`<span class="adp">${esc(x.price)}</span>`:""}<span class="adgo">${esc(x.cta||"자세히 보기")} ›</span></a>`;
 const fmt=d=>{const p=d.split("-");return p[0]+"."+p[1]+"."+p[2]};
 const yurl=(id,kind)=>kind==="shorts"?"https://www.youtube.com/shorts/"+id:"https://www.youtube.com/watch?v="+id;
 // 사진: 유튜브 썸네일을 시도하고, 막힌 곳에서는 색 칸으로 남는다
@@ -25,6 +28,7 @@ function side(){
   const dday=d=>{const n=Math.round((new Date(d)-new Date(today()))/864e5);return n===0?"오늘":"D-"+n};
   return `<aside class="side">
   ${dl.length?`<section class="sec-dl"><div class="box-h">마감 임박</div><ul class="dl">${dl.map(a=>`<li><b>${dday(a.deadline)}</b><a class="t" href="#a-${a.id}">${esc(a.deadlineLabel||a.title)}<small>${fmt(a.deadline)}까지</small></a></li>`).join("")}</ul></section>`:""}
+  ${adsOf("side").slice(0,1).map(adBox).join("")}
   <section class="sec-latest"><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
   <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253 · 010-8556-1010</p><a class="btn solid" href="#voice">영상 제보 방법 보기</a></section>
   </aside>`;
@@ -45,9 +49,10 @@ function home(){
   return `<div class="top">
     <article class="hero"><a href="#a-${h.id}">${aph(h)}<h2 class="t">${esc(h.title)}</h2><p>${esc(h.lead)}</p></a>
       <div class="subs">${subs.map(a=>alink(a,`${aph(a)}<h3 class="t">${esc(a.title)}</h3>`)).join("")}</div></article>
-    <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}</div>
+    <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}</div>
     ${side()}
   </div>
+  ${adsOf("band").slice(0,1).map(adBand).join("")}
   <div class="secs">${secs}</div>
   <section class="voice"><div class="sec-h"><h2>현장의 목소리</h2><a href="#voice">제보하기 ›</a></div>
     <p class="voice-lead">농민·축산인·어민이 직접 찍어 보낸 현장을 그대로 전하고, 담당 기관에 묻고, 답을 받아 다시 알립니다.</p>
@@ -69,13 +74,14 @@ function cat(c){
 function art(a){
   const src=(a.src||[]).map(s=>s.url?`<li><a class="t" href="${esc(s.url)}">${esc(s.name)}</a></li>`:`<li>${esc(s.name)}</li>`).join("");
   return `<div class="cols"><article class="art">
-    <p class="crumb"><a href="#${a.cat}">${cn(a.cat)}</a></p>
+    <p class="crumb"><a href="#${a.cat}">${cn(a.cat)}</a>${a.sponsored?` <span class="spn">제품 소개 · ${esc(a.sponsored)}</span>`:""}</p>
     <h1>${esc(a.title)}</h1>
     <div class="by meta"><span>KAF뉴스</span><span>입력 ${fmt(a.date)}</span>${a.deadline?`<span class="${live(a)?"dl-on":"dl-off"}">${live(a)?"마감 "+fmt(a.deadline):"마감된 사업입니다"}</span>`:""}</div>
     <div class="txt">
       <p class="sub">${esc(a.lead)}</p>
       ${a.video?`<div class="vembed${a.videoKind==="shorts"?" tall":""}"><iframe src="https://www.youtube-nocookie.com/embed/${a.video}" title="${esc(a.title)} 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="vcap"><a class="t" href="${yurl(a.video,a.videoKind)}">한국농수산TV 유튜브에서 보기 ›</a></p>`:(pf(a)?`<figure class="afig"><img src="${pf(a)}" alt="${esc(a.title)}" onerror="this.src='img/${a.id}.png';this.nextElementSibling.textContent='그림 KAF뉴스'"><figcaption>사진 ${esc(a.photo.credit||"")}</figcaption></figure>`:`<figure class="afig"><img src="img/${a.id}.png" alt="${esc(a.fig||a.title)}" onerror="this.parentNode.remove()"><figcaption>그림 KAF뉴스</figcaption></figure>`)}
       ${(a.body||[]).map(p=>`<p>${esc(p)}</p>`).join("")}
+      ${a.sponsored?"":adsOf("article").slice(0,1).map(adBand).join("")}
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}
       <div class="share"><button class="k" data-share="${a.id}">이 기사 보내기</button><button data-copy="${a.id}">주소 복사</button></div>
     </div></article>${side()}</div>`;
@@ -199,6 +205,7 @@ async function boot(){
   try{[A,V]=await Promise.all([fetch("data/articles.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json())])}
   catch(e){view.innerHTML=`<p class="empty">기사를 불러오지 못했습니다. 화면을 새로 고쳐 주십시오.</p>`;return}
   A.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));
+  try{AD=await fetch("data/ads.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){AD=[]}
   try{Q=await fetch("data/voices.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){Q=[]}
   window.addEventListener("hashchange",route);route();tick();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,4000);
