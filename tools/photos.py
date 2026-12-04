@@ -50,7 +50,7 @@ def strip(s):
 def commons(q, used):
     api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6"
            "&gsrlimit=30&gsrsearch=%s&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600"
-           % urllib.parse.quote(q + " filetype:bitmap"))
+           % urllib.parse.quote(q + " filetype:bitmap -painting -drawing -illustration -museum -insect"))
     pages = json.loads(get(api)).get("query", {}).get("pages", {})
     for p in sorted(pages.values(), key=lambda x: x.get("index", 99)):
         ii = (p.get("imageinfo") or [{}])[0]
