@@ -14,7 +14,7 @@ const yurl=(id,kind)=>kind==="shorts"?"https://www.youtube.com/shorts/"+id:"http
 // 사진: 유튜브 썸네일을 시도하고, 막힌 곳에서는 색 칸으로 남는다
 const ph=(color,label,vid,play,card)=>`<span class="ph${play?" play":""}" style="--c1:${color}">${vid?`<img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:card?`<img src="${card.startsWith("img/")?card:"img/"+card+".png"}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${label||""}</span></span>`;
 const pf=a=>a.photo&&a.photo.file?a.photo.file:null;
-const aph=(a,l)=>ph(cc(a.cat),l||cn(a.cat),a.video,false,a.video?null:(pf(a)||a.id));
+const aph=(a,l)=>ph(cc(a.cat),l||cn(a.cat),pf(a)?null:a.video,!!(a.video&&pf(a)),pf(a)||(a.video?null:a.id));
 const alink=(a,inner)=>`<a href="#a-${a.id}">${inner}</a>`;
 const of=c=>A.filter(a=>a.cat===c);
 const vcard=v=>`<a href="${yurl(v.id,v.kind)}">${ph("#1c5a44",v.kind==="shorts"?"쇼츠":"영상",v.id,true)}<h3 class="t">${esc(v.title)}</h3></a>`;
