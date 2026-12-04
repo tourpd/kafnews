@@ -91,8 +91,8 @@ def main():
     for x in VOUT.glob("*.jpg"):
         if x.stem not in {a["id"] for a in arts if a.get("video")}:
             x.unlink()
-    for a in arts:
-        if a.get("cat") == "notice" or a.get("video"):
+    for a in arts:  # 영상 기사도 지면용 사진을 받는다(영상 장면은 글자 화면이 많아서)
+        if a.get("cat") == "notice":
             continue
         f = OUT / (a["id"] + ".jpg")
         ph = a.get("photo") if isinstance(a.get("photo"), dict) else {}
