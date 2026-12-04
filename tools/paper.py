@@ -70,7 +70,9 @@ def page(key, arts, today):
         rows = "".join("<div>%s<span>%s까지</span></div>" % (e(a.get("deadlineLabel") or a["title"]),
                        e(a["deadline"][5:].replace("-", "월 ") + "일")) for a in dls)
         box = "<div class=\"dl\"><b>놓치면 안 되는 마감</b>%s</div>" % rows
-    ip = ROOT / "img" / (lead["id"] + ".png")
+    ip = ROOT / "img" / "p" / (lead["id"] + ".jpg")
+    if not ip.exists():
+        ip = ROOT / "img" / (lead["id"] + ".png")
     pic = "<img class=\"pic\" src=\"%s\">" % ip.as_uri() if ip.exists() and (lead.get("fig") or lead["cat"] != "notice") else ""
     def src(a):
         s = " · ".join(x["name"] for x in a.get("src", []))

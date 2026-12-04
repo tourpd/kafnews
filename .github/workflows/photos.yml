@@ -1,0 +1,37 @@
+name: 기사 사진 받기
+on:
+  push:
+    branches: [main]
+    paths: ["data/articles.json"]
+  workflow_dispatch:
+  schedule:
+    - cron: "20 23 * * *"   # 매일 08:20 KST, 놓친 사진 다시 받기
+permissions:
+  contents: write
+concurrency:
+  group: photos
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 준비
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          python3 -m pip install --quiet pillow
+      - name: 사진 받기와 발행 도구
+        run: |
+          python3 tools/photos.py
+          python3 tools/build.py
+      - name: 올리기
+        run: |
+          git config user.name "KAF News"
+          git config user.email "tourpd@naver.com"
+          git add -A data/articles.json img a index.html paper sitemap.xml rss.xml robots.txt
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "기사 사진 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push origin main

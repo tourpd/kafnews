@@ -58,7 +58,10 @@ def main():
     keep = set()
     for a in arts:
         url = "%s/a/%s.html" % (SITE, a["id"])
-        img = ("https://i.ytimg.com/vi/%s/hqdefault.jpg" % a["video"]) if a.get("video") else "%s/img/%s.png" % (SITE, a["id"])
+        pho = a.get("photo") if isinstance(a.get("photo"), dict) and (ROOT / "img/p" / (a["id"] + ".jpg")).exists() else None
+        img = ("https://i.ytimg.com/vi/%s/hqdefault.jpg" % a["video"]) if a.get("video") else \
+            ("%s/img/p/%s.jpg" % (SITE, a["id"]) if pho else "%s/img/%s.png" % (SITE, a["id"]))
+        cap = ("사진 %s" % pho.get("credit", "")) if pho else "그림 KAF뉴스"
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
               "description": a["lead"], "datePublished": when(a).isoformat(), "image": [img],
               "mainEntityOfPage": url, "articleSection": CATS.get(a["cat"], ""),
@@ -72,8 +75,8 @@ def main():
                       for s in a.get("src", []))
         body = ("<article class=\"art\"><p class=\"crumb\">%s</p><h1>%s</h1>"
                 "<div class=\"by meta\"><span>%s</span><span>입력 %s</span></div>"
-                "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"></figure>%s%s</div></article>"
-                % (e(CATS.get(a["cat"], "")), e(a["title"]), NAME, e(a["date"]), e(a["lead"]), e(img), e(a["title"]),
+                "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"><figcaption>%s</figcaption></figure>%s%s</div></article>"
+                % (e(CATS.get(a["cat"], "")), e(a["title"]), NAME, e(a["date"]), e(a["lead"]), e(img), e(a["title"]), e(cap),
                    "".join("<p>%s</p>" % e(p) for p in a.get("body", [])),
                    ("<div class=\"srcbox\"><b>근거 자료</b><ul>%s</ul></div>" % src) if src else ""))
         page = region(tpl, "HEAD", head("%s - %s" % (a["title"], NAME), a["lead"], url, img, extra))

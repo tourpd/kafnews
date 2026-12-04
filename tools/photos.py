@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""기사 사진 도구 — 깃허브 액션(.github/workflows/photos.yml)에서 돈다(인터넷이 되는 곳).
+기사마다 실제 사진 1장을 img/p/<id>.jpg (1200x675) 로 받아 두고, 기사에 "photo" 칸을 채운다.
+사진을 고르는 순서:
+  1) 기사에 "photo": {"url": "...", "credit": "..."} 가 있으면 그 주소에서 받는다
+     (정부·지방정부 보도자료의 공공누리 제1유형 사진, 한국농수산TV 영상 장면 https://i.ytimg.com/vi/<영상id>/maxres2.jpg 등)
+  2) 없으면 위키미디어 공용(Wikimedia Commons)에서 자유 이용 사진(CC0·퍼블릭 도메인·CC BY·CC BY-SA)을 찾는다.
+     검색어는 기사의 "photoQuery"(영어 권장), 없으면 분야별 기본 검색어.
+  3) 다 실패하면 사진 없이 둔다(사이트는 핵심 숫자 그림 img/<id>.png 를 쓴다).
+이미 받은 사진은 다시 받지 않는다. 출처(사진 제공처·저작자·이용 조건)는 기사 photo.credit 에 적어 화면에 표시한다.
+쓰는 법: python3 tools/photos.py
+"""
+import io, json, pathlib, re, sys, urllib.parse, urllib.request, html
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "img" / "p"
+UA = "KAFNewsPhotoBot/1.0 (https://kafnews.co.kr; tourpd@naver.com)"
+DEFAULT_Q = {
+    "livestock": "Hanwoo cattle barn", "fishery": "fish farm aquaculture sea", "forest": "Korea forest mountain",
+    "weather": "frost farm field winter", "tech": "greenhouse vegetable farm", "policy": "rice paddy field Korea",
+    "support": "farmer field Korea",
+}
+OK_LIC = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? [0-9.]+)", re.I)
+
+
+def get(url, referer=None, timeout=40):
+    h = {"User-Agent": UA}
+    if referer:
+        h["Referer"] = referer
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+        return r.read()
+
+
+def save(raw, path):
+    from PIL import Image
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    W, H = 1200, 675
+    if im.width < 500 or im.height < 280:
+        raise ValueError("사진이 너무 작음 %dx%d" % im.size)
+    s = max(W / im.width, H / im.height)
+    im = im.resize((max(W, round(im.width * s)), max(H, round(im.height * s))), Image.LANCZOS)
+    l, t = (im.width - W) // 2, (im.height - H) // 2
+    im.crop((l, t, l + W, t + H)).save(path, "JPEG", quality=82, optimize=True, progressive=True)
+
+
+def strip(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
+
+
+def commons(q, used):
+    api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6"
+           "&gsrlimit=30&gsrsearch=%s&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600"
+           % urllib.parse.quote(q + " filetype:bitmap"))
+    pages = json.loads(get(api)).get("query", {}).get("pages", {})
+    for p in sorted(pages.values(), key=lambda x: x.get("index", 99)):
+        ii = (p.get("imageinfo") or [{}])[0]
+        md = ii.get("extmetadata", {})
+        lic = strip(md.get("LicenseShortName", {}).get("value"))
+        if ii.get("mime") not in ("image/jpeg", "image/png") or not OK_LIC.match(lic):
+            continue
+        if ii.get("width", 0) < 1000 or ii.get("width", 0) < ii.get("height", 0) * 1.2:
+            continue
+        if p["title"] in used:
+            continue
+        who = strip(md.get("Artist", {}).get("value"))[:60] or "작자 미상"
+        return ii.get("thumburl") or ii["url"], {"credit": "%s / Wikimedia Commons (%s)" % (who, lic),
+                                                 "page": ii.get("descriptionurl", ""), "title": p["title"]}
+    return None, None
+
+
+def main():
+    path = ROOT / "data/articles.json"
+    arts = json.loads(path.read_text(encoding="utf-8"))
+    OUT.mkdir(parents=True, exist_ok=True)
+    used = {a["photo"].get("title") for a in arts if isinstance(a.get("photo"), dict) and a["photo"].get("title")}
+    got = fail = 0
+    for a in arts:
+        if a.get("cat") == "notice" or a.get("video"):
+            continue
+        f = OUT / (a["id"] + ".jpg")
+        ph = a.get("photo") if isinstance(a.get("photo"), dict) else {}
+        if f.exists() and ph.get("file"):
+            continue
+        tries = []
+        if ph.get("url"):
+            tries.append((ph["url"], {"credit": ph.get("credit") or "사진 제공처 표시 필요", "page": ph.get("page", "")}))
+        q = a.get("photoQuery") or DEFAULT_Q.get(a.get("cat"))
+        done = False
+        for i in range(2):
+            if i == 1 and q:
+                try:
+                    u, info = commons(q, used)
+                    if u:
+                        tries.append((u, info))
+                except Exception as ex:
+                    print("공용 검색 실패 %s: %s" % (a["id"], ex))
+            while tries and not done:
+                u, info = tries.pop(0)
+                try:
+                    save(get(u, referer=info.get("page") or None), f)
+                    a["photo"] = {k: v for k, v in dict(ph, **info, file="img/p/%s.jpg" % a["id"], url=u).items() if v}
+                    used.add(info.get("title"))
+                    got += 1
+                    done = True
+                except Exception as ex:
+                    print("사진 받기 실패 %s %s: %s" % (a["id"], u[:80], ex))
+            if done:
+                break
+        if not done:
+            fail += 1
+    path.write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in arts) + "\n]\n", encoding="utf-8")
+    keep = {a["id"] + ".jpg" for a in arts}
+    for x in OUT.glob("*.jpg"):
+        if x.name not in keep:
+            x.unlink()
+    print("기사 사진: 새로 %d장, 못 구함 %d건" % (got, fail))
+
+
+if __name__ == "__main__":
+    main()
