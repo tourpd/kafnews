@@ -28,7 +28,6 @@ function side(){
   const dday=d=>{const n=Math.round((new Date(d)-new Date(today()))/864e5);return n===0?"오늘":"D-"+n};
   return `<aside class="side">
   ${dl.length?`<section class="sec-dl"><div class="box-h">마감 임박</div><ul class="dl">${dl.map(a=>`<li><b>${dday(a.deadline)}</b><a class="t" href="#a-${a.id}">${esc(a.deadlineLabel||a.title)}<small>${fmt(a.deadline)}까지</small></a></li>`).join("")}</ul></section>`:""}
-  ${adsOf("side").slice(0,1).map(adBox).join("")}
   <section class="sec-latest"><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
   <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253 · 010-8556-1010</p><a class="btn solid" href="#voice">영상 제보 방법 보기</a></section>
   </aside>`;
@@ -49,7 +48,7 @@ function home(){
   return `<div class="top">
     <article class="hero"><a href="#a-${h.id}">${aph(h)}<h2 class="t">${esc(h.title)}</h2><p>${esc(h.lead)}</p></a>
       <div class="subs">${subs.map(a=>alink(a,`${aph(a)}<h3 class="t">${esc(a.title)}</h3>`)).join("")}</div></article>
-    <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}</div>
+    <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}${adsOf("side").slice(0,1).map(adBox).join("")}</div>
     ${side()}
   </div>
   ${adsOf("band").slice(0,1).map(adBand).join("")}
