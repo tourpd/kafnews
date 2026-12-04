@@ -2,7 +2,7 @@ name: 기사 사진 받기
 on:
   push:
     branches: [main]
-    paths: ["data/articles.json"]
+    paths: ["data/articles.json", "tools/**", ".github/workflows/photos.yml"]
   workflow_dispatch:
   schedule:
     - cron: "20 23 * * *"   # 매일 08:20 KST, 놓친 사진 다시 받기
