@@ -12,7 +12,8 @@ import http.client, json, pathlib, re, urllib.request, xml.etree.ElementTree as 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CH = "UCWDRUYPimgcykfULH6J8YsQ"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-SKIP = re.compile(r"시세|경락|가격 전망|꿀템|다이소|협찬|광고|모두싹|코리아아그로|글로벌아그로|남해화학|휴바스코리아")
+SKIP = re.compile(r"시세|경락|가격 전망|꿀템|다이소|협찬|광고|모두싹|코리아아그로|글로벌아그로|남해화학|휴바스코리아"
+                  r"|얀마|신기종|신제품|출시|휴바이옴|루테온|휴트리|가든파머|카이로스|두루기계|영진로타리|부성바이오|와성원예|아미노|발근")
 LECT = re.compile(r"강의|재배|키우기|기르기|비법|방법|관리법|텃밭|베란다|전정|정식|육묘|파종|시비|비료 주|병해충 방제|겨울나기|수확")
 VOICE = re.compile(r"인터뷰|농민의 목소리|현장의 목소리|어민|축산인|농가 이야기|농부 이야기|만나다|현장 르포")
 FISH = re.compile(r"어민|어업|양식|바다|어선|수산")
@@ -60,7 +61,13 @@ def main():
         if sec == "voice":
             v["who"] = "fishery" if FISH.search(raw) else "livestock" if LIVE.search(raw) else "farm"
         new.append(v)
-    vids = new + vids
+    vids = [v for v in new + vids if not SKIP.search(v["title"])]
+    seen, uniq = set(), []
+    for v in vids:  # 같은 제목은 1편만
+        if v["title"] in seen:
+            continue
+        seen.add(v["title"]); uniq.append(v)
+    vids = uniq
     # 분야별 최신 20편만
     out, cnt = [], {}
     for v in vids:
