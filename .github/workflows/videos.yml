@@ -1,0 +1,26 @@
+name: 유튜브 영상 연동
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 */2 * * *"   # 2시간마다 한국농수산TV 새 영상 가져오기
+permissions:
+  contents: write
+concurrency:
+  group: videos
+  cancel-in-progress: false
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 새 영상 가져오기
+        run: python3 tools/youtube_sync.py
+      - name: 올리기
+        run: |
+          git config user.name "KAF News"
+          git config user.email "tourpd@naver.com"
+          git add data/videos.json
+          if git diff --cached --quiet; then echo "새 영상 없음"; exit 0; fi
+          git commit -m "유튜브 새 영상 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && break; sleep 5; done
