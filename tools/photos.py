@@ -74,6 +74,23 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     used = {a["photo"].get("title") for a in arts if isinstance(a.get("photo"), dict) and a["photo"].get("title")}
     got = fail = 0
+    VOUT = ROOT / "img" / "v"
+    VOUT.mkdir(parents=True, exist_ok=True)
+    for a in arts:  # 영상 기사: 지면에 넣을 우리 영상 장면(가운데 장면 → 대표 썸네일)
+        if not a.get("video"):
+            continue
+        f = VOUT / (a["id"] + ".jpg")
+        if f.exists():
+            continue
+        for n in ("maxres2", "maxresdefault", "hq2", "hqdefault"):
+            try:
+                save(get("https://i.ytimg.com/vi/%s/%s.jpg" % (a["video"], n)), f)
+                break
+            except Exception as ex:
+                print("영상 장면 실패 %s %s: %s" % (a["id"], n, ex))
+    for x in VOUT.glob("*.jpg"):
+        if x.stem not in {a["id"] for a in arts if a.get("video")}:
+            x.unlink()
     for a in arts:
         if a.get("cat") == "notice" or a.get("video"):
             continue

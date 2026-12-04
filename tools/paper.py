@@ -34,11 +34,19 @@ body{margin:0;color:#111;font:10.2pt/1.62 "Noto Sans CJK KR","Noto Sans KR",sans
 .k{font:700 8.4pt "Noto Sans CJK KR",sans-serif;color:#d5401f;margin:0 0 2pt}
 .lead h2{margin:0 0 5pt;font:900 23pt/1.25 "Noto Serif CJK KR",serif;letter-spacing:-.6pt}
 .lead .sub{font:600 11.4pt/1.55 "Noto Serif CJK KR",serif;color:#333;margin:0 0 7pt;padding-left:8pt;border-left:3px solid #0e3b2c}
-.pic{display:block;width:100%;height:62mm;object-fit:cover;margin:0 0 8pt}
+.top{display:grid;grid-template-columns:1fr 46%;gap:12pt;align-items:start;margin-bottom:8pt}
+.pic{margin:0}
+.pic img,.it .im img{display:block;width:100%;object-fit:cover}
+.pic img{height:44mm}
+.pic small,.it .im small{display:block;font-size:6.6pt;color:#777;margin-top:1.5pt;line-height:1.3}
+.it .im{margin:0 0 5pt;break-inside:avoid;break-after:avoid}
+.it h3,.it .k{break-after:avoid}
+.it .im img{height:25mm}
+
 .cols{column-count:2;column-gap:16pt;column-rule:1px solid #ccc}
 .cols p{margin:0 0 6pt;text-align:justify;text-indent:9pt}
 .rest{column-count:2;column-gap:16pt;column-rule:1px solid #ccc;margin-top:9pt;border-top:2px solid #111;padding-top:8pt}
-.it{break-inside:avoid-column;margin:0 0 11pt;padding-bottom:9pt;border-bottom:1px solid #ccc}
+.it{margin:0 0 11pt;padding-bottom:9pt;border-bottom:1px solid #ccc}
 .it h3{margin:0 0 3pt;font:900 13.4pt/1.32 "Noto Serif CJK KR",serif;letter-spacing:-.3pt}
 .it p{margin:0 0 4pt;text-align:justify}
 .it .ld{font-weight:600;color:#333}
@@ -59,6 +67,17 @@ def chrome():
     return None
 
 
+def img(a, cls):
+    """기사 사진(img/p) → 우리 영상 장면(img/v) → 숫자 그림(img) 순서로 1장."""
+    ph = a.get("photo") if isinstance(a.get("photo"), dict) else {}
+    for f, cap in ((ROOT / "img/p" / (a["id"] + ".jpg"), "사진 " + ph.get("credit", "")),
+                   (ROOT / "img/v" / (a["id"] + ".jpg"), "영상 한국농수산TV"),
+                   (ROOT / "img" / (a["id"] + ".png"), "")):
+        if f.exists():
+            return "<div class=\"%s\"><img src=\"%s\">%s</div>" % (cls, f.as_uri(), ("<small>%s</small>" % e(cap)) if cap else "")
+    return ""
+
+
 def page(key, arts, today):
     name, _ = EDITIONS[key]
     wd = "월화수목금토일"[today.weekday()]
@@ -70,21 +89,18 @@ def page(key, arts, today):
         rows = "".join("<div>%s<span>%s까지</span></div>" % (e(a.get("deadlineLabel") or a["title"]),
                        e(a["deadline"][5:].replace("-", "월 ") + "일")) for a in dls)
         box = "<div class=\"dl\"><b>놓치면 안 되는 마감</b>%s</div>" % rows
-    ip = ROOT / "img" / "p" / (lead["id"] + ".jpg")
-    if not ip.exists():
-        ip = ROOT / "img" / (lead["id"] + ".png")
-    pic = "<img class=\"pic\" src=\"%s\">" % ip.as_uri() if ip.exists() and (lead.get("fig") or lead["cat"] != "notice") else ""
+    pic = img(lead, "pic") if (lead.get("fig") or lead["cat"] != "notice") else ""
     def src(a):
         s = " · ".join(x["name"] for x in a.get("src", []))
         return "<p class=\"src\">근거 자료: %s</p>" % e(s) if s else ""
     items = "".join(
-        "<div class=\"it\"><p class=\"k\">%s</p><h3>%s</h3><p class=\"ld\">%s</p>%s%s</div>"
-        % (e(CATS.get(a["cat"], "")), e(a["title"]), e(a["lead"]),
-           "".join("<p>%s</p>" % e(p) for p in a.get("body", [])[:3]), src(a)) for a in rest)
+        "<div class=\"it\">%s<p class=\"k\">%s</p><h3>%s</h3><p class=\"ld\">%s</p>%s%s</div>"
+        % (img(a, "im"), e(CATS.get(a["cat"], "")), e(a["title"]), e(a["lead"]),
+           "".join("<p>%s</p>" % e(p) for p in a.get("body", [])[:2]), src(a)) for a in rest)
     return ("<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>KAF뉴스 %s %s</title><style>%s</style></head><body>"
             "<div class=\"mast\"><h1>KAF<i>뉴스</i></h1><p>KOREA AGRI·FISHERIES NEWS</p></div>"
             "<div class=\"bar\"><span><b>%s</b></span><span>%d년 %d월 %d일 %s요일</span><span>kafnews.co.kr</span></div>"
-            "<div class=\"lead\"><p class=\"k\">%s</p><h2>%s</h2><p class=\"sub\">%s</p>%s<div class=\"cols\">%s%s</div></div>"
+            "<div class=\"lead\"><div class=\"top\"><div><p class=\"k\">%s</p><h2>%s</h2><p class=\"sub\">%s</p></div>%s</div><div class=\"cols\">%s%s</div></div>"
             "<div class=\"rest\">%s%s</div>"
             "<div class=\"foot\"><span>발행 주식회사 한국농수산티브이 · 발행인 조세환 · 시험 운영 중</span>"
             "<span>현장 제보: 카카오톡 채널 한국농수산TV(검색 아이디 tourpd)</span></div></body></html>"
