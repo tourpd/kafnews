@@ -1,0 +1,16 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sL -A "Mozilla/5.0" "https://www.korea.kr/briefing/pressReleaseList.do" -o l.html; wc -c l.html
+          curl -sL -A "Mozilla/5.0" "https://www.korea.kr/robots.txt" | head -30
+          python3 - <<'P'
+          import re
+          s=open('l.html',encoding='utf-8',errors='ignore').read()
+          i=s.find('pressReleaseView.do')
+          print(s[i-1500:i+2500])
+          print(len(re.findall(r'pressReleaseView\.do\?newsId=\d+',s)))
+          P
