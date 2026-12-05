@@ -103,7 +103,7 @@ def page(key, arts, today):
             "<div class=\"lead\"><div class=\"top\"><div><p class=\"k\">%s</p><h2>%s</h2><p class=\"sub\">%s</p></div>%s</div><div class=\"cols\">%s%s</div></div>"
             "<div class=\"rest\">%s%s</div>"
             "<div class=\"foot\"><span>발행 주식회사 한국농수산티브이 · 발행인 조세환 · 시험 운영 중</span>"
-            "<span>현장 제보: 카카오톡 채널 한국농수산TV(검색 아이디 tourpd)</span></div></body></html>"
+            "<span>현장 제보: 카카오톡 채널 한국농수산TV <a href=\"https://pf.kakao.com/_tySHxj/chat\">pf.kakao.com/_tySHxj</a></span></div></body></html>"
             % (name, today.isoformat(), CSS, name, today.year, today.month, today.day, wd,
                e(CATS.get(lead["cat"], "")), e(lead["title"]), e(lead["lead"]), pic,
                "".join("<p>%s</p>" % e(p) for p in lead.get("body", [])), src(lead), box, items))

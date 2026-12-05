@@ -4,6 +4,7 @@ const EXTRA={voice:"현장의 목소리",video:"영상뉴스",my:"나의 신문"
 const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
 let Q=[];
 let A=[],V=[],AD=[];
+const KAKAO="https://pf.kakao.com/_tySHxj/chat";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const cn=c=>c==="notice"?"알림":(CATS[c]||["뉴스"])[0], cc=c=>(CATS[c]||["","#3a4a44"])[1];
@@ -29,7 +30,7 @@ function side(){
   return `<aside class="side">
   ${dl.length?`<section class="sec-dl"><div class="box-h">마감 임박</div><ul class="dl">${dl.map(a=>`<li><b>${dday(a.deadline)}</b><a class="t" href="#a-${a.id}">${esc(a.deadlineLabel||a.title)}<small>${fmt(a.deadline)}까지</small></a></li>`).join("")}</ul></section>`:""}
   <section class="sec-latest"><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
-  <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253 · 010-8556-1010</p><a class="btn solid" href="#voice">영상 제보 방법 보기</a></section>
+  <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253 · 010-8556-1010</p><a class="kbtn" href="${KAKAO}" target="_blank" rel="noopener">카카오톡으로 제보하기</a><a class="btn solid" href="#voice">영상 제보 방법 보기</a></section>
   </aside>`;
 }
 function home(){
@@ -53,7 +54,7 @@ function home(){
   </div>
   ${adsOf("band").slice(0,1).map(adBand).join("")}
   <div class="secs">${secs}</div>
-  <section class="voice"><div class="sec-h"><h2>현장의 목소리</h2><a href="#voice">제보하기 ›</a></div>
+  <section class="voice"><div class="sec-h"><h2>현장의 목소리</h2><a href="${KAKAO}" target="_blank" rel="noopener">카카오톡으로 제보하기 ›</a></div>
     <p class="voice-lead">농민·축산인·어민이 직접 찍어 보낸 현장을 그대로 전하고, 담당 기관에 묻고, 답을 받아 다시 알립니다.</p>
     <div class="vod-g">${voice.slice(0,4).map(vcard).join("")}</div></section>
   <section class="vod"><div><div class="sec-h"><h2>KAF 영상 뉴스</h2><a href="#video">전체 보기 ›</a></div>
@@ -116,11 +117,11 @@ const DOCS={
 about:["회사소개",`<p>KAF뉴스는 주식회사 한국농수산티브이가 발행하는 농어업 전문 인터넷신문입니다. 유튜브 채널 한국농수산TV가 농업 현장에서 쌓아 온 취재를 글 기사로 전합니다.</p>
 <table><tbody>${row("제호","KAF뉴스")}${row("발행 법인","주식회사 한국농수산티브이")}${row("발행인·편집인","조세환")}${row("발행소","충청남도 홍성군 홍성읍 내포로251번길 45")}${row("보도 분야","농정·정책, 지원사업, 재배기술, 날씨·재해, 축산, 수산·어촌, 산림")}${row("보도 원칙","지원사업과 제도 기사는 정부·지방정부의 발표와 공고 원문을 근거로 씁니다. 마감이 지난 사업은 첫 화면에 싣지 않습니다. 농산물 가격 전망과 판매 시기 조언은 다루지 않습니다.")}</tbody></table>`],
 report:["기사제보 · 광고·제휴 문의",`<p>농어업 현장의 일, 피해, 제도에서 겪은 불편을 알려 주십시오. 제보자의 신원은 본인 동의 없이 밝히지 않습니다.</p>
-<table><tbody>${row("전화","010-8216-1253 · 010-8556-1010")}${row("이메일","tourpd70@gmail.com")}${row("보내실 내용","언제·어디서·무슨 일인지, 연락받을 번호, 사진이나 영상")}${row("영상 제보","<a class=\"t\" href=\"#voice\" style=\"color:var(--brand);text-decoration:underline\">현장의 목소리 — 1분 촬영법과 보내는 곳 보기</a>")}${row("광고·제휴","회사명, 담당자 연락처, 제안 내용을 이메일로 보내 주십시오.")}</tbody></table>`],
+<table><tbody>${row("카카오톡","<a class=\"t\" href=\""+KAKAO+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--brand);text-decoration:underline\">채널 한국농수산TV로 사진·영상 보내기</a>")}${row("전화","010-8216-1253 · 010-8556-1010")}${row("이메일","tourpd70@gmail.com")}${row("보내실 내용","언제·어디서·무슨 일인지, 연락받을 번호, 사진이나 영상")}${row("영상 제보","<a class=\"t\" href=\"#voice\" style=\"color:var(--brand);text-decoration:underline\">현장의 목소리 — 1분 촬영법과 보내는 곳 보기</a>")}${row("광고·제휴","회사명, 담당자 연락처, 제안 내용을 이메일로 보내 주십시오.")}</tbody></table>`],
 youth:["청소년보호정책",`<p>KAF뉴스는 청소년이 유해한 정보에 노출되지 않도록 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」과 「청소년 보호법」에 따라 청소년보호정책을 시행합니다.</p>
 <h3>1. 유해 정보 차단</h3><p>청소년에게 해로운 기사·광고·댓글이 실리지 않도록 게재 전에 확인하고, 발견하면 바로 내립니다.</p>
 <h3>2. 신고와 처리</h3><p>유해하다고 판단되는 내용을 아래 책임자에게 알려 주시면 확인 뒤 조치하고 결과를 알려 드립니다.</p>
-<h3>3. 청소년보호책임자</h3><table><tbody>${row("책임자","조세환 (발행인)")}${row("전화","010-8216-1253 · 010-8556-1010")}${row("이메일","tourpd70@gmail.com")}</tbody></table>
+<h3>3. 청소년보호책임자</h3><table><tbody>${row("책임자","조세환 (발행인)")}${row("카카오톡","<a class=\"t\" href=\""+KAKAO+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--brand);text-decoration:underline\">채널 한국농수산TV로 사진·영상 보내기</a>")}${row("전화","010-8216-1253 · 010-8556-1010")}${row("이메일","tourpd70@gmail.com")}</tbody></table>
 <p class="note">등록 신청 전에 법정 문구와 맞는지 다시 확인해야 하는 초안입니다.</p>`],
 privacy:["개인정보처리방침",`<p>KAF뉴스는 어떤 기사가 많이 읽히는지 알기 위해 구글 애널리틱스로 방문 통계(본 화면, 들어온 경로, 기기 종류)를 모읍니다. 이름이나 연락처는 여기에 들어가지 않습니다.</p><p>KAF뉴스는 기사제보와 문의에 답하는 데 필요한 정보(이름, 연락처, 제보 내용)만 받습니다. 받은 정보는 답변과 취재 확인에만 쓰고, 목적을 이루면 지체 없이 지웁니다.</p><table><tbody>${row("개인정보 보호책임자","조세환")}${row("문의","tourpd70@gmail.com · 010-8216-1253 · 010-8556-1010")}</tbody></table><p class="note">회원가입·댓글 기능을 붙이면 항목을 다시 써야 하는 초안입니다.</p>`],
 ethics:["윤리강령",`<p>KAF뉴스는 사실을 확인한 뒤 보도합니다. 근거는 공문과 공고 원문에서 찾고, 틀린 내용은 바로잡아 알립니다.</p><p>협찬·광고가 들어간 콘텐츠는 기사와 구분해 표시합니다. 취재원에게서 금품이나 부당한 편의를 받지 않습니다.</p><p>농어민의 사생활과 명예를 존중하고, 제보자의 신원을 보호합니다.</p>`]
@@ -154,7 +155,7 @@ function myPage(){
       ${dls.length?`<div class="p-dl"><b>놓치면 안 되는 마감</b>${dls.map(a=>`<div>${esc(a.deadlineLabel||a.title)}<span>${fmt(a.deadline)}까지</span></div>`).join("")}</div>`:""}
       ${rest.map(a=>`<div class="p-it"><p class="kick">${cn(a.cat)}</p><h3><a href="#a-${a.id}">${esc(a.title)}</a></h3><p class="ld">${esc(a.lead)}</p>${(a.body||[]).slice(0,2).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("")}
     </div>
-    <footer class="p-foot">kafnews.co.kr · 현장 제보는 카카오톡 채널 한국농수산TV</footer>
+    <footer class="p-foot">kafnews.co.kr · 현장 제보는 <a href="${KAKAO}" target="_blank" rel="noopener">카카오톡 채널 한국농수산TV</a></footer>
   </article>`;
 }
 document.addEventListener("change",e=>{
