@@ -1,0 +1,39 @@
+name: KAF 뉴스 쇼츠 만들기
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/videojobs/**"]
+permissions:
+  contents: write
+concurrency:
+  group: render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 준비
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk ffmpeg >/dev/null && break
+            timeout 120 sudo apt-get update -qq || true
+          done
+          python3 -m pip install --quiet --break-system-packages pillow edge-tts || python3 -m pip install --quiet pillow edge-tts
+      - name: 이미 만든 영상 확인
+        id: have
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view videos >/dev/null 2>&1 || gh release create videos --title "KAF 뉴스 쇼츠" --notes "자동으로 만든 KAF 속보 쇼츠. 유튜브 업로드는 대표님 확인 뒤."
+          echo "ids=$(gh release view videos --json assets -q '[.assets[].name|select(endswith(".mp4"))|rtrimstr(".mp4")]|join(",")')" >> "$GITHUB_OUTPUT"
+      - name: 영상 만들기
+        run: python3 tools/render_short.py "${{ steps.have.outputs.ids }}"
+      - name: 릴리스에 올리기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls out || exit 0
+          for f in out/*.mp4 out/*-thumb.jpg; do [ -e "$f" ] && gh release upload videos "$f" --clobber; done

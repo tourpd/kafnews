@@ -46,7 +46,7 @@ def parse(page):
 
 def level(it):
     text = it["title"] + " " + it["lead"][:250]
-    agri = bool(AGRI.search(text)) or bool(DEPT.search(it["lead"][:120] + it["meta"]))
+    agri = bool(AGRI.search(it["title"])) or bool(DEPT.search(it["lead"][:60] + " " + it["meta"]))
     if DISASTER.search(text):
         return "urgent"
     if agri and URGENT.search(it["title"]):
