@@ -116,6 +116,11 @@ const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
 const DOCS={
 about:["회사소개",`<p>KAF뉴스는 주식회사 한국농수산티브이가 발행하는 농어업 전문 인터넷신문입니다. 유튜브 채널 한국농수산TV가 농업 현장에서 쌓아 온 취재를 글 기사로 전합니다.</p>
 <table><tbody>${row("제호","KAF뉴스")}${row("발행 법인","주식회사 한국농수산티브이")}${row("발행인·편집인","조세환")}${row("발행소","충청남도 홍성군 홍성읍 내포로251번길 45")}${row("보도 분야","농정·정책, 지원사업, 재배기술, 날씨·재해, 축산, 수산·어촌, 산림")}${row("보도 원칙","지원사업과 제도 기사는 정부·지방정부의 발표와 공고 원문을 근거로 씁니다. 마감이 지난 사업은 첫 화면에 싣지 않습니다. 농산물 가격 전망과 판매 시기 조언은 다루지 않습니다.")}</tbody></table>`],
+app:["KAF뉴스 홈 화면에 추가하기",`<p><img src="/icons/icon-192.png" alt="KAF뉴스 아이콘" style="width:72px;height:72px;border-radius:14px;float:right;margin:0 0 10px 14px">휴대폰 바탕화면에 KAF뉴스 아이콘을 만들어 두면, 앱처럼 한 번 눌러 바로 오늘 농수산 뉴스를 볼 수 있습니다. 돈도 들지 않고 따로 설치할 것도 없습니다.</p>
+<h3>갤럭시 — 삼성 인터넷</h3><ol class="ah-steps"><li>kafnews.co.kr 을 엽니다</li><li>화면 아래 <b>≡ (메뉴)</b>를 누릅니다</li><li><b>현재 페이지 추가 → 홈 화면</b>을 누르고 <b>추가</b></li></ol>
+<h3>갤럭시 — 크롬</h3><ol class="ah-steps"><li>kafnews.co.kr 을 엽니다</li><li>오른쪽 위 <b>⋮</b>를 누릅니다</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>추가</b></li></ol>
+<h3>아이폰 — 사파리</h3><ol class="ah-steps"><li>kafnews.co.kr 을 엽니다</li><li>아래쪽 <b>공유 버튼(네모에 위 화살표)</b>을 누릅니다</li><li><b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b></li></ol>
+<p>화면 맨 위 초록 띠의 <b>[홈 화면에 추가]</b> 단추가 보이면 그것만 누르셔도 됩니다.</p>`],
 report:["기사제보 · 광고·제휴 문의",`<p>농어업 현장의 일, 피해, 제도에서 겪은 불편을 알려 주십시오. 제보자의 신원은 본인 동의 없이 밝히지 않습니다.</p>
 <table><tbody>${row("카카오톡","<a class=\"t\" href=\""+KAKAO+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--brand);text-decoration:underline\">채널 한국농수산TV로 사진·영상 보내기</a>")}${row("전화","010-8216-1253 · 010-8556-1010")}${row("이메일","tourpd70@gmail.com")}${row("보내실 내용","언제·어디서·무슨 일인지, 연락받을 번호, 사진이나 영상")}${row("영상 제보","<a class=\"t\" href=\"#voice\" style=\"color:var(--brand);text-decoration:underline\">현장의 목소리 — 1분 촬영법과 보내는 곳 보기</a>")}${row("광고·제휴","회사명, 담당자 연락처, 제안 내용을 이메일로 보내 주십시오.")}</tbody></table>`],
 youth:["청소년보호정책",`<p>KAF뉴스는 청소년이 유해한 정보에 노출되지 않도록 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」과 「청소년 보호법」에 따라 청소년보호정책을 시행합니다.</p>
@@ -216,3 +221,15 @@ async function boot(){
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,4000);
 }
 boot();
+
+/* 홈 화면에 추가 — 안드로이드는 바로 설치 창, 아이폰·설치 창이 안 뜨는 폰은 #app 안내 화면 */
+(()=>{let dp=null;const bar=document.getElementById("addhome");if(!bar)return;
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+ const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ let no=false;try{no=localStorage.getItem("kafAddHome")==="no"}catch(e){}
+ const mob=/Android|iPhone|iPad|SamsungBrowser/i.test(navigator.userAgent);
+ if(!app&&!no&&mob)bar.style.display="flex";
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(!app&&!no)bar.style.display="flex"});
+ document.getElementById("ahbtn").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;bar.style.display="none"}else location.hash="#app"};
+ document.getElementById("ahx").onclick=()=>{bar.style.display="none";try{localStorage.setItem("kafAddHome","no")}catch(e){}};
+ addEventListener("appinstalled",()=>bar.style.display="none");})();
