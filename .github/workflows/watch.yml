@@ -1,0 +1,29 @@
+name: KAF 속보 감시
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"   # 10분마다 정부 보도자료 확인
+permissions:
+  contents: write
+concurrency:
+  group: watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 지난 상태 가져오기 (watch-state 가지)
+        run: |
+          git fetch -q origin watch-state && git show origin/watch-state:watch.json > data/watch.json || echo "처음 실행"
+      - name: 정부 발표 확인
+        run: python3 tools/watch_official.py
+      - name: 상태 저장 (사이트 main 은 건드리지 않음)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          d=$(mktemp -d); cp data/watch.json "$d/watch.json"; cd "$d"
+          git init -q -b watch-state && git add watch.json
+          git -c user.name="KAF News" -c user.email="tourpd@naver.com" commit -q -m "속보 감시 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" watch-state
