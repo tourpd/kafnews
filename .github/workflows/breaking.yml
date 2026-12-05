@@ -1,0 +1,35 @@
+name: YTN 속보 감시
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"   # 10분마다
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: breaking
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 속보 읽기
+        run: python3 tools/breaking.py
+      - name: 사이트에 올리기
+        run: |
+          git config user.name "KAF News"
+          git config user.email "tourpd@naver.com"
+          git add data/breaking.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "속보 띠 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && break; sleep 5; done
+      - name: 대표님께 알림
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f /tmp/new_alerts.md ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat /tmp/new_title.txt)" --body-file /tmp/new_alerts.md --assignee tourpd || \
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat /tmp/new_title.txt)" --body-file /tmp/new_alerts.md
+          fi

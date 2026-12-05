@@ -199,13 +199,18 @@ function route(){
 const d=new Date();
 document.getElementById("today").textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
 const tk=document.getElementById("tick");let ti=0;
-function tick(){const L=A.filter(live).slice(0,6);if(!L.length)return;const a=L[ti%L.length];tk.textContent=a.title;tk.href="#a-"+a.id;ti++}
+let BR=[];
+function tick(){const tb=document.querySelector(".tick b");const B=BR.filter(x=>x.live).slice(0,5);
+  const L=[...B.map(x=>({br:1,x})),...A.filter(live).slice(0,6).map(a=>({a}))];if(!L.length)return;const it=L[ti%L.length];ti++;
+  if(it.br){tb.textContent="속보";tb.className="br";tk.textContent=`${it.x.title} (YTN ${it.x.time.slice(11)})`;tk.href=it.x.url;tk.target="_blank";tk.rel="noopener"}
+  else{tb.textContent="최신";tb.className="";tk.textContent=it.a.title;tk.href="#a-"+it.a.id;tk.removeAttribute("target")}}
 async function boot(){
   view.innerHTML=`<p class="empty">기사를 불러오는 중입니다.</p>`;
   try{[A,V]=await Promise.all([fetch("data/articles.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json())])}
   catch(e){view.innerHTML=`<p class="empty">기사를 불러오지 못했습니다. 화면을 새로 고쳐 주십시오.</p>`;return}
   A.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));
   try{AD=await fetch("data/ads.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){AD=[]}
+  try{BR=await fetch("data/breaking.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){BR=[]}
   try{Q=await fetch("data/voices.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){Q=[]}
   window.addEventListener("hashchange",route);route();tick();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,4000);
