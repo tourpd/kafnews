@@ -1,0 +1,13 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sL -A "Mozilla/5.0" "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792390" -o v.html; wc -c v.html
+          grep -o 'href="[^"]*[Dd]own[^"]*"' v.html | head -10
+          grep -o '[^"]*\.pdf[^"]*' v.html | head -5
+          python3 -c "
+          s=open('v.html',encoding='utf-8',errors='ignore').read()
+          i=s.find('view_cont'); print(i); print(s[i:i+1500] if i>0 else s[s.find('첨부'):s.find('첨부')+1500])"
