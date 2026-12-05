@@ -18,7 +18,7 @@ const yurl=(id,kind)=>kind==="shorts"?"https://www.youtube.com/shorts/"+id:"http
 // 사진: 유튜브 썸네일을 시도하고, 막힌 곳에서는 색 칸으로 남는다
 const ph=(color,label,vid,play,card)=>`<span class="ph${play?" play":""}" style="--c1:${color}">${vid?`<img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:card?`<img src="${card.startsWith("img/")?card:"img/"+card+".png"}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${label||""}</span></span>`;
 const pf=a=>a.photo&&a.photo.file?a.photo.file:null;
-const aph=(a,l)=>ph(cc(a.cat),l||cn(a.cat),pf(a)?null:a.video,!!(a.video&&pf(a)),pf(a)||(a.video?null:a.id));
+const aph=(a,l)=>ph(cc(a.cat),l||cn(a.cat),pf(a)?null:a.video,!!(a.video&&pf(a)),pf(a)||(a.video?null:(a.cat==="notice"?a.id:"img/d/"+a.cat+".jpg")));
 const alink=(a,inner)=>`<a href="#a-${a.id}">${inner}</a>`;
 const of=c=>A.filter(a=>a.cat===c);
 const vcard=v=>`<a href="${yurl(v.id,v.kind)}">${ph("#1c5a44",v.kind==="shorts"?"쇼츠":"영상",v.id,true)}<h3 class="t">${esc(v.title)}</h3></a>`;
@@ -79,7 +79,7 @@ function art(a){
     <div class="by meta"><span>KAF뉴스</span><span>입력 ${fmt(a.date)}</span>${a.deadline?`<span class="${live(a)?"dl-on":"dl-off"}">${live(a)?"마감 "+fmt(a.deadline):"마감된 사업입니다"}</span>`:""}</div>
     <div class="txt">
       <p class="sub">${esc(a.lead)}</p>
-      ${a.video?`<div class="vembed${a.videoKind==="shorts"?" tall":""}"><iframe src="https://www.youtube-nocookie.com/embed/${a.video}" title="${esc(a.title)} 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="vcap"><a class="t" href="${yurl(a.video,a.videoKind)}">한국농수산TV 유튜브에서 보기 ›</a></p>`:(pf(a)?`<figure class="afig"><img src="${pf(a)}" alt="${esc(a.title)}" onerror="this.src='img/${a.id}.png';this.nextElementSibling.textContent='그림 KAF뉴스'"><figcaption>사진 ${esc(a.photo.credit||"")}</figcaption></figure>`:`<figure class="afig"><img src="img/${a.id}.png" alt="${esc(a.fig||a.title)}" onerror="this.parentNode.remove()"><figcaption>그림 KAF뉴스</figcaption></figure>`)}
+      ${a.video?`<div class="vembed${a.videoKind==="shorts"?" tall":""}"><iframe src="https://www.youtube-nocookie.com/embed/${a.video}" title="${esc(a.title)} 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="vcap"><a class="t" href="${yurl(a.video,a.videoKind)}">한국농수산TV 유튜브에서 보기 ›</a></p>`:(pf(a)?`<figure class="afig"><img src="${pf(a)}" alt="${esc(a.title)}" onerror="this.onerror=null;this.src='img/d/${a.cat}.jpg';this.nextElementSibling.textContent='KAF뉴스 자료 이미지'"><figcaption>사진 ${esc(a.photo.credit||"")}</figcaption></figure>`:`<figure class="afig"><img src="img/${a.id}.png" alt="${esc(a.fig||a.title)}" onerror="this.parentNode.remove()"><figcaption>그림 KAF뉴스</figcaption></figure>`)}
       ${(a.body||[]).map(p=>`<p>${esc(p)}</p>`).join("")}
       ${a.sponsored?"":adsOf("article").slice(0,1).map(adBand).join("")}
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}

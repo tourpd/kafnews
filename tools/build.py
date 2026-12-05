@@ -43,6 +43,38 @@ def when(a):
     return datetime.datetime(y, m, d, 6, 0, tzinfo=KST)
 
 
+DEFAULT_RULES = [  # 사진 없는 기사에 넣을 분야별 기본 사진(제미나이로 만든 그림). 숫자 카드는 기사 사진으로 쓰지 않는다(대표 규칙 2026-12-05)
+    ("weather", r"비|호우|폭우|장마|태풍|강수|침수", "weather-rain"),
+]
+
+
+def fill_default_photos(arts):
+    """img/p 사진이 없는 기사에 분야별 기본 사진을 넣고 articles.json 에 적어 둔다."""
+    import re, shutil
+    changed = False
+    for a in arts:
+        if a.get("cat") == "notice":
+            continue
+        f = ROOT / "img/p" / (a["id"] + ".jpg")
+        if f.exists():
+            continue
+        key = a.get("cat", "")
+        text = a.get("title", "") + " " + a.get("lead", "")
+        for cat, pat, k in DEFAULT_RULES:
+            if cat == key and re.search(pat, text):
+                key = k
+                break
+        src = ROOT / "img/d" / (key + ".jpg")
+        if not src.exists():
+            src = ROOT / "img/d" / "policy.jpg"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, f)
+        a["photo"] = {"file": "img/p/%s.jpg" % a["id"], "credit": "KAF뉴스 자료 이미지(AI 생성)", "title": "default-" + key, "default": True}
+        changed = True
+        print("기본 사진 넣음 %s ← %s" % (a["id"], src.name))
+    return changed
+
+
 def main():
     try:  # 영상·사진 없는 기사에 넣을 그림
         import subprocess
@@ -51,6 +83,8 @@ def main():
     except Exception as ex:
         print("기사 그림 건너뜀: %s" % ex)
     arts = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
+    if fill_default_photos(arts):
+        (ROOT / "data/articles.json").write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in arts) + "\n]\n", encoding="utf-8")
     arts.sort(key=lambda a: (a["date"], a["id"]), reverse=True)
     tpl = (ROOT / "index.html").read_text(encoding="utf-8")
     out = ROOT / "a"
