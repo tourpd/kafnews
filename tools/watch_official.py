@@ -44,6 +44,27 @@ def parse(page):
     return out
 
 
+def body_of(it):
+    """보도자료 첨부 PDF 원문 글자를 꺼낸다(기사 사실 확인용)."""
+    try:
+        req = urllib.request.Request(it["url"], headers=UA)
+        v = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        it["kogl1"] = "유형1" in v or "제1유형" in v
+        for m in re.finditer(r'href="(/common/download\.do\?fileId=\d+&amp;tblKey=\w+)"[^>]*>(.*?)</a>', v, re.S):
+            name = clean(m.group(2))
+            if name.lower().endswith(".pdf"):
+                it["file"] = name
+                raw = urllib.request.urlopen(urllib.request.Request(
+                    "https://www.korea.kr" + html.unescape(m.group(1)), headers=UA), timeout=60).read()
+                import io
+                from pypdf import PdfReader
+                text = "\n".join((pg.extract_text() or "") for pg in PdfReader(io.BytesIO(raw)).pages[:6])
+                it["body"] = re.sub(r"[ \t]+", " ", text)[:7000]
+                return
+    except Exception as ex:
+        print("원문 읽기 실패", it["id"], ex)
+
+
 def level(it):
     text = it["title"] + " " + it["lead"][:250]
     agri = bool(AGRI.search(it["title"])) or bool(DEPT.search(it["lead"][:60] + " " + it["meta"]))
@@ -79,6 +100,7 @@ def main():
             if lv and not first:  # 처음 돌 때는 지난 자료를 쌓지 않고 기준만 잡는다
                 it["level"] = lv
                 it["found"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 9 * 3600))
+                body_of(it)
                 new.append(it)
         time.sleep(2)
     st["queue"] = (new + st.get("queue", []))[:40]

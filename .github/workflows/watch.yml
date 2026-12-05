@@ -18,7 +18,9 @@ jobs:
         run: |
           git fetch -q origin watch-state && git show origin/watch-state:watch.json > data/watch.json || echo "처음 실행"
       - name: 정부 발표 확인
-        run: python3 tools/watch_official.py
+        run: |
+          python3 -m pip install --quiet --break-system-packages pypdf 2>/dev/null || python3 -m pip install --quiet pypdf
+          python3 tools/watch_official.py
       - name: 상태 저장 (사이트 main 은 건드리지 않음)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
