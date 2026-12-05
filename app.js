@@ -205,10 +205,11 @@ const d=new Date();
 document.getElementById("today").textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
 const tk=document.getElementById("tick");let ti=0;
 let BR=[];
-function tick(){const tb=document.querySelector(".tick b");const B=BR.filter(x=>x.live).slice(0,5);
-  const L=[...B.map(x=>({br:1,x})),...A.filter(live).slice(0,6).map(a=>({a}))];if(!L.length)return;const it=L[ti%L.length];ti++;
-  if(it.br){tb.textContent="속보";tb.className="br";tk.textContent=`${it.x.title} (YTN ${it.x.time.slice(11)})`;tk.href=it.x.url;tk.target="_blank";tk.rel="noopener"}
-  else{tb.textContent="최신";tb.className="";tk.textContent=it.a.title;tk.href="#a-"+it.a.id;tk.removeAttribute("target")}}
+/* 속보 띠: YTN으로 내보내지 않는다. KAF뉴스가 다시 쓴 속보 기사만 띠에 올리고 우리 기사로 연결한다 */
+function tick(){const tb=document.querySelector(".tick b");const seen=new Set();
+  const B=BR.filter(x=>x.live&&x.article).map(x=>A.find(a=>a.id===x.article)).filter(a=>a&&!seen.has(a.id)&&seen.add(a.id)).slice(0,5);
+  const L=[...B.map(a=>({br:1,a})),...A.filter(a=>live(a)&&!seen.has(a.id)).slice(0,6).map(a=>({a}))];if(!L.length)return;const it=L[ti%L.length];ti++;
+  tb.textContent=it.br?"속보":"최신";tb.className=it.br?"br":"";tk.textContent=it.a.title;tk.href="#a-"+it.a.id;tk.removeAttribute("target");tk.removeAttribute("rel")}
 async function boot(){
   view.innerHTML=`<p class="empty">기사를 불러오는 중입니다.</p>`;
   try{[A,V]=await Promise.all([fetch("data/articles.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json())])}
