@@ -73,6 +73,20 @@ p{margin:0}
 .btn{border:1px solid var(--brand);color:var(--brand);background:var(--paper);padding:8px 14px;font-size:14px;font-weight:600;border-radius:2px}
 .btn.solid{background:var(--brand);color:#fff}
 .btn:hover{background:var(--brand-2);color:#fff}
+.sbtn{display:inline-flex;align-items:center;gap:5px}
+.sbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sform{display:flex;gap:8px;margin:18px 0 10px}
+.sform input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--brand);border-radius:3px;background:var(--paper);color:var(--ink)}
+.sform input:focus{outline:3px solid rgba(14,59,44,.18)}
+.sform button{font:inherit;font-size:17px;font-weight:700;padding:0 20px;border:0;border-radius:3px;background:var(--brand);color:#fff;cursor:pointer}
+.schips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.schips a{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;color:var(--sub);background:var(--wash)}
+.schips a:hover{border-color:var(--brand);color:var(--brand)}
+.scount{color:var(--sub);font-size:15px;margin:14px 0 2px}
+.list mark,.svlist mark{background:#fff1a8;color:inherit;padding:0 1px}
+.svlist{list-style:none;padding:0;margin:0}
+.svlist li{padding:12px 0;border-bottom:1px solid var(--line)}
+.svlist a{font-weight:600}
 
 .gnb{background:var(--brand);position:sticky;top:0;z-index:20;border-bottom:3px solid var(--accent)}
 .gnb .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
@@ -412,6 +426,7 @@ main{padding-bottom:0}
   <div class="acts">
     <a class="btn" href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener">카톡 제보</a>
     <a class="btn solid" href="https://www.youtube.com/@tourpd">영상 뉴스</a>
+    <a class="btn sbtn" href="#search" aria-label="기사 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>검색</a>
   </div>
 </div></header>
 
@@ -455,6 +470,6 @@ main{padding-bottom:0}
   <a href="#video" data-t="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>영상</a>
   <a href="#voice" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

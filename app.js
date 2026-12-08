@@ -174,6 +174,51 @@ document.addEventListener("change",e=>{
 document.addEventListener("click",e=>{if(e.target.closest("[data-myprint]"))window.print()});
 const doc=k=>`<h1 class="page-h">${DOCS[k][0]}</h1><div class="doc">${DOCS[k][1]}</div>`;
 
+/* 기사 검색 — 주소는 #search/검색어. 제목·요약·본문·분야·작물·근거 기관에서 찾는다 */
+const SCHIPS=["폭설","구제역","직불금","청년농","양식","농작물 보험","딸기"];
+const norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ");
+const terms=q=>norm(q).split(" ").filter(Boolean).slice(0,6);
+const hl=(s,t)=>{let h=esc(s);t.forEach(w=>{const k=esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");h=h.replace(new RegExp(k,"gi"),m=>`<mark>${m}</mark>`)});return h};
+function searchHits(q){
+  const t=terms(q);if(!t.length)return {t,arts:[],vids:[]};
+  const arts=A.map(a=>{
+    const ti=norm(a.title),le=norm(a.lead),all=[ti,le,norm((a.body||[]).join(" ")),norm(cn(a.cat)),norm((a.crops||[]).join(" ")),norm((a.src||[]).map(s=>s.name).join(" ")),norm(a.deadlineLabel)].join(" ");
+    if(!t.every(w=>all.includes(w)))return null;
+    const sc=t.reduce((n,w)=>n+(ti.includes(w)?10:0)+(le.includes(w)?3:0),0)+(live(a)?2:0);
+    return {a,sc}}).filter(Boolean).sort((x,y)=>y.sc-x.sc||(x.a.date<y.a.date?1:-1)).map(x=>x.a);
+  const vids=V.filter(v=>t.every(w=>norm(v.title).includes(w)));
+  return {t,arts,vids};
+}
+function searchList(q){
+  const {t,arts,vids}=searchHits(q);
+  if(!t.length)return `<p class="scount">찾을 낱말을 넣어 주십시오. 예: 폭설, 구제역, 직불금, 딸기</p>`;
+  if(!arts.length&&!vids.length)return `<p class="scount">「${esc(q)}」 기사를 찾지 못했습니다. 낱말을 줄이거나 다른 말로 찾아 보십시오.</p>`;
+  return `<p class="scount">「${esc(q)}」 기사 ${arts.length}건${vids.length?` · 영상 ${vids.length}건`:""}</p>
+    ${arts.length?`<div class="list">${arts.slice(0,50).map(a=>alink(a,`${aph(a)}<span><span class="kick">${cn(a.cat)}${live(a)?"":" · 마감"}</span><h3 class="t">${hl(a.title,t)}</h3><p>${hl(a.lead,t)}</p><span class="meta">${fmt(a.date)}</span></span>`)).join("")}</div>`:""}
+    ${vids.length?`<div class="sec-h" style="margin-top:28px"><h2>영상</h2></div><ul class="svlist">${vids.slice(0,20).map(v=>`<li><a class="t" href="${yurl(v.id,v.kind)}">${hl(v.title,t)}</a></li>`).join("")}</ul>`:""}`;
+}
+function searchPage(q){
+  return `<div class="cols"><section><h1 class="page-h">기사 검색</h1>
+    <form class="sform" role="search" data-sform><input type="search" name="q" value="${esc(q)}" placeholder="작물, 지역, 사업 이름으로 찾기" aria-label="검색어" autocomplete="off" enterkeyhint="search"><button>찾기</button></form>
+    <div class="schips">${SCHIPS.map(s=>`<a href="#search/${encodeURIComponent(s)}">${s}</a>`).join("")}</div>
+    <div id="sres">${q?searchList(q):""}</div>
+  </section>${side()}</div>`;
+}
+let sT=0;
+document.addEventListener("input",e=>{
+  if(!e.target.matches("[data-sform] input"))return;
+  clearTimeout(sT);sT=setTimeout(()=>{const q=e.target.value.trim();
+    document.getElementById("sres").innerHTML=q?searchList(q):"";
+    history.replaceState(null,"","#search"+(q?"/"+encodeURIComponent(q):""))},200);
+});
+document.addEventListener("submit",e=>{
+  if(!e.target.matches("[data-sform]"))return;e.preventDefault();
+  const i=e.target.querySelector("input"),q=i.value.trim();i.blur();
+  document.getElementById("sres").innerHTML=q?searchList(q):"";
+  history.replaceState(null,"","#search"+(q?"/"+encodeURIComponent(q):""));
+  try{if(window.gtag&&q)gtag("event","search",{search_term:q})}catch(_){}
+});
+
 const PID=(location.pathname.match(/\/a\/([\w-]+)\.html$/)||[])[1];
 const aurl=id=>"https://kafnews.co.kr/a/"+id+".html";
 document.addEventListener("click",async e=>{
@@ -193,6 +238,7 @@ function route(){
   else if(h==="voice"||(h.startsWith("voice-")&&WHO[h.slice(6)])){html=voicePage(h.slice(6)||null);on="voice"}
   else if(h==="video"){html=videoPage();on=h}
   else if(h==="my"){html=myPage();on=h}
+  else if(h==="search"||h.startsWith("search/")){let q="";try{q=decodeURIComponent(h.slice(7))}catch(_){q=h.slice(7)}html=searchPage(q);on="search"}
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
   view.innerHTML=html;
@@ -200,6 +246,7 @@ function route(){
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`+Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")+Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("");
   document.querySelectorAll(".tabbar a").forEach(x=>x.classList.toggle("on",x.dataset.t===(on||h)));
   window.scrollTo(0,0);
+  if(on==="search"){const i=view.querySelector("[data-sform] input");if(i&&!i.value)i.focus()}
 }
 const d=new Date();
 document.getElementById("today").textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
