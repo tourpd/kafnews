@@ -1,9 +1,9 @@
 // KAF뉴스 — 기사는 data/articles.json, 영상은 data/videos.json 에서 읽는다
 const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e"],weather:["날씨·재해","#2c4a7c"],livestock:["축산","#8a2f2a"],fishery:["수산·어촌","#12606b"],forest:["산림","#2f6b3a"],tech:["재배기술","#3d6b2f"],machine:["농자재·농기계","#4a4a52"]};
-const EXTRA={voice:"현장의 목소리",video:"영상뉴스",my:"나의 신문"};
+const EXTRA={voice:"현장의 목소리",comments:"댓글 여론",video:"영상뉴스",my:"나의 신문"};
 const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
 let Q=[];
-let A=[],V=[],AD=[];
+let A=[],V=[],AD=[],CM=[];
 const KAKAO="https://pf.kakao.com/_tySHxj/chat";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -54,6 +54,7 @@ function home(){
   </div>
   ${adsOf("band").slice(0,1).map(adBand).join("")}
   <div class="secs">${secs}</div>
+  ${commentsHome()}
   <section class="voice"><div class="sec-h"><h2>현장의 목소리</h2><a href="${KAKAO}" target="_blank" rel="noopener">카카오톡으로 제보하기 ›</a></div>
     <p class="voice-lead">농민·축산인·어민이 직접 찍어 보낸 현장을 그대로 전하고, 담당 기관에 묻고, 답을 받아 다시 알립니다.</p>
     <div class="vod-g">${voice.slice(0,4).map(vcard).join("")}</div></section>
@@ -85,6 +86,39 @@ function art(a){
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}
       <div class="share"><button class="k" data-share="${a.id}">이 기사 보내기</button><button data-copy="${a.id}">주소 복사</button></div>
     </div></article>${side()}</div>`;
+}
+/* 댓글 여론 — 농수축산·임업 분야에서 그날 댓글이 가장 많이 몰린 유튜브 영상과 댓글 흐름. 데이터는 data/comments.json */
+const CMF={farm:"농업",livestock:"축산",fishery:"수산",forest:"임업"};
+const cmLive=l=>l.filter(x=>x&&x.video&&x.video.id&&x.date).sort((a,b)=>a.date<b.date?1:-1);
+const num=n=>Number(n||0).toLocaleString("ko-KR");
+function cmCard(x,full){
+  const v=x.video,f=CMF[x.field]||"농수축산";
+  const iss=(x.issues||[]).map(i=>`<li>${esc(i)}</li>`).join("");
+  const top=(x.top||[]).slice(0,3).map(t=>`<li>“${esc(t.text)}”${t.likes?` <small>공감 ${num(t.likes)}</small>`:""}</li>`).join("");
+  const st=x.stance||null;
+  return `<article class="cm">
+    <p class="kick">${f} · ${fmt(x.date)} 기준</p>
+    <h3 class="t"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></h3>
+    <p class="meta">${esc(v.channel||"")} · 댓글 ${num(v.comments)}개${v.delta?` (하루 새 ${num(v.delta)}개 늘어남)`:""} · 조회 ${num(v.views)}회</p>
+    ${x.summary?`<p>${esc(x.summary)}</p>`:""}
+    ${full&&st?`<div class="cm-st">${[["찬성·공감","agree"],["반대·비판","disagree"],["분노","anger"],["불안·걱정","worry"]].filter(k=>st[k[1]]!=null).map(k=>`<span><b>${esc(st[k[1]])}%</b>${k[0]}</span>`).join("")}</div>`:""}
+    ${iss?`<p class="cm-h">댓글이 가장 많이 말한 것</p><ol class="cm-l">${iss}</ol>`:""}
+    ${full&&top?`<p class="cm-h">공감을 많이 받은 댓글</p><ul class="cm-q">${top}</ul>`:""}
+    ${x.meaning?`<p class="cm-m"><b>여론의 뜻</b> ${esc(x.meaning)}</p>`:""}
+    ${full&&x.kaf?`<p class="vcap"><a class="t" href="${esc(x.kaf)}">KAF뉴스 관련 기사 보기 ›</a></p>`:""}
+  </article>`;
+}
+function commentsPage(){
+  const L=cmLive(CM);
+  return `<h1 class="page-h">댓글 여론</h1>
+  <p class="voice-lead" style="margin-top:14px">농업·축산·수산·임업 분야에서 그날 댓글이 가장 많이 몰린 유튜브 영상을 찾아, 댓글이 무엇을 말하는지 정리합니다. 농어민과 축산인이 어떤 일에 반응하는지 기사보다 먼저 보여 주는 지표입니다.</p>
+  ${L.length?L.slice(0,12).map(x=>cmCard(x,true)).join(""):`<p class="empty">댓글 여론 집계를 준비하고 있습니다. 첫 집계가 나오면 이곳에 실립니다.</p>`}
+  <div class="note" style="margin-top:22px"><b>읽는 법</b> 유튜브에 댓글을 남긴 사람들의 반응이며 농어민 전체의 의견이 아닙니다. 영상 시청자층에 따라 한쪽으로 쏠릴 수 있습니다. 광고성·도배 댓글은 뺐고, 댓글 작성자의 이름은 싣지 않습니다. 특정인을 겨냥한 비방은 싣지 않습니다.</div>`;
+}
+function commentsHome(){
+  const L=cmLive(CM).slice(0,3);if(!L.length)return "";
+  return `<section class="voice cm-home"><div class="sec-h"><h2>오늘의 댓글 여론</h2><a href="#comments">더 보기 ›</a></div>
+    <p class="voice-lead">농수축산·임업 영상 가운데 댓글이 가장 많이 몰린 곳의 반응을 정리했습니다.</p>${L.map(x=>cmCard(x,false)).join("")}</section>`;
 }
 function voicePage(who){
   const v=vsec("voice").filter(x=>!who||(x.who||"farm")===who);
@@ -236,6 +270,7 @@ function route(){
   if(a){html=art(a);on=a.cat}
   else if(CATS[h]){html=cat(h);on=h}
   else if(h==="voice"||(h.startsWith("voice-")&&WHO[h.slice(6)])){html=voicePage(h.slice(6)||null);on="voice"}
+  else if(h==="comments"){html=commentsPage();on="comments"}
   else if(h==="video"){html=videoPage();on=h}
   else if(h==="my"){html=myPage();on=h}
   else if(h==="search"||h.startsWith("search/")){let q="";try{q=decodeURIComponent(h.slice(7))}catch(_){q=h.slice(7)}html=searchPage(q);on="search"}
@@ -264,6 +299,7 @@ async function boot(){
   A.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));
   try{AD=await fetch("data/ads.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){AD=[]}
   try{BR=await fetch("data/breaking.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){BR=[]}
+  try{CM=await fetch("data/comments.json",{cache:"no-cache"}).then(r=>r.json());if(!Array.isArray(CM))CM=[]}catch(e){CM=[]}
   try{Q=await fetch("data/voices.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){Q=[]}
   window.addEventListener("hashchange",route);route();tick();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,4000);
