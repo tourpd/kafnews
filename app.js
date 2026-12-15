@@ -278,7 +278,7 @@ function route(){
   else html=home();
   view.innerHTML=html;
   document.title=a?a.title+" - KAF뉴스":"KAF뉴스";
-  gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`+Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")+Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("");
+  gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`+Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")+Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("")+`<a href="/global.html" lang="en" title="Global partnership — English, 中文, 日本語, 한국어">Global</a>`;
   document.querySelectorAll(".tabbar a").forEach(x=>x.classList.toggle("on",x.dataset.t===(on||h)));
   window.scrollTo(0,0);
   if(on==="search"){const i=view.querySelector("[data-sform] input");if(i&&!i.value)i.focus()}

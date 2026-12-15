@@ -133,6 +133,8 @@ def main():
 
     today = datetime.datetime.now(KST).date().isoformat()
     urls = ["<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq></url>" % (SITE, today)]
+    if (ROOT / "global.html").exists():  # 해외 제휴 안내(영·중·일·한)
+        urls.append("<url><loc>%s/global.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq></url>" % (SITE, today))
     urls += ["<url><loc>%s/a/%s.html</loc><lastmod>%s</lastmod></url>" % (SITE, a["id"], a["date"]) for a in arts]
     (ROOT / "sitemap.xml").write_text(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n%s\n</urlset>\n"
