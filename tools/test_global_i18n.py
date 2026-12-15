@@ -17,9 +17,15 @@ class Nodes(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.items = []
+        self.tabs = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        # 상단 언어 탭은 페이지에 적힌 순서 그대로 읽어 온다.
+        if a.get("role") == "tab" and a.get("data-set"):
+            self.tabs.append({"set": a["data-set"], "lang": a.get("lang", ""),
+                              "selected": a.get("aria-selected", "")})
+            return
         key = a.get("data-i18n") or a.get("data-i18n-html")
         if key:
             self.items.append({"tag": tag, "key": key, "html": "data-i18n-html" in a,
@@ -28,9 +34,10 @@ class Nodes(HTMLParser):
 
 n = Nodes(); n.feed(src)
 print("본문 요소 %d개" % len(n.items))
+print("탭 순서:", " · ".join(d["set"] for d in n.tabs) or "(없음)")
 
 PAGE_JS = code
-CFG = json.dumps({"nodes": n.items, "json": json.dumps(T, ensure_ascii=False)},
+CFG = json.dumps({"nodes": n.items, "tabs": n.tabs, "json": json.dumps(T, ensure_ascii=False)},
                  ensure_ascii=False)
 
 prelude = r"""
@@ -60,7 +67,14 @@ var RESULTS = {errors: []};
   });
 
   var nodes = CFG.nodes.map(function(d){ return new El(d.tag, d.attrs); });
-  var tabs = ["en","zh","ja","ko"].map(function(l){ return new El("button", {"data-set": l}); });
+  var tabs = CFG.tabs.map(function(d){
+    var e = new El("button", {"data-set": d.set, "lang": d.lang, "aria-selected": d.selected});
+    e.textContent = d.set; return e;
+  });
+  function tabOf(set){
+    for (var i = 0; i < tabs.length; i++) if (tabs[i]._attrs["data-set"] === set) return tabs[i];
+    return null;
+  }
   var langBox = new El("div", {});
   var i18nScript = new El("script", {"id": "i18n"}); i18nScript.textContent = CFG.json;
   var tplBox = new El("pre", {"id": "tplbox"});
@@ -104,15 +118,16 @@ var RESULTS = {errors: []};
 
   RESULTS.afterLoad = {
     lang: html.lang || html._attrs.lang || "",
-    selected: tabs.map(function(t){ return t._attrs["aria-selected"]; }),
-    titles: tabs.map(function(t){ return t.tabIndex; })
+    selected: tabs.map(function(t){ return t._attrs["data-set"] + ":" + t._attrs["aria-selected"]; }),
+    titles: tabs.map(function(t){ return t._attrs["data-set"] + ":" + t.tabIndex; })
   };
 
   // 中文 탭을 누른 것처럼
-  langBox.fire("click", {target: tabs[1]});
+  langBox.fire("click", {target: tabOf("zh")});
   RESULTS.afterZh = {
     lang: html.lang || html._attrs.lang || "",
-    selected: tabs.map(function(t){ return t._attrs["aria-selected"]; }),
+    selected: tabs.map(function(t){ return t._attrs["data-set"] + ":" + t._attrs["aria-selected"]; }),
+    focused: tabs.filter(function(t){ return t.tabIndex === 0; }).map(function(t){ return t._attrs["data-set"]; }),
     title: document.title,
     desc: metaDesc._attrs.content || "",
     tpl: tplBox._text
@@ -122,7 +137,7 @@ var RESULTS = {errors: []};
             html: el._attrs["data-i18n-html"] ? el._html : null, text: el._text};
   });
   // 다시 English 탭
-  langBox.fire("click", {target: tabs[0]});
+  langBox.fire("click", {target: tabOf("en")});
   RESULTS.afterEn = { lang: html.lang || "", title: document.title, tpl: tplBox._text };
 
   RESULTS.nodes = nodes.map(function(el){
@@ -156,11 +171,16 @@ print("中文 적용:", "OK (%d개 일치)" % len(n.items) if not bad else "%d�
 for k, w, a in bad[:8]:
     print("  - %-16s 기대=%r 실제=%r" % (k, (w or "")[:50], (a or "")[:50]))
 
+sets = [d["set"] for d in n.tabs]
 conclusion = []
+if sorted(sets) != sorted(T) or len(set(sets)) != len(sets):
+    conclusion.append("탭 data-set=%r (사전 언어 %r)" % (sets, sorted(T)))
 if out["afterZh"]["lang"] != "zh-CN": conclusion.append("html lang=%r" % out["afterZh"]["lang"])
 if "海外合作" not in out["afterZh"]["title"]: conclusion.append("제목=%r" % out["afterZh"]["title"])
 if "收件人" not in out["afterZh"]["tpl"]: conclusion.append("복사 양식이 중문이 아님")
-if out["afterZh"]["selected"] != ["false", "true", "false", "false"]: conclusion.append("탭 선택=%r" % out["afterZh"]["selected"])
+wantSel = [s + (":true" if s == "zh" else ":false") for s in sets]
+if out["afterZh"]["selected"] != wantSel: conclusion.append("탭 선택=%r (기대 %r)" % (out["afterZh"]["selected"], wantSel))
+if out["afterZh"]["focused"] != ["zh"]: conclusion.append("포커스 탭=%r" % out["afterZh"]["focused"])
 if out["afterEn"]["lang"] != "en" or "To: tourpd70" not in out["afterEn"]["tpl"]: conclusion.append("영문 복귀 실패")
 print("전환·복귀:", "OK" if not conclusion else "문제 — " + "; ".join(conclusion))
 sys.exit(0 if not bad and not conclusion else 1)
