@@ -1,6 +1,6 @@
 // KAF뉴스 서비스워커 — 늘 최신 기사를 먼저 받고(네트워크 우선), 인터넷이 끊기면 마지막에 본 화면을 보여 준다.
 // 맞춤 알림을 누르면 해당 기사 주소를 바로 열고, 서버 푸시가 오면 알림으로 띄운다.
-const C = "kaf-v2";
+const C = "kaf-v3";
 const CORE = ["/", "/app.js", "/manifest.json", "/icons/icon-192.png"];
 
 self.addEventListener("install", e => {
@@ -23,6 +23,7 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET") return;
   let u; try { u = new URL(r.url); } catch (_) { return; }
   if (u.origin !== location.origin) return;
+  if (u.pathname.startsWith("/audio/")) return; // 음성은 서비스워커를 거치지 않고 브라우저가 직접 받는다(구간 요청·탐색)
   e.respondWith(
     fetch(r).then(res => {
       if (res && res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)).catch(() => {}); }

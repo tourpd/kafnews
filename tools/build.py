@@ -31,11 +31,12 @@ def head(title, desc, url, image, extra=""):
             "<meta name=\"description\" content=\"%s\">\n"
             "<link rel=\"canonical\" href=\"%s\">\n"
             "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"%s/rss.xml\">\n"
+            "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"KAF 라디오 팟캐스트\" href=\"%s/podcast.xml\">\n"
             "<meta property=\"og:site_name\" content=\"%s\">\n<meta property=\"og:locale\" content=\"ko_KR\">\n"
             "<meta property=\"og:title\" content=\"%s\">\n<meta property=\"og:description\" content=\"%s\">\n"
             "<meta property=\"og:url\" content=\"%s\">\n<meta property=\"og:image\" content=\"%s\">\n"
             "<meta name=\"twitter:card\" content=\"summary_large_image\">\n%s"
-            % (e(title), e(desc), e(url), NAME, SITE, NAME, e(title), e(desc), e(url), e(image), extra))
+            % (e(title), e(desc), e(url), NAME, SITE, SITE, NAME, e(title), e(desc), e(url), e(image), extra))
 
 
 def when(a):
@@ -149,6 +150,13 @@ def main():
         "<description>%s</description><language>ko</language>\n%s</channel></rss>\n" % (NAME, SITE, e(DESC), items),
         encoding="utf-8")
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf-8")
+    try:  # 팟캐스트 피드도 함께 갱신(회차 장부 기준)
+        import subprocess
+        r = subprocess.run([sys.executable, str(ROOT / "tools/podcast.py"), "build"],
+                           capture_output=True, text=True, timeout=60)
+        print((r.stdout or r.stderr).strip()[-120:])
+    except Exception as ex:
+        print("팟캐스트 피드 건너뜀: %s" % ex)
     print("기사 %d건, 고정 주소 %d개, sitemap·rss·robots 갱신" % (len(arts), len(keep)))
     # 지면 PDF(판별). 실패해도 사이트 발행은 계속한다.
     try:
