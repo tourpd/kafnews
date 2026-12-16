@@ -146,7 +146,7 @@ function podcastPage(){
   return head+P.map(card).join("");
 }
 
-/* ── 🏆 농사 인기가요 랭킹 (data/ranking.json) ─────────────────────
+/* ── 🏆 농민들의 선택 · 인기 순위 랭킹 (data/ranking.json) ─────────────────────
    순위는 네이버 쇼핑 인기순(네이버 랭킹순) 노출 순서. 광고비로 순위를 바꾸지 않는다.
    상품 링크: 쿠팡 파트너스 단축링크(linkKind=coupang) / 자사몰(own) / 네이버 쇼핑 검색(기본). */
 const rcats=()=>RG&&Array.isArray(RG.categories)?RG.categories:[];
@@ -167,11 +167,20 @@ function rankWidget(){
   const c=rwCur();if(!c)return "";
   const items=(c.items||[]).slice(0,5);
   const picks=(RG.editorPicks||[]).slice(0,3);
-  return `<section class="rw" id="rw"><div class="rw-h"><h2>🏆 이번 주 농사 인기가요 <small>TOP 5</small></h2><a href="#ranking-${c.id}">전체 6대 카테고리 TOP 10 보기 →</a></div>
+  const stamp=(RG.updated||"").replace(/-/g,".");
+  return `<section class="rw" id="rw" aria-labelledby="rw-t">
+    <div class="rw-h">
+      <div class="rw-hl"><h2 id="rw-t"><span class="rw-fire" aria-hidden="true">🔥</span>지금 농어민 급상승 인기 순위</h2>
+        <p class="rw-sub"><b>농민들의 선택</b><span class="rw-dot">·</span>${stamp?stamp+" 기준":"이번 주"}</p></div>
+      <div class="rw-hr"><span class="rw-live"><i aria-hidden="true"></i>실시간 기준</span><a class="rw-more" href="#ranking-${c.id}">전체 순위 →</a></div>
+    </div>
+    <div class="rw-in">
     <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}">${k.emoji} ${esc(k.name)}</button>`).join("")}</div>
-    <ol class="rw-list">${items.map(it=>`<li><b class="rw-n">${it.rank}</b><div class="rw-b"><a class="t rw-t" href="${esc(rlink(it))}" target="_blank" rel="noopener">${esc(it.name)}</a> ${rbadge(it)}${it.note?`<p class="rw-nb">${esc(it.note)}</p>`:""}</div><span class="rw-p">${rwon(it.price)}</span><a class="rw-go" href="${esc(rlink(it))}" target="_blank" rel="noopener">${rkind(it)==="naver"?"최저가":"보기"} ›</a></li>`).join("")}</ol>
+    <p class="rw-stamp">${esc(RG.collectedAt||"")} 조회 · ${esc(c.basis||"네이버 쇼핑 인기순")} · 판매 실적 순위가 아닙니다.</p>
+    <ol class="rw-list">${items.map(it=>`<li><a class="rw-row" href="${esc(rlink(it))}" target="_blank" rel="noopener${rkind(it)==="coupang"?" sponsored":""}"><b class="rw-n">${it.rank}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(it.name)}</span> ${rbadge(it)}</span>${it.note?`<span class="rw-nb">${esc(it.note)}</span>`:""}</span><span class="rw-p">${rwon(it.price)}</span><span class="rw-go">${rkind(it)==="coupang"?"사러가기":rkind(it)==="own"?"자사몰":"바로가기"} ›</span></a></li>`).join("")}</ol>
     ${picks.length?`<div class="rw-pick"><h3>이번 주 KAF 픽 · 제휴·자사몰</h3>${picks.map(p=>`<a href="${esc(p.link)}" target="_blank" rel="noopener sponsored"><b>${esc(p.name)}</b><span class="p">${rwon(p.price)}</span><span class="go">${p.linkKind==="coupang"?"쿠팡":"자사몰"} ›</span></a>`).join("")}</div>`:""}
-    <p class="rw-foot">기준 ${esc(RG.collectedAt||"")} · ${esc(c.basis||"네이버 쇼핑 인기순")} · 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p></section>`;
+    <p class="rw-foot">${esc(RG.week||"")} · 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p>
+    </div></section>`;
 }
 
 document.addEventListener("click",e=>{
@@ -196,11 +205,11 @@ function rankGuide(g){
 
 function rankingPage(id){
   if(!rcats().length)
-    return `<div class="cols"><section><h1 class="page-h">🏆 농사 인기가요</h1><p class="empty">랭킹 자료를 불러오지 못했습니다. 잠시 뒤 화면을 새로 고쳐 주십시오.</p></section>${side()}</div>`;
+    return `<div class="cols"><section><h1 class="page-h">🏆 농민들의 선택 · 주간 인기 순위</h1><p class="empty">랭킹 자료를 불러오지 못했습니다. 잠시 뒤 화면을 새로 고쳐 주십시오.</p></section>${side()}</div>`;
   const c=rcat(id)||rcats()[0];
   const list=(c.items||[]).slice().sort((x,y)=>x.rank-y.rank);
   return `<div class="cols"><section class="rank-page">
-    <h1 class="page-h">🏆 농사 인기가요</h1>
+    <h1 class="page-h">🏆 농민들의 선택 · 주간 인기 순위</h1>
     <p class="rk-lead"><b>${esc(RG.week||"")}</b> · 지금 농가가 실제로 찾고 사는 품목을 6대 카테고리로 나눠 정리했습니다. 순위는 <b>${esc(c.basis||"네이버 쇼핑 인기순")}</b>, 조회 ${esc(RG.collectedAt||"")}.</p>
     <div class="rk-tabs">${rcats().map(k=>`<a href="#ranking-${k.id}" class="rk-tab${k.id===c.id?" on":""}">${k.emoji} ${esc(k.name)}</a>`).join("")}</div>
     <div class="rk-head"><h2>${c.emoji} ${esc(c.name)} TOP ${list.length}</h2><span class="meta">검색어 ‘${esc(c.query||"")}’</span></div>
@@ -770,12 +779,12 @@ function route(){
   view.innerHTML=html;
   podBind(view);
   if(on==="ranking")mountCoupangBanner();
-  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="ranking"?"🏆 농사 인기가요 - KAF뉴스":"KAF뉴스");
+  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="ranking"?"🏆 농민들의 선택 · 주간 인기 순위 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`
     +`<a href="#fit" class="gnb-fit${on==="fit"?" on":""}">⭐ 내 맞춤<span class="fit-badge" data-gnb-fit-badge ${fact?"":"hidden"}>${fcnt}</span></a>`
     +`<a href="#fit" class="gnb-set" data-fit-settings="1">맞춤 설정</a>`
-    +`<a href="#ranking" class="gnb-rk${on==="ranking"?" on":""}">🏆 인기랭킹</a>`
+    +`<a href="#ranking" class="gnb-rk${on==="ranking"?" on":""}">🏆 인기순위</a>`
     +Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")
     +Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("")
     +`<a href="#fit" class="gnb-bell" data-notify-open="1">🔔 맞춤 알림</a>`
