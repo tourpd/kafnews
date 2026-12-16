@@ -208,6 +208,292 @@ document.addEventListener("change",e=>{
 document.addEventListener("click",e=>{if(e.target.closest("[data-myprint]"))window.print()});
 const doc=k=>`<h1 class="page-h">${DOCS[k][0]}</h1><div class="doc">${DOCS[k][1]}</div>`;
 
+/* ⭐ 내 맞춤 뉴스 — 주제·작물·지역 3축을 골라 기사를 거르고, 맞춤 링크와 알림까지 연결한다.
+   조건은 이 기기의 localStorage(kaf_fit_v1)에 저장되고, 기사 본문·제목·요약·분야·작물 태그의 낱말로 맞춘다. */
+const FIT_REGION_WORDS={
+  metro:["수도권","경기","인천","서울","수원","화성","안성","평택","이천시","여주","용인","파주","김포","강화군","포천","양평","가평","남양주","시흥","안산","부천","성남","고양","의정부","연천","옹진"],
+  gangwon:["강원","춘천","원주","강릉","태백","속초","삼척","홍천","횡성","영월","평창","정선","철원","화천","양구","인제","양양","대관령","향로봉","설악","동해안","동해"],
+  chungcheong:["충북","충남","충청","대전","세종","청주","충주","제천","단양","음성군","진천","보령","홍성","예산군","서산","당진","태안","아산","천안","공주","부여군","논산","금산","옥천","영동","괴산"],
+  jeolla:["전남","전북","전라","광주","전주","순창","장흥","진도군","나주","목포","여수","순천","무안군","해남","완도","고흥","보성","담양","곡성","구례","함평","영광군","장성군","화순","강진군","신안군","영암","정읍","남원","김제","부안","군산","익산","고창","임실","장수군","진안","무주","남해"],
+  gyeongsang:["경남","경북","경상","부산","울산","창원","진주","사천","양산시","거제","통영","하동","산청","함양","거창","합천","밀양","창녕","의령","김해","포항","경주","김천","안동","구미","영주시","영천","상주시","문경","칠곡","성주","고령군","군위","청도군","봉화","영덕","울진","예천","의성","남해","동해안"],
+  jeju:["제주","서귀포","감귤","한라산"]
+};
+const FIT_REGION_SPECIAL={
+  "경기":"re:(^|[^가-힣])경기(?!\\s?(?:침체|부진|회복|전망|지표|둔화|불황|성장|소비|흐름|상황|영향|타격))",
+  "부산":"re:(^|[^가-힣])부산(?!물)"
+};
+const FIT_REGION_LABEL={metro:["수도권","경기·인천"],gangwon:["강원",""],chungcheong:["충청",""],jeolla:["전라",""],gyeongsang:["경상",""],jeju:["제주",""]};
+const FIT={
+  topics:[
+    {id:"weather",label:"기상특보·재해",cats:["weather"],kw:["대설","폭설","호우","풍랑","한파","태풍","강풍","우박","홍수","가뭄","냉해","특보","주의보","경보","예비특보","영하","적설","강수","기온","폭우","겨울비","장마"]},
+    {id:"support",label:"지원금·보조금",cats:["support"],kw:["지원금","직불","보조금","보조사업","지원사업","장학금","재난지원금","융자"]},
+    {id:"pest",label:"병해충·재배법",cats:["tech"],kw:["병해충","병해","re:(^|[^가-힣])충해","곰팡이","바이러스","방제","재배","파종","육묘","전정","시비","살포","예찰","잿빛","노균","응애","진딧물"]},
+    {id:"machine",label:"농기계·스마트팜",cats:["machine"],kw:["트랙터","농기계","이앙기","드론","스마트팜","위성","자율주행","전지가위","농자재","부품","농기구"]},
+    {id:"global",label:"해외농업",cats:[],kw:["해외","일본","중국","미국","유럽","인도","베트남","태국","국제","수출","수입","아그리노트","바이엘","얀마","이세키","kioti"]},
+    {id:"livestock",label:"축산·수산·곤충",cats:["livestock","fishery"],kw:["축산","축사","가축","한우","돼지","닭고기","산란계","육계","오리농장","가금","구제역","방역","조류인플루엔자","수산","어업","re:(^|[^가-힣])어가","어선","양식장","양봉","꿀벌","곤충","누에"]}
+  ],
+  crops:[
+    {id:"greens",label:"딸기·과채류",kw:["딸기","토마토","고추","오이","참외","멜론","수박","호박","파프리카","과채"]},
+    {id:"fruit",label:"사과·배·과수",kw:["사과","과수","감귤","포도","복숭아","자두","매실","단감","대추","키위"]},
+    {id:"field",label:"배추·마늘·노지",kw:["배추","마늘","양파","월동무","노지","고랭지","양배추","당근","감자","고구마"]},
+    {id:"rice",label:"벼·밭작물",kw:["벼","쌀","콩","팥","녹두","보리","re:(^|[^가-힣])밀([^가-힣]|$)","메밀","정부보급종","못자리","수도작","이앙","밭작물","맥류"]},
+    {id:"greenhouse",label:"시설하우스 전반",kw:["하우스","온실","시설원예","관수","차광","보온","환기","상토","필름","육묘","비닐"]},
+    {id:"livestock",label:"축산·수산",kw:["축산","축사","한우","돼지","닭고기","산란계","육계","가금","구제역","수산","어업","re:(^|[^가-힣])어가","어선","양식장","양봉","꿀벌","곤충"]}
+  ],
+  regions:[{id:"all",label:"전국",sub:"",all:true}].concat(Object.keys(FIT_REGION_WORDS).map(id=>({
+    id:id,label:FIT_REGION_LABEL[id][0],sub:FIT_REGION_LABEL[id][1],
+    kw:FIT_REGION_WORDS[id].map(w=>FIT_REGION_SPECIAL[w]||("re:(^|[^가-힣])"+w))
+  })))
+};
+const FIT_STORE="kaf_fit_v1";
+const fitNorm=s=>String(s||"").toLowerCase().replace(/\s+/g," ");
+const FIT_RE={};
+function fitCount(t,kw){
+  if(kw.startsWith("re:")){
+    let r=FIT_RE[kw]; if(r===undefined){ try{r=FIT_RE[kw]=new RegExp(kw.slice(3),"g")}catch(_){r=FIT_RE[kw]=null} }
+    if(!r)return 0; let n=0,m; r.lastIndex=0; while((m=r.exec(t))){n++; if(m.index===r.lastIndex)r.lastIndex++;} return n;
+  }
+  let n=0,i=0; while((i=t.indexOf(kw,i))>=0){n++;i+=kw.length;} return n;
+}
+function fitHay(a){
+  if(a._fh===undefined)a._fh=fitNorm([a.title,a.lead,(a.crops||[]).join(" "),cn(a.cat)].join(" "));
+  if(a._fb===undefined)a._fb=fitNorm((a.body||[]).join(" "));
+}
+function fitOptHit(a,o,isRegion){
+  if(!isRegion&&o.cats&&o.cats.includes(a.cat))return true;
+  fitHay(a);
+  const need=isRegion?1:2;
+  for(const kw of (o.kw||[])){
+    if(fitCount(a._fh,kw)>0)return true;
+    if(fitCount(a._fb,kw)>=need)return true;
+  }
+  return false;
+}
+const fitOpt=(key,id)=>FIT[key].find(o=>o.id===id)||null;
+function fitNormalize(f){
+  f=f||{};
+  const ok=(k,arr)=>(Array.isArray(arr)?arr:[]).filter(id=>FIT[k].some(o=>o.id===id));
+  const out={topics:ok("topics",f.topics),crops:ok("crops",f.crops),regions:ok("regions",f.regions)};
+  if(out.regions.includes("all"))out.regions=["all"];
+  return out;
+}
+function fitLoad(){try{return fitNormalize(JSON.parse(localStorage.getItem(FIT_STORE)||"{}"))}catch(_){return {topics:[],crops:[],regions:[]}}}
+function fitSave(f){try{localStorage.setItem(FIT_STORE,JSON.stringify(fitNormalize(f)))}catch(_){}}
+const fitActive=f=>!!(f.topics.length||f.crops.length||f.regions.length);
+function fitMatch(a,f){
+  const T=f.topics.map(id=>fitOpt("topics",id)).filter(Boolean);
+  const C=f.crops.map(id=>fitOpt("crops",id)).filter(Boolean);
+  const R=f.regions.filter(id=>id!=="all").map(id=>fitOpt("regions",id)).filter(Boolean);
+  if(T.length&&!T.some(o=>fitOptHit(a,o,false)))return false;
+  if(C.length&&!C.some(o=>fitOptHit(a,o,false)))return false;
+  if(R.length&&!R.some(o=>fitOptHit(a,o,true)))return false;
+  return true;
+}
+function fitList(f){f=f||fitLoad();return A.filter(a=>live(a)&&fitMatch(a,f));}
+function fitLabelList(f){
+  const out=[];
+  ["topics","crops","regions"].forEach(k=>f[k].forEach(id=>{const o=fitOpt(k,id);if(o)out.push(o.label)}));
+  return out;
+}
+function fitFeedHtml(L,f){
+  if(!L.length)return `<p class="empty fit-empty">고른 조건에 맞는 기사가 아직 없습니다.<br>조건을 하나 줄이거나 넓혀 보세요.<br><button class="btn" type="button" data-fit-reset>고른 조건 모두 지우기</button></p>`;
+  return `<div class="list">${L.map(a=>alink(a,`${aph(a)}<span><span class="kick">${cn(a.cat)}${live(a)?"":" · 마감"}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p><span class="meta">${fmt(a.date)}${a.deadline?` · ${live(a)?"마감 "+fmt(a.deadline):"마감된 사업"}`:""}</span></span>`)).join("")}</div>`;
+}
+function fitPage(){
+  const f=fitLoad(),L=fitList(f),names=fitLabelList(f);
+  const axis=(key,title)=>`<div class="fit-ax"><b>${title}</b><div class="fit-chips">${FIT[key].map(o=>`<label class="fit-chip${f[key].includes(o.id)?" on":""}"><input type="checkbox" data-fit="${key}" data-fit-id="${o.id}" ${f[key].includes(o.id)?"checked":""}>${esc(o.label)}${o.sub?`<small>${esc(o.sub)}</small>`:""}</label>`).join("")}</div></div>`;
+  return `<div class="cols"><section>
+    <h1 class="page-h">⭐ 내 맞춤 뉴스<span class="fit-count" id="fitCount">${L.length}건</span></h1>
+    <p class="fit-lead">기르는 작물과 사는 지역, 관심 있는 소식을 고르면 꼭 필요한 기사만 모아 드립니다. 고른 조건은 이 기기에 저장되고, 내 맞춤 링크로 카톡·문자에 보내 가족과 함께 받아 볼 수 있습니다.</p>
+    <div class="fit-actions">
+      <button class="btn solid" type="button" data-fit-open>⚙ 맞춤 설정</button>
+      <button class="btn" type="button" data-fit-copy>내 맞춤 링크 복사</button>
+      <button class="btn" type="button" data-notify-open>🔔 맞춤 알림 받기</button>
+    </div>
+    <div class="fit-set" id="fitset">
+      ${axis("topics","① 어떤 소식이 궁금하세요? <small>여러 개 고를 수 있어요</small>")}
+      ${axis("crops","② 무엇을 기르세요? <small>여러 개 고를 수 있어요</small>")}
+      ${axis("regions","③ 어디에 계세요? <small>하나만 또는 전국</small>")}
+      <div class="fit-setfoot"><button class="btn" type="button" data-fit-reset>고른 조건 모두 지우기</button></div>
+    </div>
+    <p class="fit-sum" id="fitSum">${names.length?"고른 조건: <b>"+esc(names.join(" · "))+"</b>":"아직 고른 조건이 없습니다. 위에서 주제·작물·지역 중 하나 이상 골라 주세요. 지금은 전체 최신 기사를 보여 드립니다."}</p>
+    <div class="sec-h"><h2>내 맞춤 뉴스</h2><span class="fit-count" id="fitCount2">${L.length}건</span></div>
+    <div id="fitFeed">${fitFeedHtml(L,f)}</div>
+  </section>${side()}</div>`;
+}
+function refreshFitUI(){
+  const f=fitLoad(),L=fitList(f);
+  document.querySelectorAll("[data-fit]").forEach(i=>{const on=f[i.dataset.fit].includes(i.dataset.fitId);i.checked=on;const lb=i.closest(".fit-chip");if(lb)lb.classList.toggle("on",on)});
+  const feed=document.getElementById("fitFeed");if(feed)feed.innerHTML=fitFeedHtml(L,f);
+  const c1=document.getElementById("fitCount"),c2=document.getElementById("fitCount2");if(c1)c1.textContent=L.length+"건";if(c2)c2.textContent=L.length+"건";
+  const sum=document.getElementById("fitSum");
+  if(sum){const names=fitLabelList(f);sum.innerHTML=names.length?"고른 조건: <b>"+esc(names.join(" · "))+"</b>":"아직 고른 조건이 없습니다. 위에서 주제·작물·지역 중 하나 이상 골라 주세요. 지금은 전체 최신 기사를 보여 드립니다."}
+  const b=document.querySelector("[data-gnb-fit-badge]");if(b){b.textContent=L.length;b.hidden=!fitActive(f)}
+  syncPushTags();
+}
+function fitApplyQuery(){
+  if(PID)return false;
+  const q=new URLSearchParams(location.search);
+  if(!["topics","crops","regions"].some(k=>q.has(k)))return false;
+  const pick=(k,str)=>String(str||"").split(",").map(s=>s.trim()).filter(s=>FIT[k].some(o=>o.id===s));
+  const f=fitNormalize({topics:pick("topics",q.get("topics")),crops:pick("crops",q.get("crops")),regions:pick("regions",q.get("regions"))});
+  fitSave(f);
+  try{history.replaceState(null,"",location.pathname+"#fit")}catch(_){}
+  try{if(window.gtag)gtag("event","fit_link_open",{topics:f.topics.join(","),crops:f.crops.join(","),regions:f.regions.join(",")})}catch(_){}
+  return true;
+}
+let toastT=0;
+function toast(msg){const el=document.getElementById("toast");if(!el)return;el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2800)}
+
+/* 맞춤 알림 — 앱을 열 때 새 맞춤 기사를 서비스워커 알림으로 띄우고, 누르면 기사 주소를 연다.
+   data/push_config.json 에 OneSignal App ID를 넣으면 앱을 닫아 둬도 오는 서버 푸시로 바뀐다. */
+const NOTI_SEEN="kaf_noti_seen",NOTI_LAST="kaf_noti_last";
+function notiSeen(){try{const v=JSON.parse(localStorage.getItem(NOTI_SEEN)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}}
+function notiSetSeen(ids){try{localStorage.setItem(NOTI_SEEN,JSON.stringify([...new Set(ids)].slice(-500)))}catch(_){}}
+const notiOK=()=>("Notification" in window);
+function notiState(){
+  if(!notiOK())return {cls:"no",text:"이 브라우저는 알림 기능을 지원하지 않습니다. ② 카카오톡 채널로 소식을 받아 보세요."};
+  if(Notification.permission==="granted"){let last="";try{const t=Number(localStorage.getItem(NOTI_LAST)||0);if(t)last=" · 마지막 확인 "+new Date(t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch(_){}return {cls:"ok",text:"알림 켜짐"+last}}
+  if(Notification.permission==="denied")return {cls:"no",text:"알림이 차단되어 있습니다. 주소창의 자물쇠(사이트 설정) → 알림 → 허용으로 바꿔 주세요."};
+  return {cls:"",text:"알림이 아직 꺼져 있습니다. [알림 켜기]를 눌러 주세요."};
+}
+function renderNotify(){
+  const st=document.getElementById("nmStatus");if(st){const s=notiState();st.textContent=s.text;st.className="nm-st"+(s.cls?" "+s.cls:"")}
+  const allow=document.getElementById("nmAllow");if(allow){const on=notiOK()&&Notification.permission==="granted";allow.textContent=on?"✓ 알림 켜짐":"알림 켜기";allow.disabled=on}
+  const cur=document.getElementById("nmCur");if(cur){const f=fitLoad(),names=fitLabelList(f);cur.innerHTML="내 맞춤 조건: <b>"+(names.length?esc(names.join(" · ")):"아직 없음")+"</b>"+(names.length?"":' <a href="#fit" data-notify-close>조건 고르기 ›</a>')}
+  const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone||false;
+  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||"");
+  const btn=document.getElementById("nmInstall"),desc=document.getElementById("nmInstallDesc"),ios=document.getElementById("nmIosGuide");
+  if(btn&&desc&&ios){
+    if(installed){desc.textContent="이미 KAF뉴스가 홈 화면 앱으로 설치되어 있습니다.";btn.hidden=true;ios.hidden=true}
+    else if(window.__kafDP){desc.textContent="아래 버튼을 누르면 휴대폰 홈 화면에 KAF뉴스 아이콘이 바로 생깁니다.";btn.hidden=false;ios.hidden=true}
+    else if(isIOS){desc.textContent="아이폰은 사파리에서 홈 화면에 추가한 뒤, 그 앱에서 알림을 켤 수 있습니다.";btn.hidden=true;ios.hidden=false}
+    else {desc.textContent="브라우저 메뉴(⋮ 또는 ≡) → '홈 화면에 추가'(또는 '앱 설치')를 누르면 됩니다.";btn.hidden=true;ios.hidden=true}
+  }
+}
+function openNotify(){const m=document.getElementById("notifyModal");if(!m)return;renderNotify();m.hidden=false;try{document.documentElement.style.overflow="hidden"}catch(_){}}
+function closeNotify(){const m=document.getElementById("notifyModal");if(m)m.hidden=true;try{document.documentElement.style.overflow=""}catch(_){}}
+async function showFitNotification(title,opt){
+  opt=opt||{};const url=opt.url||(location.origin+"/#fit");
+  const o={body:opt.body||"",icon:"/icons/icon-192.png",badge:"/icons/icon-192.png",tag:opt.tag||"kaf-fit",data:{url:url}};
+  try{const reg=("serviceWorker" in navigator)?await navigator.serviceWorker.getRegistration():null;if(reg&&reg.showNotification){await reg.showNotification(title,o);return true}}catch(_){}
+  try{if(notiOK()&&Notification.permission==="granted"){const n=new Notification(title,o);n.onclick=()=>{window.focus();location.href=url;n.close()};return true}}catch(_){}
+  return false;
+}
+async function askNotify(){
+  const f=fitLoad();
+  if(!fitActive(f)){toast("먼저 내 맞춤 조건(주제·작물·지역)을 하나 이상 골라 주세요.");return}
+  if(!notiOK()){toast("이 브라우저는 알림을 지원하지 않습니다. ② 카카오톡 채널을 이용해 주세요.");return}
+  const os=window.__kafOneSignal;
+  if(os&&os.Notifications&&os.Notifications.requestPermission){try{await os.Notifications.requestPermission()}catch(_){}}
+  if(notiOK()&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(_){}}
+  if(!notiOK()||Notification.permission!=="granted"){toast(notiOK()&&Notification.permission==="denied"?"알림이 차단되었습니다. 주소창의 자물쇠(사이트 설정)에서 알림을 허용으로 바꿔 주세요.":"알림 권한을 받지 못했습니다.");renderNotify();return}
+  notiSetSeen(fitList(f).map(a=>a.id));
+  try{localStorage.setItem(NOTI_LAST,String(Date.now()))}catch(_){}
+  await showFitNotification("KAF뉴스 맞춤 알림을 켰습니다",{body:"고른 조건에 맞는 새 기사가 올라오면 알려 드립니다.",url:location.origin+"/#fit",tag:"kaf-welcome"});
+  toast("알림을 켰습니다. 새 맞춤 기사가 올라오면 제목과 함께 알려 드립니다.");
+  renderNotify();
+  try{if(window.gtag)gtag("event","fit_notify_on",{topics:f.topics.join(","),crops:f.crops.join(","),regions:f.regions.join(",")})}catch(_){}
+}
+async function testNotify(){
+  if(!notiOK()||Notification.permission!=="granted"){toast("먼저 [알림 켜기]로 알림을 허용해 주세요.");return}
+  const a=fitList(fitLoad())[0]||A[0];if(!a){toast("기사를 불러오는 중입니다.");return}
+  const ok=await showFitNotification(a.title,{body:"KAF뉴스 · "+cn(a.cat)+" — 눌러서 기사 보기",url:aurl(a.id),tag:"kaf-test-"+a.id});
+  toast(ok?"테스트 알림을 보냈습니다. 알림을 누르면 이 기사가 열립니다.":"알림을 보내지 못했습니다. 브라우저의 알림 권한을 확인해 주세요.");
+}
+async function checkFitNews(){
+  try{localStorage.setItem(NOTI_LAST,String(Date.now()))}catch(_){}
+  if(!notiOK()||Notification.permission!=="granted")return 0;
+  const f=fitLoad();if(!fitActive(f))return 0;
+  const L=fitList(f);if(!L.length)return 0;
+  const seen=new Set(notiSeen());
+  const fresh=L.filter(a=>!seen.has(a.id));
+  if(!fresh.length){renderNotify();return 0}
+  const show=fresh.slice(0,3);
+  for(const a of show)await showFitNotification(a.title,{body:"KAF뉴스 · "+cn(a.cat)+" · "+String(a.lead||"").slice(0,90),url:aurl(a.id),tag:"kaf-"+a.id});
+  if(fresh.length>show.length)await showFitNotification("내 맞춤 뉴스 "+fresh.length+"건이 새로 올라왔습니다",{body:"눌러서 내 맞춤 뉴스 전체 보기",url:location.origin+"/#fit",tag:"kaf-fit-more"});
+  notiSetSeen([...notiSeen(),...fresh.map(a=>a.id)]);
+  renderNotify();
+  return fresh.length;
+}
+let pollT=0;
+async function pollFitNews(){
+  const now=Date.now();if(now-pollT<60000)return;pollT=now;
+  try{
+    const arr=await fetch("data/articles.json",{cache:"no-cache"}).then(r=>r.json());
+    if(Array.isArray(arr)){arr.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));A=arr;if(document.getElementById("fitFeed"))refreshFitUI()}
+  }catch(_){}
+  await checkFitNews();
+}
+async function initPush(){
+  let cfg=null;try{cfg=await fetch("data/push_config.json",{cache:"no-cache"}).then(r=>r.json())}catch(_){return}
+  window.KAF_PUSH=cfg||{};
+  const appId=String((cfg&&cfg.onesignal_app_id)||"").trim();
+  if(!appId)return;
+  try{
+    if(!window.OneSignalDeferred){
+      await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";s.defer=true;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+    }
+    window.OneSignalDeferred=window.OneSignalDeferred||[];
+    window.OneSignalDeferred.push(async function(OneSignal){
+      try{
+        await OneSignal.init({appId:appId,serviceWorkerPath:"push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/push/onesignal/"}});
+        window.__kafOneSignal=OneSignal;syncPushTags();renderNotify();
+        try{OneSignal.Notifications.addEventListener("permissionChange",()=>renderNotify())}catch(_){}
+      }catch(_){}
+    });
+  }catch(_){}
+}
+function syncPushTags(){
+  const os=window.__kafOneSignal;if(!os)return;
+  const f=fitLoad();
+  try{os.User.addTags({fit_topics:f.topics.join(","),fit_crops:f.crops.join(","),fit_regions:f.regions.join(",")})}catch(_){}
+}
+document.addEventListener("change",e=>{
+  const inp=e.target.closest("[data-fit]");if(!inp)return;
+  const key=inp.dataset.fit,id=inp.dataset.fitId,f=fitLoad();
+  if(key==="regions"){
+    if(inp.checked)f.regions=id==="all"?["all"]:f.regions.filter(x=>x!=="all"&&x!==id).concat(id);
+    else f.regions=f.regions.filter(x=>x!==id);
+  }else{
+    f[key]=inp.checked?[...new Set([...f[key],id])]:f[key].filter(x=>x!==id);
+  }
+  fitSave(f);refreshFitUI();
+  try{if(window.gtag)gtag("event","fit_pick",{topics:f.topics.join(","),crops:f.crops.join(","),regions:f.regions.join(",")})}catch(_){}
+});
+document.addEventListener("click",async e=>{
+  if(e.target.id==="notifyModal"){closeNotify();return}
+  if(e.target.closest("[data-notify-close]")){closeNotify();return}
+  const setBtn=e.target.closest("[data-fit-settings],[data-fit-open]");
+  if(setBtn){
+    e.preventDefault();
+    const go=()=>{const el=document.getElementById("fitset");if(el){el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("pulse");void el.offsetWidth;el.classList.add("pulse");setTimeout(()=>el.classList.remove("pulse"),1500)}};
+    if(location.hash==="#fit"){go()}else{location.hash="#fit";setTimeout(go,40)}
+    return;
+  }
+  if(e.target.closest("[data-fit-reset]")){fitSave({topics:[],crops:[],regions:[]});refreshFitUI();toast("고른 조건을 모두 지웠습니다.");return}
+  if(e.target.closest("[data-fit-copy]")){
+    const b=e.target.closest("[data-fit-copy]"),f=fitLoad(),q=new URLSearchParams();
+    if(f.topics.length)q.set("topics",f.topics.join(","));
+    if(f.crops.length)q.set("crops",f.crops.join(","));
+    if(f.regions.length)q.set("regions",f.regions.join(","));
+    const qs=q.toString(),url=location.origin+"/"+(qs?"?"+qs:"")+"#fit";
+    const done=()=>{const t=b.textContent;b.textContent="✓ 맞춤 링크를 복사했습니다";toast("내 맞춤 링크를 복사했습니다. 카톡이나 문자로 보내 보세요.");setTimeout(()=>{b.textContent=t},2200)};
+    try{await navigator.clipboard.writeText(url);done()}catch(_){prompt("주소를 길게 눌러 복사하십시오",url)}
+    try{if(window.gtag)gtag("event","fit_link_copy",{topics:f.topics.join(","),crops:f.crops.join(","),regions:f.regions.join(",")})}catch(_){}
+    return;
+  }
+  if(e.target.closest("[data-notify-open]")){e.preventDefault();openNotify();return}
+  if(e.target.closest("[data-notify-allow]")){askNotify();return}
+  if(e.target.closest("[data-notify-test]")){testNotify();return}
+  if(e.target.id==="nmInstall"){
+    const p=window.__kafDP;
+    if(p){try{p.prompt();await p.userChoice}catch(_){}window.__kafDP=null;const bar=document.getElementById("addhome");if(bar)bar.style.display="none";renderNotify()}
+    return;
+  }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("notifyModal");if(m&&!m.hidden)closeNotify()}});
+
 /* 기사 검색 — 주소는 #search/검색어. 제목·요약·본문·분야·작물·근거 기관에서 찾는다 */
 const SCHIPS=["폭설","구제역","직불금","청년농","양식","농작물 보험","딸기"];
 const norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ");
@@ -273,12 +559,20 @@ function route(){
   else if(h==="comments"){html=commentsPage();on="comments"}
   else if(h==="video"){html=videoPage();on=h}
   else if(h==="my"){html=myPage();on=h}
+  else if(h==="fit"){html=fitPage();on="fit"}
   else if(h==="search"||h.startsWith("search/")){let q="";try{q=decodeURIComponent(h.slice(7))}catch(_){q=h.slice(7)}html=searchPage(q);on="search"}
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
   view.innerHTML=html;
-  document.title=a?a.title+" - KAF뉴스":"KAF뉴스";
-  gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`+Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")+Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("")+`<a href="/global.html" lang="en" title="Global partnership — English, 中文, 日本語, 한국어">Global</a>`;
+  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":"KAF뉴스");
+  const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);
+  gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`
+    +`<a href="#fit" class="gnb-fit${on==="fit"?" on":""}">⭐ 내 맞춤<span class="fit-badge" data-gnb-fit-badge ${fact?"":"hidden"}>${fcnt}</span></a>`
+    +`<a href="#fit" class="gnb-set" data-fit-settings="1">맞춤 설정</a>`
+    +Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")
+    +Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("")
+    +`<a href="#fit" class="gnb-bell" data-notify-open="1">🔔 맞춤 알림</a>`
+    +`<a href="/global.html" lang="en" title="Global partnership — English, 中文, 日本語, 한국어">Global</a>`;
   document.querySelectorAll(".tabbar a").forEach(x=>x.classList.toggle("on",x.dataset.t===(on||h)));
   window.scrollTo(0,0);
   if(on==="search"){const i=view.querySelector("[data-sform] input");if(i&&!i.value)i.focus()}
@@ -301,7 +595,13 @@ async function boot(){
   try{BR=await fetch("data/breaking.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){BR=[]}
   try{CM=await fetch("data/comments.json",{cache:"no-cache"}).then(r=>r.json());if(!Array.isArray(CM))CM=[]}catch(e){CM=[]}
   try{Q=await fetch("data/voices.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){Q=[]}
+  const fitLink=fitApplyQuery();
   window.addEventListener("hashchange",route);route();tick();
+  if(fitLink)toast("맞춤 링크의 조건을 적용했습니다.");
+  checkFitNews();
+  initPush();
+  setInterval(pollFitNews,5*60*1000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollFitNews()});
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,4000);
 }
 boot();
@@ -313,7 +613,7 @@ boot();
  let no=false;try{no=localStorage.getItem("kafAddHome")==="no"}catch(e){}
  const mob=/Android|iPhone|iPad|SamsungBrowser/i.test(navigator.userAgent);
  if(!app&&!no&&mob)bar.style.display="flex";
- addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(!app&&!no)bar.style.display="flex"});
- document.getElementById("ahbtn").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;bar.style.display="none"}else location.hash="#app"};
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;window.__kafDP=e;if(!app&&!no)bar.style.display="flex"});
+ document.getElementById("ahbtn").onclick=async()=>{const p=dp||window.__kafDP;if(p){p.prompt();await p.userChoice;dp=null;window.__kafDP=null;bar.style.display="none"}else location.hash="#app"};
  document.getElementById("ahx").onclick=()=>{bar.style.display="none";try{localStorage.setItem("kafAddHome","no")}catch(e){}};
- addEventListener("appinstalled",()=>bar.style.display="none");})();
+ addEventListener("appinstalled",()=>{dp=null;window.__kafDP=null;bar.style.display="none";renderNotify()});})();

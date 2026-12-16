@@ -409,6 +409,62 @@ main{padding-bottom:0}
 .cm-l,.cm-q{margin:0;padding-left:20px}.cm-l li,.cm-q li{margin:4px 0}.cm-q small{color:var(--sub)}
 .cm-m{background:#fff7ec;border-left:3px solid var(--accent);padding:10px 12px;margin:14px 0 0}
 .cm-home .cm{padding:14px 0}
+
+/* ⭐ 내 맞춤 뉴스 · 맞춤 알림 */
+.fit-lead{color:var(--sub);margin:6px 0 14px;max-width:66ch;font-size:15px}
+.fit-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fit-actions .btn{display:inline-flex;align-items:center;gap:5px}
+.fit-set{border:1px solid var(--line);background:var(--wash);padding:6px 16px 14px;margin:0 0 16px;border-radius:4px;scroll-margin-top:64px;transition:box-shadow .3s}
+.fit-set.pulse{box-shadow:0 0 0 3px var(--gold)}
+.fit-ax{margin:12px 0 0;padding:0;border:0;min-width:0}
+.fit-ax>b{display:block;font-size:15px;color:var(--brand);font-family:var(--body);margin-bottom:8px}
+.fit-chips{display:flex;flex-wrap:wrap;gap:7px}
+.fit-chip{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;line-height:1.2;user-select:none}
+.fit-chip input{width:16px;height:16px;accent-color:var(--brand);margin:0}
+.fit-chip small{font-weight:500;opacity:.7;font-size:12px}
+.fit-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.fit-chip.on small{opacity:.85}
+.fit-setfoot{margin-top:12px}
+.fit-setfoot .btn{font-size:13px;padding:6px 12px}
+.fit-sum{font-size:14px;color:var(--sub);margin:0 0 14px}
+.fit-sum b{color:var(--ink)}
+.fit-count{font-family:var(--body);font-size:14px;font-weight:700;color:var(--accent);margin-left:6px;vertical-align:middle}
+.fit-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;line-height:1;margin-left:4px;vertical-align:1px;font-family:var(--body)}
+.fit-badge[hidden]{display:none}
+.gnb a.gnb-fit{font-weight:700}
+.gnb .fit-badge{background:#ffd9a0;color:var(--brand)}
+.gnb a.gnb-set{color:#cfe0d6;font-size:14px}
+.gnb a.gnb-bell{color:#ffd9a0}
+.fit-empty{text-align:center;padding:34px 0 40px}
+.fit-empty .btn{margin-top:10px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(8,18,14,.58);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;color:var(--ink);width:min(580px,100%);max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));position:relative;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+.modal-box h2{font-size:22px;padding-right:34px}
+.modal-x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:28px;line-height:1;color:var(--sub);padding:4px 8px}
+.modal-lead{font-size:14px;color:var(--sub);margin:6px 0 4px}
+.nm-cur{background:var(--wash);border-left:3px solid var(--brand);padding:8px 10px;font-size:13px;margin:10px 0 0;line-height:1.5}
+.nm-cur a{color:var(--accent);font-weight:700;margin-left:4px}
+.nm-steps{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.nm-step{border-top:2px solid var(--brand);padding-top:10px}
+.nm-step h3{font-family:var(--body);font-size:16px;font-weight:700;margin:0 0 4px}
+.nm-step p{font-size:14px;color:var(--sub);margin:0 0 8px;line-height:1.55}
+.nm-step .nm-st{font-size:14px;font-weight:700;color:var(--brand)}
+.nm-st.ok{color:#1c7a45}
+.nm-st.no{color:var(--accent)}
+.nm-step .btn{margin:0 6px 8px 0}
+.nm-step .kbtn{display:inline-block;margin:0 0 6px;font-size:15px;padding:11px 16px}
+.nm-step .btn:disabled{opacity:.65;cursor:default}
+.nm-guide{background:var(--wash);padding:10px 12px;margin:6px 0 0}
+.nm-guide ol{margin:4px 0 0;padding-left:20px;font-size:14px;color:#33423b}
+.nm-guide li{margin:4px 0}
+.nm-note{font-size:12px;color:var(--sub);margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px;line-height:1.55}
+@media(min-width:640px){
+  .modal{align-items:center;padding:24px}
+  .modal-box{border-radius:14px;padding:24px 28px 26px}
+}
+.toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14201b;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:120;max-width:90vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);line-height:1.45}
+.toast[hidden]{display:none}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K38T6PW4"></script>
 <script>
@@ -482,6 +538,40 @@ main{padding-bottom:0}
   </div>
 </div></footer>
 
+<div class="modal" id="notifyModal" hidden role="dialog" aria-modal="true" aria-labelledby="nmTitle">
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-notify-close aria-label="닫기">×</button>
+    <h2 id="nmTitle">🔔 맞춤 알림 받기</h2>
+    <p class="modal-lead">고른 조건에 맞는 새 기사가 올라오면 바로 알려 드리고, 알림을 누르면 그 기사가 열립니다.</p>
+    <p class="nm-cur" id="nmCur"></p>
+    <div class="nm-steps">
+      <section class="nm-step">
+        <h3>① 브라우저·앱 알림 켜기</h3>
+        <p class="nm-st" id="nmStatus">알림 상태 확인 중…</p>
+        <p>KAF뉴스를 열 때마다, 마지막으로 확인한 뒤 새로 올라온 맞춤 기사를 알림으로 띄웁니다. 알림을 누르면 그 기사 주소가 바로 열립니다.</p>
+        <button class="btn solid" type="button" id="nmAllow" data-notify-allow>알림 켜기</button>
+        <button class="btn" type="button" data-notify-test>테스트 알림 보내기</button>
+      </section>
+      <section class="nm-step">
+        <h3>② 카카오톡 채널로 소식 받기</h3>
+        <p>카카오톡 채널 <b>한국농수산TV</b>를 친구로 추가하면 속보와 새 소식을 카톡으로 받아 볼 수 있습니다.</p>
+        <a class="kbtn" href="http://pf.kakao.com/_tySHxj" target="_blank" rel="noopener">카카오톡 채널로 소식 받기</a>
+      </section>
+      <section class="nm-step">
+        <h3>③ 홈 화면에 KAF뉴스 앱 설치하기</h3>
+        <p id="nmInstallDesc">휴대폰 홈 화면에 KAF뉴스 아이콘을 만들면 앱처럼 바로 열 수 있습니다.</p>
+        <button class="btn solid" type="button" id="nmInstall" hidden>홈 화면에 설치하기</button>
+        <div class="nm-guide" id="nmIosGuide" hidden>
+          <b>아이폰 사파리</b>
+          <ol><li>화면 아래 <b>공유</b> 버튼 누르기</li><li><b>홈 화면에 추가</b> 누르기</li><li>오른쪽 위 <b>추가</b> 누르기</li></ol>
+        </div>
+      </section>
+    </div>
+    <p class="nm-note">앱을 닫아 둬도 오는 서버 푸시 알림은 발송 서비스 연결 후 켜집니다. 지금은 KAF뉴스를 열 때마다 새 맞춤 기사를 확인해 알려 드리며, 홈 화면에 설치하면 알림이 더 안정적으로 유지됩니다.</p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
 <nav class="tabbar" aria-label="빠른 이동">
   <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>홈</a>
   <a href="#support" data-t="support"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>지원사업</a>
@@ -490,6 +580,6 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

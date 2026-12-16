@@ -1,0 +1,6 @@
+{
+  "onesignal_app_id": "",
+  "note": "OneSignal(onesignal.com)에서 무료 앱을 만들고 App ID를 onesignal_app_id 에 넣으면 앱을 닫아 둬도 오는 백그라운드 웹 푸시가 바로 켜집니다. 비워 두면 KAF뉴스를 열 때마다 새 맞춤 기사를 확인해 브라우저 알림으로 알려 줍니다.",
+  "icon": "/icons/icon-192.png",
+  "click_url_default": "https://kafnews.co.kr/#fit"
+}

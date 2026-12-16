@@ -1,16 +1,29 @@
 {
+  "id": "/",
   "name": "KAF뉴스 - 농수산 전문 인터넷신문",
   "short_name": "KAF뉴스",
   "description": "농민·축산인·어민에게 필요한 농정, 지원사업, 날씨·재해, 재배기술 소식",
   "lang": "ko",
+  "dir": "ltr",
   "start_url": "/?src=homescreen",
   "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#0e3b2c",
+  "categories": ["news", "agriculture", "weather"],
   "icons": [
-    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {
+      "name": "⭐ 내 맞춤 뉴스",
+      "short_name": "내 맞춤",
+      "description": "고른 주제·작물·지역의 뉴스만 모아 보기",
+      "url": "/?src=shortcut#fit",
+      "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+    }
   ]
 }
