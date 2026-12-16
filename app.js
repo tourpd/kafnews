@@ -37,7 +37,7 @@ function side(){
 // ── 🎙️ KAF 농수산 라디오·팟캐스트 (data/podcasts.json) ───────────────
 const podReady=e=>!!(e&&e.file);
 const podDur=s=>{const n=Math.round(+(s||0));return n?(Math.floor(n/60)+"분 "+String(n%60).padStart(2,"0")+"초"):""};
-const podFmt=s=>{s=Math.max(0,Math.floor(+s||0));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const podFmt=s=>{s=Math.max(0,Math.round(+s||0));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const podLatest=()=>P.filter(podReady)[0]||P[0]||null;
 const podKindName=e=>e&&e.kind==="lecture"?"농사강의":e&&e.kind==="weekly"?"주간 종합판":(e&&e.slot==="pm"?"일간 브리핑 · 저녁":"일간 브리핑 · 아침");
 const podKind=e=>e?`<span class="pod-badge${e.kind==="lecture"?" lec":e.kind==="weekly"?" wk":" day"}">${e.kind==="lecture"?"🌱 ":""}${podKindName(e)}</span>`:"";
