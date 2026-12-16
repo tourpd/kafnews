@@ -95,6 +95,7 @@
   function saved() { return loadJSON(STORE, null); }
   var reopened = false; // '다시 저장'으로 폼을 다시 연 상태 — 이미 받은 동의를 다시 요구하지 않는다
   var lastEmail = '';
+  var lastArea = '';
 
   function chk(cond) { return cond ? ' checked' : ''; }
 
@@ -106,7 +107,7 @@
       : '<div class="ks-pick">아직 고른 조건이 없습니다. 위에서 <b>작물·지역·관심 주제</b>를 하나 이상 골라야 맞춤 뉴스를 보내 드릴 수 있습니다.</div>';
 
     if (s && s.email) {
-      return '<div class="ks-done">✅ <b>' + esc(s.email) + '</b> 주소로 맞춤 뉴스 신청이 저장되어 있습니다.<br>'
+      return '<div class="ks-done">✅ <b>' + esc(s.email) + '</b> 주소로 맞춤 뉴스 신청이 저장되어 있습니다.' + (s.area ? ' <span style="font-size:13px;color:#5c5c5c">(' + esc(s.area) + ')</span>' : '') + '<br>'
         + '<span style="color:#5c5c5c;font-size:13px">조건을 바꾸셨다면 아래 버튼으로 다시 저장해 주세요.</span></div>'
         + pickHTML
         + '<div class="ks-btns">'
@@ -121,6 +122,8 @@
       + '<input type="email" id="ksEmail" name="email" inputmode="email" autocomplete="email" placeholder="예: abc@naver.com" enterkeyhint="next" value="' + esc(lastEmail) + '">'
       + '<label class="ks-f" for="ksName">② 성함 (선택 · 농장 이름도 좋습니다)</label>'
       + '<input type="text" id="ksName" name="name" autocomplete="name" maxlength="30" placeholder="예: 김영수 / 영수딸기농장">'
+      + '<label class="ks-f" for="ksArea">③ 사는 곳 시·군 (선택 · 동네 소식까지 골라 드립니다)</label>'
+      + '<input type="text" id="ksArea" name="area" autocomplete="address-level2" maxlength="20" placeholder="예: 청송군 / 해남군 / 진안읍" value="' + esc(lastArea) + '">'
       + '<fieldset class="ks-consent">'
       + '<label><input type="checkbox" name="agreePrivacy" data-ks-agree="privacy"' + chk(reopened) + '><span><span class="ks-tag">[필수]</span>개인정보 수집·이용에 동의합니다.<small>항목: 이메일, 성함(선택), 기르는 작물·지역·관심 주제 / 목적: 맞춤 기사·혜택 발송 / 보관: 수신 해지 또는 2년 미사용 시 파기 (저장: Google 시트, 알림 발송: OneSignal)</small></span></label>'
       + '<label><input type="checkbox" name="agreeNews" data-ks-agree="news"' + chk(reopened) + '><span><span class="ks-tag">[필수]</span>뉴스와 소식(이메일·앱 알림)을 받겠습니다.<small>기상특보·지원사업·병해충처럼 꼭 필요한 소식</small></span></label>'
@@ -170,6 +173,7 @@
     var f = fit();
     return {
       name: (($('#ksName') || {}).value || '').trim(),
+      area: (($('#ksArea') || {}).value || '').trim(),
       email: (($('#ksEmail') || {}).value || '').trim(),
       region: f.regions.join(','),
       crops: f.crops.join(','),
@@ -214,7 +218,7 @@
         var map = { email_required: '이메일을 넣어 주세요.', email_invalid: '이메일 주소 형식이 맞지 않습니다.', consent_required: '수신 동의에 체크해 주세요.', fit_required: '작물·지역을 하나 이상 골라 주세요.' };
         throw new Error(map[res.error] || '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
       }
-      saveJSON(STORE, { email: p.email, name: p.name, at: new Date().toISOString(), status: (res && res.status) || 'active', unsub: (res && res.unsubscribe) || '' });
+      saveJSON(STORE, { email: p.email, name: p.name, area: p.area, at: new Date().toISOString(), status: (res && res.status) || 'active', unsub: (res && res.unsubscribe) || '' });
       reopened = false;
       tagPush(p);
       refresh();
@@ -286,6 +290,7 @@
       if (s) {
         reopened = true;
         lastEmail = s.email || '';
+        lastArea = s.area || '';
         saveJSON(STORE, null);
         refresh();
         msg('바뀐 조건을 확인하고 [맞춤 뉴스 받기]를 눌러 주세요. 이미 받은 동의는 그대로 둡니다.', '');

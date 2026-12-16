@@ -14,7 +14,7 @@
 var SHEET_ID = '1cDSiyPl-g-o8o_09PDXBe-YZFmT-Ld0RObuq06qvZQg';
 var TAB = '구독자';
 var HEAD = ['created_at', 'name', 'email', 'region', 'crops', 'topics', 'push_id',
-  'consent_news', 'consent_ad', 'status', 'consent_at', 'consent_ip', 'ua', 'updated_at'];
+  'consent_news', 'consent_ad', 'status', 'consent_at', 'consent_ip', 'ua', 'updated_at', 'area'];
 // 수신 해지 링크의 서명 키 (임의 문자열. 바꾸면 이미 나간 메일의 해지 링크가 무효가 된다)
 var SIG_SALT = 'kaf-fit-2026-12';
 var SITE = 'https://kafnews.co.kr';
@@ -31,6 +31,7 @@ function doPost(e) {
     var consentAd = truthy_(body.consent_ad);
     var name = String(body.name || '').trim().slice(0, 30);
     var region = list_(body.region).slice(0, 3).join(',');
+    var area = String(body.area || '').trim().slice(0, 20); // 시·군·읍면 (선택)
     var crops = list_(body.crops).slice(0, 12).join(',');
     var topics = list_(body.topics).slice(0, 12).join(',');
 
@@ -69,14 +70,15 @@ function doPost(e) {
         (consentNews || consentAd) ? now : (r[10] || ''),
         ip || r[11] || '',
         ua || r[12] || '',
-        now
+        now,
+        area || r[14] || ''
       ];
       sh.getRange(rowIdx, 1, 1, HEAD.length).setValues([row]);
       msg = 'update';
       id = rowIdx;
     } else {
       var add = [now, name, email, region, crops, topics, pushId,
-        consentNews ? 'Y' : 'N', consentAd ? 'Y' : 'N', status, now, ip, ua, now];
+        consentNews ? 'Y' : 'N', consentAd ? 'Y' : 'N', status, now, ip, ua, now, area];
       sh.appendRow(add);
       msg = 'insert';
       id = sh.getLastRow();

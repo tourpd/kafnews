@@ -124,7 +124,7 @@ def hits(text, words):
 # ── 구독자 읽기 ──────────────────────────────────────────
 def read_sheet(cfg, limit=None):
     """gog 로 구글 시트의 구독자 탭을 읽는다."""
-    rng = "%s!A2:N5000" % cfg["sheet_tab"]
+    rng = "%s!A2:O5000" % cfg["sheet_tab"]
     cmd = ["gog", "--readonly", "sheets", "get", cfg["sheet_id"], rng]
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=110).stdout
@@ -153,10 +153,10 @@ def read_sheet(cfg, limit=None):
               or ((j.get("data") or {}).get("values")) or [])
     rows = []
     for v in values:
-        v = list(v) + [""] * (14 - len(v))
+        v = list(v) + [""] * (15 - len(v))
         rows.append(dict(zip(
             ["created_at", "name", "email", "region", "crops", "topics", "push_id",
-             "consent_news", "consent_ad", "status", "consent_at", "consent_ip", "ua", "updated_at"], v)))
+             "consent_news", "consent_ad", "status", "consent_at", "consent_ip", "ua", "updated_at", "area"], v)))
     if limit:
         rows = rows[:limit]
     return rows
@@ -168,7 +168,7 @@ def read_csv(path, limit=None):
         for r in csv.DictReader(f):
             rows.append({k: (r.get(k) or "") for k in
                          ["created_at", "name", "email", "region", "crops", "topics", "push_id",
-                          "consent_news", "consent_ad", "status", "consent_at", "consent_ip", "ua", "updated_at"]})
+                          "consent_news", "consent_ad", "status", "consent_at", "consent_ip", "ua", "updated_at", "area"]})
     return rows[:limit] if limit else rows
 
 
@@ -201,6 +201,7 @@ def pick_articles(sub, arts, days=21, n=3):
     cw = [w for c in crops for w in CROP[c][1]]
     tw = [w for t in topics for w in TOPIC[t][1]]
     rw = [w for r in regions for w in REGION[r][1]]
+    area = [a for a in re.split(r"[,\s]+", str(sub.get("area") or "")) if len(a) >= 2][:4]  # 시·군·읍면(선택)
     since = (now_kst() - timedelta(days=days)).strftime("%Y-%m-%d")
     scored = []
     for a in arts:
@@ -213,6 +214,7 @@ def pick_articles(sub, arts, days=21, n=3):
         sc += 6 * hits(norm(head), cw) + 3 * hits(t, cw)
         sc += 4 * hits(norm(head), tw) + 2 * hits(t, tw)
         sc += 3 * hits(norm(head), rw) + 1 * hits(t, rw)
+        sc += 6 * hits(norm(head), area) + 2 * hits(t, area)
         if a.get("breaking"):
             sc += 2
         if not sc:
@@ -263,8 +265,9 @@ def unsub_url(cfg, email):
 def subject_for(sub, arts):
     crops = [CROP[c][0] for c in (sub.get("crops") or "").split(",") if c in CROP]
     reg = [REGION[r][0] for r in (sub.get("region") or "").split(",") if r in REGION]
+    area = (sub.get("area") or "").strip()
     who = (sub.get("name") or "").strip()
-    head = " · ".join([x for x in [reg[0] if reg else "", crops[0] if crops else ""] if x])
+    head = " · ".join([x for x in [area or (reg[0] if reg else ""), crops[0] if crops else ""] if x])
     nm = (who + "님, " if who else "")
     return "%s%s 맞춤 소식 %d건" % (nm, head, len(arts)) if head else "%s오늘의 KAF뉴스 %d건" % (nm, len(arts))
 
@@ -292,7 +295,8 @@ def ad_html(ad, consent_ad=True):
 def render_mail(sub, arts, ad, cfg, issue_note=""):
     email = (sub.get("email") or "").strip()
     who = (sub.get("name") or "").strip() or "농어민"
-    picks = [CROP[c][0] for c in (sub.get("crops") or "").split(",") if c in CROP] + \
+    picks = ([ (sub.get("area") or "").strip() ] if (sub.get("area") or "").strip() else []) + \
+            [CROP[c][0] for c in (sub.get("crops") or "").split(",") if c in CROP] + \
             [REGION[r][0] for r in (sub.get("region") or "").split(",") if r in REGION]
     picked = " · ".join(picks) if picks else "전국 농어민"
     rows = []
