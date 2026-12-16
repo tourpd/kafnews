@@ -163,8 +163,8 @@ doc = {
         {"id": "seed", "name": "묘종·종자", "emoji": "🌶️", "field": "생활/건강 > 원예/식물 > 씨앗/모종", "fieldCid": "50001805", "query": "씨앗/모종", "basis": "데이터랩 쇼핑인사이트 · 씨앗/모종 · 최근 1개월 상위 40위 중 농가 작목 모종", "items": seed},
         {"id": "material", "name": "농자재", "emoji": "🧰", "field": "생활/건강 > 정원/원예용품 > 원예부자재", "fieldCid": "50001796", "query": "원예부자재", "basis": "데이터랩 쇼핑인사이트 · 원예부자재 · 최근 1개월 1~11위", "items": material},
         {"id": "machine", "name": "농기계", "emoji": "🚜", "field": "생활/건강 > 공구 > 원예공구 + 예초기", "fieldCid": "50001024", "query": "원예공구·예초기", "basis": "데이터랩 쇼핑인사이트 · 원예공구 1~10위 + 예초기 1~10위 (최근 1개월)", "items": machine},
-        {"id": "feed", "name": "사료", "emoji": "🐄", "field": "네이버 데이터랩 검색어트렌드(축산 사료 분야 없음)", "fieldCid": None, "query": "사료", "basis": "데이터랩 검색어트렌드 최근 1개월 상대 검색량(닭사료=100)", "items": feed},
-        {"id": "protect", "name": "농약·방제", "emoji": "🛡️", "field": "네이버 데이터랩 검색어트렌드(농약 분야 없음)", "fieldCid": None, "query": "농약·방제", "basis": "데이터랩 검색어트렌드 최근 1개월 상대 검색량 + 쇼핑인사이트 화분영양제/비료 내 농약 품목 순위", "items": protect},
+        {"id": "feed", "name": "사료", "emoji": "🐄", "field": "검색어트렌드 · 축산 사료 분야 없음", "fieldCid": None, "query": "사료", "basis": "데이터랩 검색어트렌드 최근 1개월 상대 검색량(닭사료=100)", "items": feed},
+        {"id": "protect", "name": "농약·방제", "emoji": "🛡️", "field": "검색어트렌드 · 농약 분야 없음", "fieldCid": None, "query": "농약·방제", "basis": "데이터랩 검색어트렌드 최근 1개월 상대 검색량 + 쇼핑인사이트 화분영양제/비료 내 농약 품목 순위", "items": protect},
     ],
     "editorPicks": [
         {"cat": "machine", "name": "나리온 21V 전동 전지가위 풀세트(배터리 2개+하드케이스)", "price": 208000,
