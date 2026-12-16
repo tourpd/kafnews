@@ -56,7 +56,7 @@ function podHome(){
 }
 function podcastPage(){
   const head=`<h1 class="page-h">🎙️ KAF 라디오</h1>
-    <p class="page-s">농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 매일 7분 뉴스입니다. 한지원 앵커와 김도현 기자가 그날의 농정·재해·병해충·농기계·지원금을 대담으로 정리합니다. 팟캐스트 앱에서도 <b>kafnews.co.kr/podcast.xml</b> 로 구독하실 수 있습니다.</p>`;
+    <p class="page-s">농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 KAF 라디오입니다. 매일 아침·저녁 7분 뉴스에, 매주 수요일 30분 분야별 종합판이 함께 올라옵니다. 한지원 앵커와 김도현 기자가 농정·재해·병해충·농기계·지원금을 대담으로 정리합니다. 팟캐스트 앱에서도 <b>kafnews.co.kr/podcast.xml</b> 로 구독하실 수 있습니다.</p>`;
   if(!P.length) return head+`<p class="empty">첫 회차를 준비하고 있습니다.</p>`;
   const card=e=>{
     const list=(e.items||[]).map((i,n)=>`<li><b>${esc(i.no||String(n+1).padStart(2,"0"))}</b><a href="${esc(i.link)}">${esc(i.title)}</a></li>`).join("");

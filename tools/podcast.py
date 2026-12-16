@@ -25,8 +25,9 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 DATA = ROOT / "data/podcasts.json"
 FEED = ROOT / "podcast.xml"
 TITLE = "KAF 라디오 — 오늘의 농수산 뉴스"
-SUMMARY = ("농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 매일 7분 뉴스. "
-           "한국농수산TV KAF뉴스가 그날의 농정·재해·병해충·농기계·지원금 소식을 "
+SUMMARY = ("농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 KAF 라디오. "
+           "매일 아침·저녁 7분 뉴스에, 매주 수요일 30분 분야별 종합판이 함께 올라옵니다. "
+           "한국농수산TV KAF뉴스가 농정·재해·병해충·농기계·지원금 소식을 "
            "한지원 앵커와 김도현 기자가 대담으로 정리합니다.")
 EMAIL = "tourpd70@gmail.com"
 
