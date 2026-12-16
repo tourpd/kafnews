@@ -70,7 +70,7 @@ function dlSection(){
   chips.push(`<button type="button" class="dlc${cur==="전국"?" on":""}" data-dlreg="전국">전국 <i>${dl.length}</i></button>`);
   if(my)chips.push(`<button type="button" class="dlc my${cur===my?" on":""}" data-dlreg="${esc(my)}">★ ${esc(my)} <i>${dl.filter(a=>dlHit(a,my)).length}</i></button>`);
   DONAMES.forEach(d=>{if(tags[d])chips.push(`<button type="button" class="dlc${cur===d?" on":""}" data-dlreg="${esc(d)}">${d} <i>${tags[d]}</i></button>`)});
-  Object.keys(tags).filter(t=>!DONAMES.includes(t)).slice(0,8).forEach(t=>chips.push(`<button type="button" class="dlc${cur===t?" on":""}" data-dlreg="${esc(t)}">${esc(t)} <i>${tags[t]}</i></button>`));
+  Object.keys(tags).filter(t=>!DONAMES.includes(t)).slice(0,6).forEach(t=>chips.push(`<button type="button" class="dlc${cur===t?" on":""}" data-dlreg="${esc(t)}">${esc(t)} <i>${tags[t]}</i></button>`));
   chips.push(`<button type="button" class="dlc set${my?"":" first"}" data-dlset="1" title="내 시·군 정하기">${my?"⚙ 시·군 변경":"⚙ 내 시·군"}</button>`);
   const list=dl.filter(a=>dlHit(a,cur));
   const tn=dl.filter(a=>ddayOf(a.deadline)==="오늘").length;
@@ -78,7 +78,7 @@ function dlSection(){
     <div class="dl-h"><h3>⏰ 마감 임박</h3><span class="dl-cnt">${tn?`오늘 마감 <b>${tn}</b>건 · `:""}임박 ${dl.length}건</span></div>
     <div class="dl-chips">${chips.join("")}</div>
     ${list.length?`<ol class="dl2">${list.map(a=>{const d=ddayOf(a.deadline),tg=dlTags(a).filter(t=>!DONAMES.includes(t))[0]||dlTags(a)[0]||"",mn=dlMoney(a);
-      return `<li><a href="#a-${a.id}"><b class="dl2-d${(d==="오늘"||d==="D-1")?" hot":""}">${d}</b><span class="dl2-b"><span class="dl2-t">${esc(a.deadlineLabel||a.title)}</span><span class="dl2-m">${mn?`<span class="dl2-money">${esc(mn)}</span>`:""}${tg?`<span class="dl2-tag">${esc(tg)}</span>`:""}<span class="dl2-date">${fmt(a.deadline)}</span></span></span><span class="dl2-go">보기 ›</span></a></li>`}).join("")}</ol>`:`<p class="dl-none">${esc(cur)}에 해당하는 마감 사업이 없습니다.</p>`}</section>`;
+      return `<li><a href="#a-${a.id}"><b class="dl2-d${(d==="오늘"||d==="D-1")?" hot":""}">${d}</b><span class="dl2-b"><span class="dl2-t">${esc(a.deadlineLabel||a.title)}</span><span class="dl2-m">${mn?`<span class="dl2-money" title="기사에 나온 금액">${esc(mn)}</span>`:""}${tg?`<span class="dl2-tag">${esc(tg)}</span>`:""}<span class="dl2-date">${fmt(a.deadline)}</span></span></span><span class="dl2-go">보기 ›</span></a></li>`}).join("")}</ol>`:`<p class="dl-none">${esc(cur)}에 해당하는 마감 사업이 없습니다.</p>`}</section>`;
 }
 function dlApply(reg){
   try{localStorage.setItem("kaf_dl_reg",reg)}catch(_){}
