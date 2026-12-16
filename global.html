@@ -136,7 +136,7 @@ section{padding:52px 0;border-bottom:1px solid var(--line)}
 .geo{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;margin-bottom:8px}
 .geo>span{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--wash);padding:9px 12px;font-size:14px;font-weight:500}
 .geo>span>b{font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--brand);background:#e6ede8;border-radius:2px;padding:2px 5px;flex:none}
-.sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.sectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .sector{display:flex;flex-direction:column;border-left:3px solid var(--gold);background:var(--wash);padding:0 0 16px;overflow:hidden}
 .sector .sfig{margin:0;border:0;background:#e2e8e3}
 .sector .sfig img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -200,6 +200,7 @@ body>footer p{max-width:60ch}
   .hero aside{border-left:0;border-top:3px solid var(--accent);padding:14px 0 0}
   .stats{grid-template-columns:1fr}
   .showcase{grid-template-columns:1fr}
+  .sectors{grid-template-columns:repeat(2,minmax(0,1fr))}
   .creds{grid-template-columns:1fr}
   .tracks{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr 1fr}
@@ -215,6 +216,7 @@ body>footer p{max-width:60ch}
   .sec-head h2{font-size:23px}
   section{padding:38px 0}
   .flow{grid-template-columns:1fr}
+  .sectors{grid-template-columns:1fr}
   .topmark span{display:none}
   .topmark img{height:19px}
   .logo-chip{padding:6px 9px}
