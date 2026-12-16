@@ -231,7 +231,7 @@ const rlBtns=(it,cls)=>rlinks(it).map(l=>`<a class="rlb ${cls||""} ${l.k}" href=
 const rbadge=it=>it.prev==null||(RG&&RG.basisChanged)?""
   :it.prev>it.rank?`<span class="rbd up">▲${it.prev-it.rank}</span>`
   :it.prev<it.rank?`<span class="rbd down">▼${it.rank-it.prev}</span>`:`<span class="rbd same">–</span>`;
-const rmeta=it=>[it.tags?it.tags.join(" · "):null,rdrank(it)].filter(Boolean);
+const rmeta=it=>[it.tags?it.tags.join(" · "):null,it.index?("검색지수 "+it.index):null].filter(Boolean);
 const rwCur=()=>rcat(rwCat)||rcats()[0]||null;
 const rbasis=c=>String((c&&c.basis)||"").replace(/^데이터랩\s*쇼핑인사이트\s*·\s*/,"")||"데이터랩 인기검색어";
 const rnow=()=>String((RG&&RG.updated)||"").replace(/-/g,".");
@@ -260,7 +260,7 @@ function rwList(c,n){
   return `<ol class="rw-list">${(c.items||[]).slice(0,n||10).map(it=>`<li>
     <div class="rw-row"><b class="rw-n">${it.rank}</b>
       <span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rkw(it))}</span>${rbadge(it)}</span>
-      <span class="rw-nb">${esc((it.tags||[]).join(" · ")||(it.note||"").slice(0,36))}</span></span>
+      <span class="rw-nb">${esc(rdrank(it)||(it.tags||[]).join(" · ")||(it.note||"").slice(0,36))}</span></span>
       <span class="rw-bt">${rlBtns(it,"sm")}</span>
     </div></li>`).join("")}</ol>`;
 }
@@ -1000,7 +1000,7 @@ function route(){
   view.innerHTML=html;
   podBind(view);
   if(on==="ranking")mountCoupangBanner();
-  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="market"?"📈 도매시세 - KAF뉴스":on==="ranking"?"🏆 농민들의 선택 · 주간 인기 순위 - KAF뉴스":"KAF뉴스");
+  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="market"?"📈 도매시세 - KAF뉴스":on==="ranking"?"🔥 실시간 농어민 검색순위 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`
     +`<a href="#fit" class="gnb-fit${on==="fit"?" on":""}">⭐ 내 맞춤<span class="fit-badge" data-gnb-fit-badge ${fact?"":"hidden"}>${fcnt}</span></a>`
