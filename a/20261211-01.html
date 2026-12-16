@@ -141,40 +141,68 @@ main{padding:28px 0 56px}
 .up{color:var(--accent)}.dn{color:#1f5fae}
 .note{font-size:12px;color:var(--sub);margin-top:6px}
 
-/* 🏆 농사 인기가요 — 홈 위젯 TOP 5 + #ranking 지면 */
+/* 🏆 농민들의 선택 · 인기 순위 — 홈 위젯 TOP 5 + #ranking 지면 */
 .top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-bottom:28px;border-bottom:2px solid var(--ink);align-items:stretch}
 .top-main{display:flex;flex-direction:column;gap:24px;min-width:0}
 .top-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;min-width:0}
 .hero{min-width:0;display:flex;flex-direction:column}
 .hero>a{display:flex;flex-direction:column;flex:1}
 .hero>a .ph{flex:1;aspect-ratio:auto;min-height:230px}
-.rw{flex:1;display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:12px;min-height:0}
-.rw-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:10px}
-.rw-h h2{font-size:21px;font-weight:900}
-.rw-h h2 small{font-family:var(--body);font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-left:4px}
-.rw-h a{font-size:13px;color:var(--sub);white-space:nowrap}
-.rw-h a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
-.rw-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.rw-tab{border:1px solid var(--line);background:var(--wash);color:var(--sub);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;line-height:1.2}
-.rw-tab:hover{border-color:var(--brand);color:var(--brand)}
-.rw-tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.rw-list{list-style:none;margin:0;padding:0;flex:0 0 auto}
-.rw-list li{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.rw-n{font-family:var(--display);font-weight:900;font-size:18px;color:var(--brand);line-height:1.15;text-align:center}
-.rw-list li:nth-child(-n+3) .rw-n{color:var(--accent)}
+.rw{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#eef8f1 0%,#f8fcf6 44%,#fffdf5 100%);
+  border:2px solid #14452f;border-radius:14px;margin-top:2px;
+  box-shadow:0 16px 32px -26px rgba(20,69,47,.85),0 2px 0 rgba(20,69,47,.10)}
+.rw-h{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:nowrap;
+  margin:0;padding:12px 18px 13px;background:linear-gradient(100deg,#14452f 0%,#1b5a3c 58%,#2b7c53 100%);color:#fff;position:relative}
+.rw-h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,#e9c45c 0 25%,#d7dcd2 25% 50%,#c07f4b 50% 75%,#7ecfa4 75% 100%)}
+.rw-hl{min-width:0}
+.rw-h h2{display:flex;align-items:center;gap:7px;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.25;margin:0}
+.rw-fire{font-size:19px;line-height:1;filter:saturate(1.15)}
+.rw-sub{display:flex;align-items:center;gap:7px;margin:3px 0 0;font-size:12.5px;font-weight:600;color:#bfe3cd;letter-spacing:.01em}
+.rw-sub b{color:#fff;font-weight:900}
+.rw-dot{color:#7fbf9c}
+.rw-hr{display:flex;align-items:center;gap:10px;flex:none}
+.rw-live{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1px solid rgba(180,240,205,.5);color:#d8f7e4;
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.rw-live i{width:6px;height:6px;border-radius:50%;background:#5ce08d;box-shadow:0 0 0 3px rgba(92,224,141,.22)}
+.rw-more{font-size:12.5px;font-weight:800;color:#d8f2e1;white-space:nowrap;border-bottom:1px solid rgba(216,242,225,.5);padding-bottom:1px}
+.rw-more:hover{color:#fff;border-bottom-color:#fff}
+.rw-in{display:flex;flex-direction:column;min-height:0;flex:1;padding:11px 16px 0}
+.rw-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.rw-tab{border:1px solid #cfe1d5;background:#fff;color:#3a6050;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;line-height:1.2}
+.rw-tab:hover{border-color:#14452f;color:#14452f}
+.rw-tab.on{background:#14452f;border-color:#14452f;color:#fff;box-shadow:0 3px 8px -4px rgba(20,69,47,.9)}
+.rw-stamp{margin:0 0 4px;font-size:11.5px;color:#5d7a6b;font-weight:600}
+.rw-list{list-style:none;margin:0;padding:0;flex:0 0 auto;counter-reset:none}
+.rw-list li{border-top:1px dashed #cbddd2}
+.rw-list li:first-child{border-top:0}
+.rw-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:11px;align-items:center;padding:9px 2px 9px 0;font-size:15px;border-radius:6px}
+.rw-row:hover{background:#eaf6ee;text-decoration:none}
+.rw-n{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;font-family:var(--display);
+  font-weight:900;font-size:16px;line-height:1;color:#fff;background:#7d928a;justify-self:center}
+.rw-list li:nth-child(1) .rw-n{background:linear-gradient(150deg,#ffe590 0%,#dcab21 62%,#b8860b 100%);color:#3a2900;box-shadow:0 2px 0 #9c7410}
+.rw-list li:nth-child(2) .rw-n{background:linear-gradient(150deg,#f4f8fa 0%,#aebcc4 60%,#8d9aa2 100%);color:#26313a;box-shadow:0 2px 0 #7c8a93}
+.rw-list li:nth-child(3) .rw-n{background:linear-gradient(150deg,#f2c69d 0%,#bd7b41 60%,#9a5b28 100%);color:#3a2109;box-shadow:0 2px 0 #84491c}
+.rw-list li:nth-child(-n+3) .rw-n{font-size:17px;width:31px;height:31px}
 .rw-b{min-width:0}
-.rw-t{display:block;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rw-nb{font-size:12px;color:var(--sub);line-height:1.5;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rw-p{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;align-self:center}
-.rw-go{font-size:12px;font-weight:700;color:var(--brand);border:1px solid var(--line);border-radius:2px;padding:4px 8px;white-space:nowrap;align-self:center}
-.rw-go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
-.rw-pick{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;border-top:1px solid var(--line);margin-top:4px;padding-top:10px;min-height:0}
-.rw-pick h3{font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent)}
+.rw-tl{display:flex;align-items:center;gap:6px;min-width:0}
+.rw-t{display:block;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#132a20}
+.rw-list li:nth-child(1) .rw-t{font-weight:900}
+.rw-nb{display:block;font-size:12px;color:#4f6a5e;line-height:1.5;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-p{font-variant-numeric:tabular-nums;font-weight:900;white-space:nowrap;align-self:center;color:#14452f;font-size:15px}
+.rw-go{font-size:12.5px;font-weight:900;color:#fff;white-space:nowrap;align-self:center;
+  background:linear-gradient(180deg,#f2691f 0%,#dc4a12 100%);border:1px solid #b83c0c;border-radius:999px;padding:5px 13px;
+  box-shadow:0 2px 0 #a33409,0 6px 12px -8px rgba(220,74,18,.95)}
+.rw-row:hover .rw-go{background:linear-gradient(180deg,#ff7c33 0%,#e8541a 100%)}
+.rw-pick{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;border-top:1px dashed #cbddd2;margin-top:6px;padding-top:9px;min-height:0}
+.rw-pick h3{align-self:flex-start;font-family:var(--body);font-size:11px;font-weight:900;letter-spacing:.03em;color:#8a6413;
+  background:#fff5da;border:1px solid #eeda9f;border-radius:3px;padding:1px 7px}
 .rw-pick a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:baseline;font-size:13px;padding:3px 0}
 .rw-pick a b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.rw-pick a .p{color:var(--accent);font-weight:700;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
-.rw-pick a .go{font-size:11px;font-weight:700;color:var(--brand);border:1px solid var(--line);border-radius:2px;padding:2px 6px;white-space:nowrap}
-.rw-foot{font-size:11px;color:var(--sub);margin-top:8px;line-height:1.5}
+.rw-pick a .p{color:#b4441a;font-weight:800;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.rw-pick a .go{font-size:11px;font-weight:800;color:#14452f;background:#e4f4e9;border:1px solid #b9dcc6;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.rw-foot{font-size:11px;color:#5d7a6b;margin:8px 0 12px;line-height:1.5}
 .rbd{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:2px;letter-spacing:-.01em;white-space:nowrap;vertical-align:1px}
 .rbd.new{background:#fff1e6;color:var(--accent);border:1px solid #f2cdb8}
 .rbd.up{background:#fdeaea;color:#c8102e}
@@ -294,10 +322,20 @@ footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
   .logo{font-size:40px}
   .top,.side,.secs,.op,.hero .subs{grid-template-columns:minmax(0,1fr)}
   .top-main,.top-row{display:contents}
-  .rw{order:4;margin-top:22px;flex:none}
+  .rw{order:4;margin-top:22px;flex:none;border-radius:12px}
+  .rw-h{padding:11px 13px 12px;align-items:flex-start}
+  .rw-h h2{font-size:17px;gap:5px}
+  .rw-fire{font-size:15px}
+  .rw-sub{font-size:11.5px}
+  .rw-hr{flex-direction:column;align-items:flex-end;gap:4px}
+  .rw-live{font-size:10.5px;padding:2px 8px}
+  .rw-more{font-size:11px}
+  .rw-in{padding:10px 12px 0}
   .rw-nb{display:none}
-  .rw-list li{grid-template-columns:20px minmax(0,1fr) auto;gap:8px;font-size:14px}
+  .rw-row{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;font-size:14px}
   .rw-go{display:none}
+  .rw-n{width:26px;height:26px;border-radius:8px;font-size:14px}
+  .rw-list li:nth-child(-n+3) .rw-n{width:27px;height:27px;font-size:15px}
   .rw-pick{flex:none}
   .rk li{grid-template-columns:34px minmax(0,1fr);gap:12px}
   .rk-n{font-size:23px}
@@ -393,6 +431,9 @@ main{padding-bottom:0}
   .side{display:contents}
   .sec-dl{order:2;margin-top:22px;background:var(--wash);padding:4px 14px 6px;border-top:3px solid var(--accent)}
   .sec-dl .box-h{border-top:0}
+  .sec-dl .dl-h{border-top:0}
+  .dl2-t{font-size:14.5px}
+  .dl2-go{display:none}
   .sec-latest{display:none}
   .heads{order:3;margin-top:22px;border-top:2px solid var(--ink)}
   .heads a,.heads a:first-child{padding:14px 0}
@@ -661,6 +702,83 @@ main{padding-bottom:0}
 @media(prefers-reduced-motion:reduce){
   .pod-onair i,.podp.is-playing .podp-eq i{animation:none}
 }
+/* ── 도매시세·마감 시·군 필터·상품 매칭 ── */
+.mk{flex:0 0 auto;margin-top:16px;border-top:2px solid var(--ink);padding-top:12px}
+.mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:8px}
+.mk-h h2{font-size:21px;font-weight:900}
+.mk-h h2 small{font-family:var(--body);font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-left:4px}
+.mk-h a{font-size:13px;color:var(--sub);white-space:nowrap}
+.mk-h a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.mk-t{width:100%;border-collapse:collapse;font-size:14px}
+.mk-t th,.mk-t td{padding:7px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.mk-t thead th{border-top:0;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--sub);text-align:right}
+.mk-t thead th:first-child,.mk-t tbody th{text-align:left}
+.mk-t tbody th{font-weight:700;white-space:nowrap}
+.mk-t tbody th small{font-weight:600;font-size:11px;color:var(--sub);margin-left:3px}
+.mk-t .mk-p{font-weight:800}
+.mk-ch{font-size:12px;font-weight:800;white-space:nowrap}
+.mk-ch.up{color:#c0392b}
+.mk-ch.down{color:#1f5fa8}
+.mk-ch.flat{color:var(--sub)}
+.mk-n{margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--sub)}
+.mk-warn{margin:0 0 8px;padding:7px 10px;background:#fff6e5;border-left:3px solid var(--accent);font-size:12px;line-height:1.5}
+.mkt-page{flex:1;min-width:0}
+.mkt-page h1{font-size:27px;font-weight:900;line-height:1.25;margin:0 0 6px}
+.mk-lead{font-size:13px;color:var(--sub);margin:0 0 10px}
+.mk-t.wide{font-size:13px}
+.mk-t.wide .mk-top{display:block;font-weight:500;font-size:11px;color:var(--sub)}
+.mk-t.wide .mk-mks{text-align:left;font-size:12px;color:var(--sub)}
+.mk-src{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--sub)}
+.mk-src b{color:var(--ink)}
+.mk-src a{color:var(--brand);text-decoration:underline}
+.mk-fine{font-size:11px;color:var(--sub)}
+.dl-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.dlc{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--wash);color:var(--sub);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer}
+.dlc:hover{border-color:var(--brand);color:var(--brand)}
+.dlc.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.dlc i{font-style:normal;font-size:11px;opacity:.75}
+.dlc.my{border-color:var(--accent);color:var(--accent)}
+.dlc.my.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.dlc.set{border-style:dashed;font-size:11px}
+.dl-none{margin:0;padding:10px 0;font-size:12.5px;color:var(--sub)}
+/* ── 마감 임박 — 인기 순위 박스와 같은 톤의 콤팩트 순위표 ── */
+.dl-h{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--brand);padding:9px 0 8px}
+.dl-h h3{font-family:var(--display);font-weight:700;font-size:18px;margin:0}
+.dl-cnt{font-size:11.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.dl-cnt b{color:var(--accent);font-size:13px}
+.dl2{list-style:none;margin:0;padding:0}
+.dl2 li{border-top:1px solid var(--line)}
+.dl2 a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 0;color:inherit}
+.dl2 a:hover .dl2-t{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.dl2-d{font-family:var(--display);font-weight:900;font-size:13px;line-height:1.1;text-align:center;padding:4px 0;border-radius:2px;background:var(--brand);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dl2-d.hot{background:var(--accent)}
+.dl2-b{min-width:0}
+.dl2-t{display:block;font-weight:700;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl2-m{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:3px}
+.dl2-money{font-size:11.5px;font-weight:800;color:var(--accent);background:#fdf0ec;border:1px solid #f6d6cc;border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.dl2-tag{font-size:11px;font-weight:700;color:var(--brand);background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.dl2-date{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+.dl2-go{font-size:11px;font-weight:700;color:var(--brand);border:1px solid var(--line);border-radius:2px;padding:3px 7px;white-space:nowrap}
+.dl2 a:hover .dl2-go{background:var(--brand);border-color:var(--brand);color:#fff}
+.pblock{margin:20px 0 6px;border:1px solid var(--line);border-radius:4px;background:var(--wash);padding:12px}
+.pb-h{font-size:13px;font-weight:800;color:var(--brand);margin-bottom:9px}
+.pb-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+.pb-c{display:flex;gap:9px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:9px;color:inherit}
+.pb-c:hover{border-color:var(--brand)}
+.pb-c img{width:56px;height:56px;object-fit:cover;border-radius:3px;flex:0 0 auto;background:#eef1ed}
+.pb-b{min-width:0;display:flex;flex-direction:column;gap:1px}
+.pb-b b{font-size:11px;color:var(--accent);font-weight:800}
+.pb-n{font-size:13.5px;font-weight:700;line-height:1.35}
+.pb-cp{font-size:11.5px;color:var(--sub);line-height:1.45}
+.pb-f{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}
+.pb-p{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pb-go{font-size:11px;font-weight:700;color:var(--brand);border:1px solid var(--line);border-radius:2px;padding:2px 6px;white-space:nowrap}
+.pb-d{margin:8px 0 0;font-size:11px;color:var(--sub)}
+@media(max-width:720px){
+  .mk-t.wide{font-size:12px}
+  .mk-t.wide .mk-mks{display:none}
+  .pb-g{grid-template-columns:1fr}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K38T6PW4"></script>
 <script>
@@ -704,7 +822,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>내년 1월부터 온실 보험 농작물재해보험으로 일원화…우박·화재도 보상</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-11</span></div><div class="txt"><p class="sub">행정안전부는 2027년 1월 1일부터 풍수해·지진재해보험의 온실 상품을 농작물재해보험으로 옮겨 하나로 운영한다고 밝혔다. 농·임업 시설물과 농작물을 함께 보상하고 우박과 화재 피해도 포함된다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261211-01.jpg" alt="내년 1월부터 온실 보험 농작물재해보험으로 일원화…우박·화재도 보상"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>행정안전부는 10일 풍수해·지진재해보험에 가입했는데도 우박 피해를 보상받지 못한 농가가 있다는 지적에 대해 설명을 내놨다. 풍수해·지진재해보험은 주택, 소상공인 상가·공장, 온실 같은 시설물 피해를 보상하는 정책보험으로, 농작물 피해는 처음부터 보상 대상이 아니라는 것이다.</p><p>현재 풍수해·지진재해보험은 우박을 보상 대상 재해로 두고 있지 않다. 반면 농작물 피해는 농작물재해보험에 가입해야 보상받을 수 있어, 두 보험의 범위를 두고 농가 혼선이 이어져 왔다.</p><p>정부는 이런 혼선을 줄이기 위해 2027년 1월 1일부터 풍수해·지진재해보험의 온실 상품을 농작물재해보험으로 일원화한다. 바뀐 뒤에는 농·임업 시설물과 그 안의 농작물을 한 보험에서 함께 보상하고, 우박과 화재 피해도 보상 범위에 들어간다.</p><p>하우스 농가는 지금 가입한 보험이 어느 상품인지, 시설과 작물이 모두 보장되는지 증권을 꺼내 확인해 두는 것이 좋다. 내년 가입 방법과 조건은 지역 농·축협과 시·군청 재난 담당 부서에 문의하면 된다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977650">정책브리핑 정책뉴스 (2026-12-10)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>내년 1월부터 온실 보험 농작물재해보험으로 일원화…우박·화재도 보상</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-11</span></div><div class="txt"><p class="sub">행정안전부는 2027년 1월 1일부터 풍수해·지진재해보험의 온실 상품을 농작물재해보험으로 옮겨 하나로 운영한다고 밝혔다. 농·임업 시설물과 농작물을 함께 보상하고 우박과 화재 피해도 포함된다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261211-01.jpg" alt="내년 1월부터 온실 보험 농작물재해보험으로 일원화…우박·화재도 보상"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>행정안전부는 10일 풍수해·지진재해보험에 가입했는데도 우박 피해를 보상받지 못한 농가가 있다는 지적에 대해 설명을 내놨다. 풍수해·지진재해보험은 주택, 소상공인 상가·공장, 온실 같은 시설물 피해를 보상하는 정책보험으로, 농작물 피해는 처음부터 보상 대상이 아니라는 것이다.</p><p>현재 풍수해·지진재해보험은 우박을 보상 대상 재해로 두고 있지 않다. 반면 농작물 피해는 농작물재해보험에 가입해야 보상받을 수 있어, 두 보험의 범위를 두고 농가 혼선이 이어져 왔다.</p><p>정부는 이런 혼선을 줄이기 위해 2027년 1월 1일부터 풍수해·지진재해보험의 온실 상품을 농작물재해보험으로 일원화한다. 바뀐 뒤에는 농·임업 시설물과 그 안의 농작물을 한 보험에서 함께 보상하고, 우박과 화재 피해도 보상 범위에 들어간다.</p><p>하우스 농가는 지금 가입한 보험이 어느 상품인지, 시설과 작물이 모두 보장되는지 증권을 꺼내 확인해 두는 것이 좋다. 내년 가입 방법과 조건은 지역 농·축협과 시·군청 재난 담당 부서에 문의하면 된다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFl2efjvU" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>카스</b><span class="pb-n">디지털 온습도계 T023</span><span class="pb-cp">하우스·축사 온습도 확인용. 로켓배송·평점 4.7</span><span class="pb-f"><span class="pb-p">9,870원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977650">정책브리핑 정책뉴스 (2026-12-10)</a></li></ul></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -777,6 +895,6 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

@@ -44,6 +44,47 @@ def when(a):
     return datetime.datetime(y, m, d, 6, 0, tzinfo=KST)
 
 
+def prod_match(a, pr):
+    """기사 주제에 맞는 자사몰·쿠팡 상품 두 개까지 고른다(data/products.json 규칙).
+
+    app.js 의 matchProducts() 와 같은 규칙을 쓴다 — 기사 고정 주소(a/<id>.html)에도 같은 카드가 보이도록.
+    """
+    if not pr or not pr.get("products"):
+        return []
+    text = " ".join([a.get("title", ""), a.get("lead", ""), CATS.get(a.get("cat"), ""),
+                    " ".join(a.get("crops") or []),
+                    " ".join([p for p in (a.get("body") or []) if isinstance(p, str)][:8])])
+    score = {}
+    for r in pr.get("rules") or []:
+        hit = sum(1 for k in r.get("kw") or [] if len(k) > 1 and k in text)
+        if hit:
+            for i, pid in enumerate(r.get("pick") or []):
+                score[pid] = score.get(pid, 0) + hit * (3 if i == 0 else 2)
+    for p in pr["products"]:
+        for k in p.get("kw") or []:
+            if len(k) > 1 and k in text:
+                score[p["id"]] = score.get(p["id"], 0) + 1
+    order = [k for k in sorted(score, key=lambda k: -score[k]) if score[k] >= 3][:2]
+    byid = {p["id"]: p for p in pr["products"]}
+    return [byid[i] for i in order if i in byid]
+
+
+def prod_html(a, pr):
+    ps = prod_match(a, pr)
+    if not ps:
+        return ""
+    cards = []
+    for p in ps:
+        img = ('<img src="%s" alt="%s" loading="lazy">' % (e(p["img"]), e(p["name"]))) if p.get("img") else ""
+        cards.append('<a class="pb-c" href="%s" target="_blank" rel="noopener sponsored">%s<span class="pb-b">'
+                     '<b>%s</b><span class="pb-n">%s</span><span class="pb-cp">%s</span>'
+                     '<span class="pb-f"><span class="pb-p">%s</span><span class="pb-go">%s \u203a</span></span></span></a>'
+                     % (e(p["url"]), img, e(p.get("brand", "")), e(p.get("name", "")), e(p.get("copy", "")),
+                        e(p.get("price", "")), e(p.get("where", ""))))
+    return ('<aside class="pblock"><div class="pb-h">\uc774 \uae30\uc0ac\uc758 \uc791\ubb3c\u00b7\uc791\uc5c5\uc5d0 \ub9de\ucd98 \uc900\ube44\ubb3c</div>'
+            '<div class="pb-g">%s</div><p class="pb-d">%s</p></aside>' % ("".join(cards), e(pr.get("disclosure", ""))))
+
+
 def body_html(a):
     """본문: 글 문단은 <p>, {"img":..., "cap":...} 항목은 본문 그림 <figure>로 그린다."""
     out = []
@@ -97,6 +138,10 @@ def main():
     except Exception as ex:
         print("기사 그림 건너뜀: %s" % ex)
     arts = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
+    try:  # 기사 주제에 맞춘 자사몰·쿠팡 상품 카드 규칙
+        PR = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
+    except Exception:
+        PR = None
     if fill_default_photos(arts):
         (ROOT / "data/articles.json").write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in arts) + "\n]\n", encoding="utf-8")
     arts.sort(key=lambda a: (a["date"], a["id"]), reverse=True)
@@ -125,9 +170,9 @@ def main():
                       for s in a.get("src", []))
         body = ("<article class=\"art\"><p class=\"crumb\">%s</p><h1>%s</h1>"
                 "<div class=\"by meta\"><span>%s</span><span>입력 %s</span></div>"
-                "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"><figcaption>%s</figcaption></figure>%s%s</div></article>"
+                "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"><figcaption>%s</figcaption></figure>%s%s%s</div></article>"
                 % (e(CATS.get(a["cat"], "")), e(a["title"]), NAME, e(a["date"]), e(a["lead"]), e(img), e(a["title"]), e(cap),
-                   body_html(a),
+                   body_html(a), prod_html(a, PR),
                    ("<div class=\"srcbox\"><b>근거 자료</b><ul>%s</ul></div>" % src) if src else ""))
         page = region(tpl, "HEAD", head("%s - %s" % (a["title"], NAME), a["lead"], url, img, extra))
         page = region(page, "VIEW", body)

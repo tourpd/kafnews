@@ -3,7 +3,7 @@ const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e
 const EXTRA={podcast:"🎙️ 라디오·팟캐스트",voice:"현장의 목소리",comments:"댓글 여론",video:"영상뉴스",my:"나의 신문"};
 const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
 let Q=[];
-let A=[],V=[],AD=[],CM=[],P=[],RG=null;
+let A=[],V=[],AD=[],CM=[],P=[],RG=null,MK=null,PR=null;
 let rwCat=null;  // 홈 위젯에서 고른 카테고리
 const KAKAO="https://pf.kakao.com/_tySHxj/chat";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -28,14 +28,74 @@ const vcard=v=>`<a href="${yurl(v.id,v.kind)}">${ph("#1c5a44",v.kind==="shorts"?
 const vsec=s=>V.filter(v=>v.sec===s&&vlive(v));
 
 function side(){
-  const dl=A.filter(a=>a.deadline&&live(a)).sort((x,y)=>x.deadline<y.deadline?-1:1);
-  const dday=d=>{const n=Math.round((new Date(d)-new Date(today()))/864e5);return n===0?"오늘":"D-"+n};
   return `<aside class="side">
-  ${dl.length?`<section class="sec-dl"><div class="box-h">마감 임박</div><ul class="dl">${dl.map(a=>`<li><b>${dday(a.deadline)}</b><a class="t" href="#a-${a.id}">${esc(a.deadlineLabel||a.title)}<small>${fmt(a.deadline)}까지</small></a></li>`).join("")}</ul></section>`:""}
+  ${dlSection()}
   <section class="sec-latest"><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
   <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253 · 010-8556-1010</p><a class="kbtn" href="${KAKAO}" target="_blank" rel="noopener">카카오톡으로 제보하기</a><a class="btn solid" href="#voice">영상 제보 방법 보기</a></section>
   </aside>`;
 }
+
+/* ── 마감 임박 · 내 시·군 필터 ───────────────────────────────────
+   기사 제목·마감 라벨에서 도 이름과 '○○시/군'을 뽑아 칩으로 세운다.
+   '내 시·군'은 이용자가 정한 지명(localStorage kaf_dl_sgg)으로 기사 글 전체를 훑어 걸러낸다. */
+const DONAMES=["서울","부산","대구","인천","광주","대전","울산","세종","경기","강원","충북","충남","전북","전남","경북","경남","제주"];
+const SGGSTOP=["수산","축산","농산","예산","결산","계산","청산","추산","도산","특산","공산","개산","보산","감산","증산","생산"];
+const ddayOf=d=>{const n=Math.round((new Date(d)-new Date(today()))/864e5);return n===0?"오늘":"D-"+n};
+const dlAll=()=>A.filter(a=>a.deadline&&live(a)).sort((x,y)=>x.deadline<y.deadline?-1:1);
+const dlText=a=>[a.deadlineLabel||"",a.title||"",a.lead||""].join(" ");
+function dlTags(a){
+  const s=(a.deadlineLabel||"")+" "+(a.title||""),out=new Set();
+  DONAMES.forEach(d=>{if(s.includes(d))out.add(d)});
+  const re=/([가-힣]{2,5})(시|군)(?=[\s·,)\]까지\-]|$)/g;let m,n=0;
+  while((m=re.exec(s))&&n<2){const t=m[1]+m[2];if(!SGGSTOP.includes(m[1])&&!out.has(t)){out.add(t);n++}}
+  return [...out];
+}
+function dlMy(){try{return localStorage.getItem("kaf_dl_sgg")||""}catch(_){return ""}}
+function dlRank(){try{return localStorage.getItem("kaf_dl_reg")||"전국"}catch(_){return "전국"}}
+function dlHit(a,reg){
+  if(!reg||reg==="전국")return true;
+  const t=dlText(a)+ " " + btext(a).join(" ");
+  return t.includes(reg);
+}
+function dlMoney(a){
+  const t=[a.deadlineLabel||"",a.title||"",a.lead||""].join(" ");
+  const m=t.match(/(최대\s*)?([\d,]{1,7}(?:\.\d+)?)\s*(억|만)\s*원?/);
+  return m?(m[1]?"최대 ":"")+m[2]+m[3]+" 원":null;
+}
+function dlSection(){
+  const dl=dlAll();if(!dl.length)return "";
+  const cur=dlRank(),my=dlMy(),tags={};
+  dl.forEach(a=>dlTags(a).forEach(t=>{tags[t]=(tags[t]||0)+1}));
+  const chips=[];
+  chips.push(`<button type="button" class="dlc${cur==="전국"?" on":""}" data-dlreg="전국">전국 <i>${dl.length}</i></button>`);
+  if(my)chips.push(`<button type="button" class="dlc my${cur===my?" on":""}" data-dlreg="${esc(my)}">★ ${esc(my)} <i>${dl.filter(a=>dlHit(a,my)).length}</i></button>`);
+  DONAMES.forEach(d=>{if(tags[d])chips.push(`<button type="button" class="dlc${cur===d?" on":""}" data-dlreg="${esc(d)}">${d} <i>${tags[d]}</i></button>`)});
+  Object.keys(tags).filter(t=>!DONAMES.includes(t)).slice(0,8).forEach(t=>chips.push(`<button type="button" class="dlc${cur===t?" on":""}" data-dlreg="${esc(t)}">${esc(t)} <i>${tags[t]}</i></button>`));
+  chips.push(`<button type="button" class="dlc set${my?"":" first"}" data-dlset="1" title="내 시·군 정하기">${my?"⚙ 시·군 변경":"⚙ 내 시·군"}</button>`);
+  const list=dl.filter(a=>dlHit(a,cur));
+  const tn=dl.filter(a=>ddayOf(a.deadline)==="오늘").length;
+  return `<section class="sec-dl" id="dlsec">
+    <div class="dl-h"><h3>⏰ 마감 임박</h3><span class="dl-cnt">${tn?`오늘 마감 <b>${tn}</b>건 · `:""}임박 ${dl.length}건</span></div>
+    <div class="dl-chips">${chips.join("")}</div>
+    ${list.length?`<ol class="dl2">${list.map(a=>{const d=ddayOf(a.deadline),tg=dlTags(a).filter(t=>!DONAMES.includes(t))[0]||dlTags(a)[0]||"",mn=dlMoney(a);
+      return `<li><a href="#a-${a.id}"><b class="dl2-d${(d==="오늘"||d==="D-1")?" hot":""}">${d}</b><span class="dl2-b"><span class="dl2-t">${esc(a.deadlineLabel||a.title)}</span><span class="dl2-m">${mn?`<span class="dl2-money">${esc(mn)}</span>`:""}${tg?`<span class="dl2-tag">${esc(tg)}</span>`:""}<span class="dl2-date">${fmt(a.deadline)}</span></span></span><span class="dl2-go">보기 ›</span></a></li>`}).join("")}</ol>`:`<p class="dl-none">${esc(cur)}에 해당하는 마감 사업이 없습니다.</p>`}</section>`;
+}
+function dlApply(reg){
+  try{localStorage.setItem("kaf_dl_reg",reg)}catch(_){}
+  document.querySelectorAll(".sec-dl").forEach(el=>{el.outerHTML=dlSection()});
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-dlreg],[data-dlset]");if(!b)return;
+  if(b.dataset.dlset){
+    const cur=dlMy()||"";
+    const v=prompt("내 시·군을 적어 주십시오. (예: 청송, 의성, 진도 — '군' 없이 지명만)",cur);
+    if(v===null)return;
+    const t=v.trim().replace(/\s+/g,"");
+    try{t?localStorage.setItem("kaf_dl_sgg",t):localStorage.removeItem("kaf_dl_sgg")}catch(_){}
+    dlApply(t||"전국");return;
+  }
+  dlApply(b.dataset.dlreg);
+});
 
 // ── 🎙️ KAF 농수산 라디오·팟캐스트 (data/podcasts.json) ───────────────
 const podReady=e=>!!(e&&e.file);
@@ -184,6 +244,156 @@ function rankWidget(){
 }
 
 document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-dlreg],[data-dlset]");if(!b)return;
+  if(b.dataset.dlset){
+    const cur=dlMy()||"";
+    const v=prompt("내 시·군을 적어 주십시오. (예: 청송, 의성, 진도 — '군' 없이 지명만)",cur);
+    if(v===null)return;
+    const t=v.trim().replace(/\s+/g,"");
+    try{t?localStorage.setItem("kaf_dl_sgg",t):localStorage.removeItem("kaf_dl_sgg")}catch(_){}
+    dlApply(t||"전국");return;
+  }
+  dlApply(b.dataset.dlreg);
+});
+
+// ── 🎙️ KAF 농수산 라디오·팟캐스트 (data/podcasts.json) ───────────────
+const podReady=e=>!!(e&&e.file);
+const podDur=s=>{const n=Math.round(+(s||0));return n?(Math.floor(n/60)+"분 "+String(n%60).padStart(2,"0")+"초"):""};
+const podFmt=s=>{s=Math.max(0,Math.round(+s||0));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const podLatest=()=>P.filter(podReady)[0]||P[0]||null;
+const podKindName=e=>e&&e.kind==="lecture"?"농사강의":e&&e.kind==="weekly"?"주간 종합판":e&&e.kind==="feature"?"화제농가 특집":(e&&e.slot==="pm"?"일간 브리핑 · 저녁":"일간 브리핑 · 아침");
+const podKind=e=>e?`<span class="pod-badge${e.kind==="lecture"?" lec":e.kind==="weekly"?" wk":" day"}">${e.kind==="lecture"?"🌱 ":""}${podKindName(e)}</span>`:"";
+const podTitle=e=>String((e&&e.title)||"").replace(/^\[농사강의\]\s*/,"");
+const POD_EQ=[5,9,13,7,12,6,11,8,4];
+function podPlayer(e){
+  if(!podReady(e)) return `<p class="pod-hold">음성 파일을 마무리하고 있습니다. 아래 대본으로 먼저 들으실 수 있습니다.</p>`;
+  return `<div class="podp" data-podp data-pod-seconds="${+e.seconds||0}">
+    <audio class="podp-a" preload="metadata" src="${esc(e.file)}"></audio>
+    <button type="button" class="podp-play" data-pod-play aria-label="재생" title="재생"><svg class="podp-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="podp-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+    <div class="podp-mid">
+      <div class="podp-dial" aria-hidden="true"><span class="podp-eq">${POD_EQ.map((h,i)=>`<i style="--i:${i};--h:${h}px"></i>`).join("")}</span><span class="podp-freq">KAF RADIO</span><span class="podp-ticks"></span></div>
+      <input class="podp-seek" data-pod-seek type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+      <div class="podp-info"><span class="podp-time"><span data-pod-cur>00:00</span><em> / </em><span data-pod-dur>${podFmt(e.seconds)||"00:00"}</span></span><span class="podp-state" data-pod-state>재생 대기</span></div>
+    </div>
+  </div>`;
+}
+function podBind(root){
+  root.querySelectorAll("[data-podp]").forEach(box=>{
+    if(box.dataset.bound) return; box.dataset.bound="1";
+    const audio=box.querySelector("audio"),btn=box.querySelector("[data-pod-play]"),seek=box.querySelector("[data-pod-seek]"),cur=box.querySelector("[data-pod-cur]"),dur=box.querySelector("[data-pod-dur]"),state=box.querySelector("[data-pod-state]");
+    if(!audio||!btn||!seek||!cur||!dur) return;
+    const total=+box.dataset.podSeconds||0; let dragging=false;
+    const durOf=()=>isFinite(audio.duration)&&audio.duration>0?audio.duration:total;
+    const pctOf=()=>{const d=durOf();return d?Math.min(1000,Math.round((audio.currentTime||0)/d*1000)):0};
+    const paint=()=>seek.style.setProperty("--fill",(+seek.value/10)+"%");
+    const setDur=()=>{const d=durOf();if(d)dur.textContent=podFmt(d)};
+    const sync=()=>{
+      const playing=!audio.paused&&!audio.ended;
+      box.classList.toggle("is-playing",playing);
+      btn.setAttribute("aria-label",playing?"일시정지":"재생"); btn.title=playing?"일시정지":"재생";
+      if(state) state.textContent=playing?"지금 재생 중":(audio.currentTime>0?"일시정지":"재생 대기");
+      if(!dragging){seek.value=String(pctOf());paint();cur.textContent=podFmt(audio.currentTime)}
+    };
+    btn.addEventListener("click",()=>{
+      if(audio.paused){
+        document.querySelectorAll("audio").forEach(x=>{if(x!==audio&&!x.paused)x.pause()});
+        const pr=audio.play();
+        if(pr&&pr.catch)pr.catch(()=>{if(state)state.textContent="재생할 수 없습니다"});
+      } else audio.pause();
+    });
+    seek.addEventListener("input",()=>{
+      dragging=true; paint();
+      const p=+seek.value/1000, d=durOf(); cur.textContent=podFmt(p*d);
+    });
+    const commit=()=>{
+      if(!dragging) return; dragging=false;
+      const p=+seek.value/1000;
+      if(isFinite(audio.duration)&&audio.duration>0) audio.currentTime=p*audio.duration;
+      sync();
+    };
+    seek.addEventListener("change",commit);
+    seek.addEventListener("pointerup",commit);
+    seek.addEventListener("touchend",commit);
+    audio.addEventListener("loadedmetadata",()=>{setDur();sync()});
+    audio.addEventListener("durationchange",()=>{setDur();sync()});
+    audio.addEventListener("timeupdate",()=>{if(!dragging)sync()});
+    audio.addEventListener("play",sync);
+    audio.addEventListener("pause",sync);
+    audio.addEventListener("ended",sync);
+    audio.addEventListener("error",()=>{if(state)state.textContent="음성 파일을 불러오지 못했습니다"});
+    setDur(); sync();
+  });
+}
+function podHome(){
+  const e=podLatest(); if(!e) return "";
+  const items=(e.items||[]).slice(0,6);
+  return `<section class="pod" aria-label="KAF 농수산 라디오·팟캐스트">
+    <div class="pod-grid">
+      <div class="pod-art"><img src="img/podcast_cover_600.jpg" alt="KAF 농수산 라디오 커버" width="132" height="132" loading="lazy"><span class="pod-onair"><i></i>ON AIR</span></div>
+      <div class="pod-main">
+        <div class="pod-h"><span class="pod-tag">🎙️ KAF 농수산 라디오 · 팟캐스트</span><a href="#podcast">지난 회차 ›</a></div>
+        <h2 class="pod-t">${podKind(e)}<span>${esc(podTitle(e))}</span></h2>
+        <p class="pod-s">${esc(e.summary||"")}</p>
+        ${podPlayer(e)}
+        <div class="pod-foot">
+          <span class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"준비 중"} · ${esc((e.hosts||[]).join(" · "))}</span>
+          ${items.length?`<nav class="pod-chips" aria-label="오늘의 코너">${items.map(i=>`<a class="pod-chip" href="${esc(i.link)}">${esc(i.title)}</a>`).join("")}</nav>`:""}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function podcastPage(){
+  const head=`<h1 class="page-h">🎙️ KAF 농수산 라디오·팟캐스트</h1>
+    <p class="page-s">농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 KAF 농수산 라디오·팟캐스트입니다. 매일 아침·저녁 7분 뉴스에, 매주 수요일 30분 분야별 종합판이 함께 올라옵니다. 한지원 앵커와 김도현 기자가 농정·재해·병해충·농기계·지원금을 대담으로 정리합니다. 여기에 <b>🌱 농사강의</b>가 더해져, 시기별·작물별로 실제 농사 시기보다 두 주 먼저 무엇을 준비할지 알려 드립니다. 팟캐스트 앱에서도 <b>kafnews.co.kr/podcast.xml</b> 로 구독하실 수 있습니다.</p>`;
+  if(!P.length) return head+`<p class="empty">첫 회차를 준비하고 있습니다.</p>`;
+  const card=e=>{
+    const list=(e.items||[]).map((i,n)=>`<li><b>${esc(i.no||String(n+1).padStart(2,"0"))}</b><a href="${esc(i.link)}">${esc(i.title)}</a></li>`).join("");
+    const sc=(e.script||[]).map(l=>{
+      const m=String(l).match(/^([가-힣A-Za-z]{2,6})\s*:\s*(.+)$/);
+      return m?`<p><b>${esc(m[1])}</b> ${esc(m[2])}</p>`:`<p>${esc(l)}</p>`;
+    }).join("");
+    return `<article class="podcard">
+      <div class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"음성 준비 중"} · ${esc((e.hosts||[]).join(" · "))}</div>
+      <h2 class="pod-t">${podKind(e)}${esc(podTitle(e))}</h2>
+      <p class="pod-s">${esc(e.summary||"")}</p>
+      ${podPlayer(e)}
+      ${list?`<ol class="pod-items">${list}</ol>`:""}
+      ${sc?`<details class="pod-sc"><summary>대본 보기</summary>${sc}</details>`:""}
+    </article>`;
+  };
+  return head+P.map(card).join("");
+}
+
+/* ── 🏆 농민들의 선택 · 인기 순위 랭킹 (data/ranking.json) ─────────────────────
+   순위는 네이버 쇼핑 인기순(네이버 랭킹순) 노출 순서. 광고비로 순위를 바꾸지 않는다.
+   상품 링크: 쿠팡 파트너스 단축링크(linkKind=coupang) / 자사몰(own) / 네이버 쇼핑 검색(기본). */
+const rcats=()=>RG&&Array.isArray(RG.categories)?RG.categories:[];
+const rcat=id=>rcats().find(c=>c.id===id)||null;
+const rwon=n=>n==null?"":Number(n).toLocaleString("ko-KR")+"원";
+const nsLink=n=>"https://search.shopping.naver.com/search/all?query="+encodeURIComponent(n);
+const rlink=it=>it.link||nsLink(it.name);
+const rkind=it=>it.linkKind||"naver";
+const rbadge=it=>it.prev==null?`<span class="rbd new">NEW</span>`
+  :it.prev>it.rank?`<span class="rbd up">▲${it.prev-it.rank}</span>`
+  :it.prev<it.rank?`<span class="rbd down">▼${it.rank-it.prev}</span>`:`<span class="rbd same">–</span>`;
+const rmeta=it=>[it.rating?"★"+it.rating:null,it.reviews?"리뷰 "+Number(it.reviews).toLocaleString("ko-KR"):null,
+  it.purchases?"구매 "+Number(it.purchases).toLocaleString("ko-KR"):null,
+  it.mall||null,it.sellers?"판매처 "+it.sellers+"곳":null].filter(Boolean);
+const rwCur=()=>rcat(rwCat)||rcats()[0]||null;
+
+function rankWidget(){
+  const c=rwCur();if(!c)return "";
+  const items=(c.items||[]).slice(0,5);
+  const picks=(RG.editorPicks||[]).slice(0,3);
+  return `<section class="rw" id="rw"><div class="rw-h"><h2>🏆 이번 주 농민들의 선택 · 인기 순위 <small>TOP 5</small></h2><a href="#ranking-${c.id}">전체 6대 카테고리 TOP 10 보기 →</a></div>
+    <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}">${k.emoji} ${esc(k.name)}</button>`).join("")}</div>
+    <ol class="rw-list">${items.map(it=>`<li><b class="rw-n">${it.rank}</b><div class="rw-b"><a class="t rw-t" href="${esc(rlink(it))}" target="_blank" rel="noopener">${esc(it.name)}</a> ${rbadge(it)}${it.note?`<p class="rw-nb">${esc(it.note)}</p>`:""}</div><span class="rw-p">${rwon(it.price)}</span><a class="rw-go" href="${esc(rlink(it))}" target="_blank" rel="noopener">${rkind(it)==="naver"?"최저가":"보기"} ›</a></li>`).join("")}</ol>
+    ${picks.length?`<div class="rw-pick"><h3>이번 주 KAF 픽 · 제휴·자사몰</h3>${picks.map(p=>`<a href="${esc(p.link)}" target="_blank" rel="noopener sponsored"><b>${esc(p.name)}</b><span class="p">${rwon(p.price)}</span><span class="go">${p.linkKind==="coupang"?"쿠팡":"자사몰"} ›</span></a>`).join("")}</div>`:""}
+    <p class="rw-foot">기준 ${esc(RG.collectedAt||"")} · ${esc(c.basis||"네이버 쇼핑 인기순")} · 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p></section>`;
+}
+
+document.addEventListener("click",e=>{
   const b=e.target.closest("[data-rw]");if(!b)return;
   e.preventDefault();rwCat=b.dataset.rw;
   const el=document.getElementById("rw");if(el){el.outerHTML=rankWidget()}
@@ -227,6 +437,62 @@ function rankingPage(id){
   </section>${side()}</div>`;
 }
 
+/* ── 📈 도매시세 (data/market_prices.json · tools/fetch_market.py 가 매일 채운다) ──
+   값은 전국 공영도매시장 경매 실거래의 물량가중 평균(원/kg). 추정·보간 없음. */
+const mkw=n=>Number(n||0).toLocaleString("ko-KR");
+const mkDay=s=>s?`${+s.slice(5,7)}월 ${+s.slice(8,10)}일`: "";
+function mkChg(p){
+  if(p===null||p===undefined||isNaN(p))return `<span class="mk-ch flat">–</span>`;
+  const cls=p>0?"up":p<0?"down":"flat",ar=p>0?"▲":p<0?"▼":"–";
+  return `<span class="mk-ch ${cls}">${ar}${Math.abs(p).toFixed(1)}%</span>`;
+}
+function marketWidget(){
+  if(!MK||!Array.isArray(MK.items)||!MK.items.length)return "";
+  const its=MK.items.slice(0,7);
+  return `<section class="mk" id="mk">
+    <div class="mk-h"><h2>📈 도매시세 <small>${esc(mkDay(MK.tradeDate))} 기준</small></h2><a href="#market">자세히 ›</a></div>
+    ${MK.incomplete?`<p class="mk-warn">${esc(mkDay(MK.latestDate))} 경락 자료가 아직 다 올라오지 않아 직전 거래일 기준입니다.</p>`:""}
+    <table class="mk-t"><thead><tr><th scope="col">품목</th><th scope="col">원/kg</th><th scope="col">상자</th><th scope="col">전일비</th></tr></thead><tbody>
+    ${its.map(it=>`<tr><th scope="row">${esc(it.name)}${it.thin?` <small>표본 ${it.rows}건</small>`:""}</th><td class="mk-p">${mkw(it.price)}</td><td class="mk-b">${it.boxPrice?mkw(it.boxPrice):"–"}</td><td>${mkChg(it.changePct)}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="mk-n">전국 공영도매시장(가락·엄궁 등) 경매 실거래 물량가중 평균 · 자료 ${esc(MK.source)} · 참고용(계약·증빙 불가)</p></section>`;
+}
+function marketPage(){
+  if(!MK||!Array.isArray(MK.items)||!MK.items.length)return `<p class="empty">시세 자료를 불러오지 못했습니다.</p>`;
+  const its=MK.items;
+  return `<div class="cols"><section class="mkt-page">
+    <h1>📈 도매시장 주요 작물 시세</h1>
+    <p class="mk-lead">기준일 <b>${fmt(MK.tradeDate)}</b>${MK.prevDates&&MK.prevDates.length?` · 비교일 ${MK.prevDates.map(fmt).join(", ")}`:""} · ${esc(MK.updated||"")} 수집</p>
+    ${MK.incomplete?`<p class="mk-warn">${esc(mkDay(MK.latestDate))} 경락 자료가 아직 모두 올라오지 않아, 집계가 끝난 직전 거래일(${fmt(MK.tradeDate)}) 값으로 보여 드립니다.</p>`:""}
+    <table class="mk-t wide"><thead><tr><th scope="col">품목</th><th scope="col">평균</th><th scope="col">${its[0]&&its[0].boxLabel?esc(its[0].boxLabel.replace(" 환산","")):"상자"}</th><th scope="col">전일비</th><th scope="col">전일가</th><th scope="col">물량</th><th scope="col">많이 거래된 시장</th></tr></thead><tbody>
+    ${its.map(it=>`<tr><th scope="row">${esc(it.name)}${it.thin?`<small> 표본 ${it.rows}건</small>`:""}<small class="mk-top">${esc(it.topVariety||"")}</small></th><td class="mk-p">${mkw(it.price)}<small>원/kg</small></td><td class="mk-b">${it.boxPrice?mkw(it.boxPrice)+"원":"–"}</td><td>${mkChg(it.changePct)}</td><td>${it.prevPrice?mkw(it.prevPrice):"–"}</td><td>${mkw(it.qtyTon)}t</td><td class="mk-mks">${(it.markets||[]).map(m=>esc(m.name)+" "+mkw(m.qtyTon)+"t").join(" · ")}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="mk-src"><b>자료</b> <a href="${esc(MK.sourceUrl||"https://at.agromarket.kr/domeinfo/sanRealtime.do")}" target="_blank" rel="noopener">${esc(MK.source)}</a>
+      ${MK.collectedVia?`<span>· 경유 ${esc(MK.collectedVia)}</span>`:""}
+      <p>${esc(MK.method||"")}</p><p>${esc(MK.note||"")}</p>
+      <p class="mk-fine">이 자료는 출하·구매 참고용입니다. 계약·납품 산출 근거나 손해배상 청구 등 사실조회 증빙으로 쓸 수 없습니다. 경매 시간·산지·품종에 따라 실제 거래가와 차이가 날 수 있습니다.</p></div>
+  </section>${side()}</div>`;
+}
+
+/* ── 🛍 기사 주제별 자사몰·쿠팡 상품 자동 매칭 (data/products.json) ── */
+function matchProducts(a){
+  if(!PR||!Array.isArray(PR.products))return [];
+  const text=[a.title,a.lead,cn(a.cat),(a.crops||[]).join(" "),btext(a).slice(0,8).join(" ")].join(" ");
+  const score={};
+  (PR.rules||[]).forEach(r=>{
+    let hit=0;(r.kw||[]).forEach(k=>{if(k&&k.length>1&&text.includes(k))hit++});
+    if(hit)(r.pick||[]).forEach((id,i)=>{score[id]=(score[id]||0)+hit*(i===0?3:2)});
+  });
+  PR.products.forEach(p=>(p.kw||[]).forEach(k=>{if(k&&k.length>1&&text.includes(k))score[p.id]=(score[p.id]||0)+1}));
+  return Object.keys(score).filter(id=>score[id]>=3).sort((x,y)=>score[y]-score[x]).slice(0,2).map(id=>PR.products.find(p=>p.id===id)).filter(Boolean);
+}
+function prodBlock(a){
+  const ps=matchProducts(a);if(!ps.length)return "";
+  return `<aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g">
+  ${ps.map(p=>`<a class="pb-c" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:""}<span class="pb-b"><b>${esc(p.brand)}</b><span class="pb-n">${esc(p.name)}</span><span class="pb-cp">${esc(p.copy||"")}</span><span class="pb-f"><span class="pb-p">${esc(p.price||"")}</span><span class="pb-go">${esc(p.where)} ›</span></span></span></a>`).join("")}
+  </div><p class="pb-d">${esc(PR.disclosure||"")}</p></aside>`;
+}
+
 function mountCoupangBanner(){
   const box=document.getElementById("coupang-carousel");
   if(!box||box.dataset.mounted)return;
@@ -259,6 +525,7 @@ function home(){
     <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}${adsOf("side").slice(0,1).map(adBox).join("")}</div>
     </div>
     ${rankWidget()}
+    ${marketWidget()}
     </div>
     ${side()}
   </div>
@@ -293,6 +560,7 @@ function art(a){
       <p class="sub">${esc(a.lead)}</p>
       ${a.video?`<div class="vembed${a.videoKind==="shorts"?" tall":""}"><iframe src="https://www.youtube-nocookie.com/embed/${a.video}" title="${esc(a.title)} 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="vcap"><a class="t" href="${yurl(a.video,a.videoKind)}">한국농수산TV 유튜브에서 보기 ›</a></p>`:(pf(a)?`<figure class="afig"><img src="${pf(a)}" alt="${esc(a.title)}" onerror="this.onerror=null;this.src='img/d/${a.cat}.jpg';this.nextElementSibling.textContent='KAF뉴스 자료 이미지'"><figcaption>사진 ${esc(a.photo.credit||"")}</figcaption></figure>`:`<figure class="afig"><img src="img/${a.id}.png" alt="${esc(a.fig||a.title)}" onerror="this.parentNode.remove()"><figcaption>그림 KAF뉴스</figcaption></figure>`)}
       ${bodyHTML(a)}
+      ${prodBlock(a)}
       ${a.sponsored?"":adsOf("article").slice(0,1).map(adBand).join("")}
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}
       <div class="share"><button class="k" data-share="${a.id}">이 기사 보내기</button><button data-copy="${a.id}">주소 복사</button></div>
@@ -771,6 +1039,7 @@ function route(){
   else if(h==="podcast"){html=podcastPage();on=h}
   else if(h==="video"){html=videoPage();on=h}
   else if(h==="my"){html=myPage();on=h}
+  else if(h==="market"){html=marketPage();on="market"}
   else if(h==="fit"){html=fitPage();on="fit"}
   else if(h==="ranking"||h.startsWith("ranking-")||h.startsWith("ranking/")){const rid=h.replace(/^ranking[-/]/,"");html=rankingPage(rid||null);on="ranking"}
   else if(h==="search"||h.startsWith("search/")){let q="";try{q=decodeURIComponent(h.slice(7))}catch(_){q=h.slice(7)}html=searchPage(q);on="search"}
@@ -779,7 +1048,7 @@ function route(){
   view.innerHTML=html;
   podBind(view);
   if(on==="ranking")mountCoupangBanner();
-  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="ranking"?"🏆 농민들의 선택 · 주간 인기 순위 - KAF뉴스":"KAF뉴스");
+  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="market"?"📈 도매시세 - KAF뉴스":on==="ranking"?"🏆 농민들의 선택 · 주간 인기 순위 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`
     +`<a href="#fit" class="gnb-fit${on==="fit"?" on":""}">⭐ 내 맞춤<span class="fit-badge" data-gnb-fit-badge ${fact?"":"hidden"}>${fcnt}</span></a>`
@@ -812,6 +1081,8 @@ async function boot(){
   try{BR=await fetch("data/breaking.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){BR=[]}
   try{CM=await fetch("data/comments.json",{cache:"no-cache"}).then(r=>r.json());if(!Array.isArray(CM))CM=[]}catch(e){CM=[]}
   try{RG=await fetch("data/ranking.json",{cache:"no-cache"}).then(r=>r.json());if(!RG||!Array.isArray(RG.categories))RG=null}catch(e){RG=null}
+  try{MK=await fetch("data/market_prices.json",{cache:"no-cache"}).then(r=>r.json());if(!MK||!Array.isArray(MK.items))MK=null}catch(e){MK=null}
+  try{PR=await fetch("data/products.json",{cache:"no-cache"}).then(r=>r.json());if(!PR||!Array.isArray(PR.products))PR=null}catch(e){PR=null}
   try{Q=await fetch("data/voices.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){Q=[]}
   const fitLink=fitApplyQuery();
   window.addEventListener("hashchange",route);route();tick();
