@@ -39,6 +39,7 @@ const podReady=e=>!!(e&&e.file);
 const podDur=s=>{const n=Math.round(+(s||0));return n?(Math.floor(n/60)+"분 "+String(n%60).padStart(2,"0")+"초"):""};
 const podLatest=()=>P.filter(podReady)[0]||P[0]||null;
 const podKind=e=>e&&e.kind==="lecture"?`<span class="pod-kind">🌱 농사강의</span>`:"";
+const podTitle=e=>String((e&&e.title)||"").replace(/^\[농사강의\]\s*/,"");
 function podPlayer(e){
   if(podReady(e)) return `<audio class="pod-a" controls preload="metadata" src="${esc(e.file)}"></audio>`;
   return `<p class="pod-hold">음성 파일을 마무리하고 있습니다. 아래 대본으로 먼저 들으실 수 있습니다.</p>`;
@@ -48,7 +49,7 @@ function podHome(){
   const list=(e.items||[]).slice(0,5).map(i=>`<li><a href="${esc(i.link)}">${esc(i.title)}</a></li>`).join("");
   return `<section class="pod">
     <div class="pod-h"><span class="pod-tag">🎙️ 오늘의 농수산 라디오</span><a href="#podcast">지난 회차 ›</a></div>
-    <h2 class="pod-t">${podKind(e)}${esc(e.title)}</h2>
+    <h2 class="pod-t">${podKind(e)}${esc(podTitle(e))}</h2>
     <p class="pod-s">${esc(e.summary||"")}</p>
     ${podPlayer(e)}
     <div class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"준비 중"} · ${esc((e.hosts||[]).join(" · "))}</div>
@@ -67,7 +68,7 @@ function podcastPage(){
     }).join("");
     return `<article class="podcard">
       <div class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"음성 준비 중"} · ${esc((e.hosts||[]).join(" · "))}</div>
-      <h2 class="pod-t">${podKind(e)}${esc(e.title)}</h2>
+      <h2 class="pod-t">${podKind(e)}${esc(podTitle(e))}</h2>
       <p class="pod-s">${esc(e.summary||"")}</p>
       ${podPlayer(e)}
       ${list?`<ol class="pod-items">${list}</ol>`:""}
