@@ -467,39 +467,103 @@ main{padding-bottom:0}
 .toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14201b;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:120;max-width:90vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);line-height:1.45}
 .toast[hidden]{display:none}
 
-/* ── 🎙️ KAF 라디오 ───────────────────────────────── */
-.pod{background:linear-gradient(160deg,#0e3b2c,#17553f);color:#f2f7f3;border-radius:4px;padding:22px 24px;margin:20px 0 6px}
-.pod-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.pod-tag{font-weight:700;font-size:15px;letter-spacing:.02em;color:#e8d9a8}
-.pod-h a{font-size:14px;color:#cfe0d5}
-.pod-h a:hover{color:#fff}
-.pod-t{font-family:var(--display);font-size:27px;line-height:1.3;margin:10px 0 8px;color:#fff}
-.pod-s{font-size:15px;line-height:1.65;color:#d7e5dc;margin-bottom:14px}
-.pod-a{width:100%;height:44px;margin:2px 0 10px;border-radius:3px}
-.pod-hold{font-size:14px;color:#e8d9a8;background:rgba(255,255,255,.07);border:1px dashed rgba(232,217,168,.5);padding:10px 12px;border-radius:3px;margin-bottom:10px}
-.pod-meta{font-size:13px;color:#a9c3b4;letter-spacing:.01em}
+/* ── 🎙️ KAF 농수산 라디오·팟캐스트 ────────────────────────────── */
+.pod{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b3325 0%,#14533d 58%,#0e3b2c 100%);color:#f2f7f3;border-radius:8px;padding:18px 22px 16px;margin:26px 0 6px;box-shadow:0 10px 26px rgba(14,59,44,.14)}
+.pod::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(232,217,168,.055) 0 1px,transparent 1px 24px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.pod-grid{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:start}
+.pod-art{position:relative;line-height:0}
+.pod-art img{display:block;width:132px;height:132px;object-fit:cover;border-radius:8px;border:1px solid rgba(232,217,168,.5);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.pod-onair{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;background:#c8102e;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.2;padding:3px 7px;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pod-onair i{width:6px;height:6px;border-radius:50%;background:#fff;animation:onair 1.2s ease-in-out infinite}
+@keyframes onair{50%{opacity:.25}}
+.pod-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pod-tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;letter-spacing:.02em;color:#e8d9a8}
+.pod-h a{font-size:13px;color:#cfe0d5;border:1px solid rgba(207,224,213,.35);padding:3px 11px;border-radius:999px;line-height:1.4}
+.pod-h a:hover{background:rgba(255,255,255,.1);color:#fff}
+.pod-t{font-family:var(--display);font-size:22px;line-height:1.32;margin:7px 0 4px;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.pod-badge{display:inline-flex;align-items:center;font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.02em;color:#0e3b2c;background:#e8d9a8;border-radius:3px;padding:2px 8px;line-height:1.45;white-space:nowrap}
+.pod-badge.wk{background:#e8d9a8}
+.pod-badge.lec{background:#bfe3c9}
+.pod-badge.day{background:#d7e5dc}
+.pod-s{font-size:14px;line-height:1.6;color:#d7e5dc;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.podp{display:flex;align-items:center;gap:13px;background:rgba(0,0,0,.22);border:1px solid rgba(232,217,168,.24);border-radius:8px;padding:9px 14px 9px 9px;margin:10px 0 8px}
+.podp-a{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.podp-play{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:#e8d9a8;color:#0e3b2c;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 4px rgba(232,217,168,.15);transition:transform .15s,background .15s}
+.podp-play:hover{background:#fff;transform:scale(1.04)}
+.podp-play svg{width:24px;height:24px;fill:currentColor}
+.podp-play .podp-ico-pause{display:none}
+.podp.is-playing .podp-play .podp-ico-play{display:none}
+.podp.is-playing .podp-play .podp-ico-pause{display:block}
+.podp-mid{flex:1;min-width:0}
+.podp-dial{display:flex;align-items:center;gap:10px;height:16px;margin-bottom:3px}
+.podp-eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;flex:none}
+.podp-eq i{display:block;width:3px;height:calc(var(--h,4px)*.35);background:#e8d9a8;border-radius:1px;opacity:.5}
+.podp.is-playing .podp-eq i{opacity:1;animation:podEq .75s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-95ms)}
+@keyframes podEq{from{height:3px}to{height:var(--h)}}
+.podp-freq{font-size:10px;font-weight:800;letter-spacing:.18em;color:#e8d9a8;opacity:.9;white-space:nowrap}
+.podp-ticks{flex:1;height:7px;background:repeating-linear-gradient(90deg,rgba(232,217,168,.5) 0 1px,transparent 1px 9px);opacity:.65}
+.podp-seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:5px 0;border-radius:3px;cursor:pointer;background:linear-gradient(90deg,#e8d9a8 0,#e8d9a8 var(--fill,0%),rgba(255,255,255,.22) var(--fill,0%),rgba(255,255,255,.22) 100%)}
+.podp-seek::-webkit-slider-runnable-track{background:transparent}
+.podp-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #0e3b2c;box-shadow:0 0 0 2px rgba(232,217,168,.75);cursor:pointer}
+.podp-seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #0e3b2c;cursor:pointer}
+.podp-seek::-moz-range-track{height:6px;background:transparent}
+.podp-seek:focus-visible{outline:2px solid #e8d9a8;outline-offset:6px}
+.podp-info{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.podp-time{font-size:12.5px;color:#e8d9a8;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.02em}
+.podp-time em{font-style:normal;opacity:.45;margin:0 1px}
+.podp-state{font-size:11.5px;color:#a9c3b4}
+.pod-foot{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+.pod-meta{font-size:12.5px;color:#a9c3b4;letter-spacing:.01em;white-space:nowrap}
+.pod-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.pod-chip{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1.4;color:#eaf3ed;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pod-chip:hover{background:rgba(232,217,168,.2);border-color:rgba(232,217,168,.5);color:#fff}
+.pod-hold{font-size:14px;color:#e8d9a8;background:rgba(255,255,255,.07);border:1px dashed rgba(232,217,168,.5);padding:10px 12px;border-radius:6px;margin:10px 0}
+.page-s{font-size:15px;color:var(--sub);margin:8px 0 18px;line-height:1.7}
+.podcard{border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:4px;padding:18px 20px;margin:0 0 18px;background:var(--paper)}
+.podcard .pod-t{color:var(--ink);font-size:22px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.podcard .pod-badge{background:var(--brand);color:#fff}
+.podcard .pod-s{color:var(--sub);display:block;-webkit-line-clamp:unset;overflow:visible}
+.podcard .podp{margin:10px 0 12px}
+.podcard .pod-meta{color:var(--sub)}
+.podcard .pod-hold{background:var(--wash);border-color:var(--line);color:var(--brand)}
 .pod-items{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
 .pod-items li{font-size:14.5px;line-height:1.55;padding:3px 0}
 .pod-items li b{color:#e8d9a8;font-weight:700;margin-right:8px;font-variant-numeric:tabular-nums}
 .pod-items li a{color:#eaf3ed}
 .pod-items li a:hover{color:#fff;text-decoration:underline}
-.page-s{font-size:15px;color:var(--sub);margin:8px 0 18px;line-height:1.7}
-.podcard{border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:4px;padding:18px 20px;margin:0 0 18px;background:var(--paper)}
-.podcard .pod-t{color:var(--ink);font-size:24px}
-.podcard .pod-s{color:var(--sub)}
-.podcard .pod-a{height:46px}
-.podcard .pod-meta{color:var(--sub)}
-.podcard .pod-hold{background:var(--wash);border-color:var(--line);color:var(--brand)}
-.podcard .pod-items{border-top:1px solid var(--line)}
+.podcard .pod-items{border-top:1px solid var(--line);margin-top:12px}
 .podcard .pod-items li b{color:var(--accent)}
 .podcard .pod-items li a{color:var(--ink)}
-.pod-kind{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;color:#1d5b3a;background:#d9efdf;border:1px solid #a9d6b8;border-radius:3px;padding:2px 7px;margin-right:8px;vertical-align:3px}
-.podcard .pod-kind{background:var(--wash);border-color:var(--line);color:var(--brand)}
 .pod-sc{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
 .pod-sc summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--brand)}
 .pod-sc p{font-size:15px;line-height:1.75;margin:10px 0}
 .pod-sc p b{color:var(--brand);margin-right:6px}
-@media(max-width:560px){.pod{padding:16px 16px}.pod-t{font-size:21px}.podcard .pod-t{font-size:20px}}
+@media(max-width:1020px){
+  .pod-grid{grid-template-columns:112px minmax(0,1fr);gap:16px}
+  .pod-art img{width:112px;height:112px}
+}
+@media(max-width:680px){
+  .pod{margin:20px -16px 0;padding:16px 16px 14px;border-radius:0}
+  .pod-grid{grid-template-columns:84px minmax(0,1fr);gap:8px 12px}
+  .pod-main{display:contents}
+  .pod-art{grid-column:1;grid-row:1/span 2}
+  .pod-art img{width:84px;height:84px;border-radius:6px}
+  .pod-onair{left:5px;top:5px;font-size:9px;padding:2px 5px;gap:4px}
+  .pod-h{grid-column:2;grid-row:1}
+  .pod-tag{font-size:12.5px}
+  .pod-h a{font-size:12px;padding:2px 9px}
+  .pod-t{grid-column:2;grid-row:2;align-self:start;font-size:18px;margin:4px 0 0}
+  .pod-s{grid-column:1/-1;grid-row:3;font-size:13.5px;margin-top:6px}
+  .podp{grid-column:1/-1;grid-row:4;gap:11px;padding:8px 12px 8px 8px}
+  .podp-play{width:46px;height:46px}
+  .pod-foot{grid-column:1/-1;grid-row:5}
+  .pod-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pod-chips::-webkit-scrollbar{display:none}
+  .podcard .pod-t{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pod-onair i,.podp.is-playing .podp-eq i{animation:none}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K38T6PW4"></script>
 <script>
@@ -518,7 +582,7 @@ main{padding-bottom:0}
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
-    <a href="#podcast">🎙️ 농수산 라디오</a>
+    <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
     <a href="#about">회사소개</a>
     <a href="https://www.youtube.com/@tourpd">한국농수산TV 유튜브</a>
@@ -616,6 +680,6 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

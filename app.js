@@ -1,6 +1,6 @@
 // KAF뉴스 — 기사는 data/articles.json, 영상은 data/videos.json 에서 읽는다
 const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e"],weather:["날씨·재해","#2c4a7c"],livestock:["축산","#8a2f2a"],fishery:["수산·어촌","#12606b"],forest:["산림","#2f6b3a"],tech:["재배기술","#3d6b2f"],machine:["농자재·농기계","#4a4a52"]};
-const EXTRA={podcast:"🎙️ 라디오",voice:"현장의 목소리",comments:"댓글 여론",video:"영상뉴스",my:"나의 신문"};
+const EXTRA={podcast:"🎙️ 라디오·팟캐스트",voice:"현장의 목소리",comments:"댓글 여론",video:"영상뉴스",my:"나의 신문"};
 const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
 let Q=[];
 let A=[],V=[],AD=[],CM=[],P=[];
@@ -34,31 +34,96 @@ function side(){
   </aside>`;
 }
 
-// ── 🎙️ KAF 라디오 (data/podcasts.json) ─────────────────────────────
+// ── 🎙️ KAF 농수산 라디오·팟캐스트 (data/podcasts.json) ───────────────
 const podReady=e=>!!(e&&e.file);
 const podDur=s=>{const n=Math.round(+(s||0));return n?(Math.floor(n/60)+"분 "+String(n%60).padStart(2,"0")+"초"):""};
+const podFmt=s=>{s=Math.max(0,Math.floor(+s||0));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const podLatest=()=>P.filter(podReady)[0]||P[0]||null;
-const podKind=e=>e&&e.kind==="lecture"?`<span class="pod-kind">🌱 농사강의</span>`:"";
+const podKindName=e=>e&&e.kind==="lecture"?"농사강의":e&&e.kind==="weekly"?"주간 종합판":(e&&e.slot==="pm"?"일간 브리핑 · 저녁":"일간 브리핑 · 아침");
+const podKind=e=>e?`<span class="pod-badge${e.kind==="lecture"?" lec":e.kind==="weekly"?" wk":" day"}">${e.kind==="lecture"?"🌱 ":""}${podKindName(e)}</span>`:"";
 const podTitle=e=>String((e&&e.title)||"").replace(/^\[농사강의\]\s*/,"");
+const POD_EQ=[5,9,13,7,12,6,11,8,4];
 function podPlayer(e){
-  if(podReady(e)) return `<audio class="pod-a" controls preload="metadata" src="${esc(e.file)}"></audio>`;
-  return `<p class="pod-hold">음성 파일을 마무리하고 있습니다. 아래 대본으로 먼저 들으실 수 있습니다.</p>`;
+  if(!podReady(e)) return `<p class="pod-hold">음성 파일을 마무리하고 있습니다. 아래 대본으로 먼저 들으실 수 있습니다.</p>`;
+  return `<div class="podp" data-podp data-pod-seconds="${+e.seconds||0}">
+    <audio class="podp-a" preload="metadata" src="${esc(e.file)}"></audio>
+    <button type="button" class="podp-play" data-pod-play aria-label="재생" title="재생"><svg class="podp-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="podp-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+    <div class="podp-mid">
+      <div class="podp-dial" aria-hidden="true"><span class="podp-eq">${POD_EQ.map((h,i)=>`<i style="--i:${i};--h:${h}px"></i>`).join("")}</span><span class="podp-freq">KAF RADIO</span><span class="podp-ticks"></span></div>
+      <input class="podp-seek" data-pod-seek type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+      <div class="podp-info"><span class="podp-time"><span data-pod-cur>00:00</span><em> / </em><span data-pod-dur>${podFmt(e.seconds)||"00:00"}</span></span><span class="podp-state" data-pod-state>재생 대기</span></div>
+    </div>
+  </div>`;
+}
+function podBind(root){
+  root.querySelectorAll("[data-podp]").forEach(box=>{
+    if(box.dataset.bound) return; box.dataset.bound="1";
+    const audio=box.querySelector("audio"),btn=box.querySelector("[data-pod-play]"),seek=box.querySelector("[data-pod-seek]"),cur=box.querySelector("[data-pod-cur]"),dur=box.querySelector("[data-pod-dur]"),state=box.querySelector("[data-pod-state]");
+    if(!audio||!btn||!seek||!cur||!dur) return;
+    const total=+box.dataset.podSeconds||0; let dragging=false;
+    const durOf=()=>isFinite(audio.duration)&&audio.duration>0?audio.duration:total;
+    const pctOf=()=>{const d=durOf();return d?Math.min(1000,Math.round((audio.currentTime||0)/d*1000)):0};
+    const paint=()=>seek.style.setProperty("--fill",(+seek.value/10)+"%");
+    const setDur=()=>{const d=durOf();if(d)dur.textContent=podFmt(d)};
+    const sync=()=>{
+      const playing=!audio.paused&&!audio.ended;
+      box.classList.toggle("is-playing",playing);
+      btn.setAttribute("aria-label",playing?"일시정지":"재생"); btn.title=playing?"일시정지":"재생";
+      if(state) state.textContent=playing?"지금 재생 중":(audio.currentTime>0?"일시정지":"재생 대기");
+      if(!dragging){seek.value=String(pctOf());paint();cur.textContent=podFmt(audio.currentTime)}
+    };
+    btn.addEventListener("click",()=>{
+      if(audio.paused){
+        document.querySelectorAll("audio").forEach(x=>{if(x!==audio&&!x.paused)x.pause()});
+        const pr=audio.play();
+        if(pr&&pr.catch)pr.catch(()=>{if(state)state.textContent="재생할 수 없습니다"});
+      } else audio.pause();
+    });
+    seek.addEventListener("input",()=>{
+      dragging=true; paint();
+      const p=+seek.value/1000, d=durOf(); cur.textContent=podFmt(p*d);
+    });
+    const commit=()=>{
+      if(!dragging) return; dragging=false;
+      const p=+seek.value/1000;
+      if(isFinite(audio.duration)&&audio.duration>0) audio.currentTime=p*audio.duration;
+      sync();
+    };
+    seek.addEventListener("change",commit);
+    seek.addEventListener("pointerup",commit);
+    seek.addEventListener("touchend",commit);
+    audio.addEventListener("loadedmetadata",()=>{setDur();sync()});
+    audio.addEventListener("durationchange",()=>{setDur();sync()});
+    audio.addEventListener("timeupdate",()=>{if(!dragging)sync()});
+    audio.addEventListener("play",sync);
+    audio.addEventListener("pause",sync);
+    audio.addEventListener("ended",sync);
+    audio.addEventListener("error",()=>{if(state)state.textContent="음성 파일을 불러오지 못했습니다"});
+    setDur(); sync();
+  });
 }
 function podHome(){
   const e=podLatest(); if(!e) return "";
-  const list=(e.items||[]).slice(0,5).map(i=>`<li><a href="${esc(i.link)}">${esc(i.title)}</a></li>`).join("");
-  return `<section class="pod">
-    <div class="pod-h"><span class="pod-tag">🎙️ 오늘의 농수산 라디오</span><a href="#podcast">지난 회차 ›</a></div>
-    <h2 class="pod-t">${podKind(e)}${esc(podTitle(e))}</h2>
-    <p class="pod-s">${esc(e.summary||"")}</p>
-    ${podPlayer(e)}
-    <div class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"준비 중"} · ${esc((e.hosts||[]).join(" · "))}</div>
-    ${list?`<ol class="pod-items">${list}</ol>`:""}
+  const items=(e.items||[]).slice(0,6);
+  return `<section class="pod" aria-label="KAF 농수산 라디오·팟캐스트">
+    <div class="pod-grid">
+      <div class="pod-art"><img src="img/podcast_cover_600.jpg" alt="KAF 농수산 라디오 커버" width="132" height="132" loading="lazy"><span class="pod-onair"><i></i>ON AIR</span></div>
+      <div class="pod-main">
+        <div class="pod-h"><span class="pod-tag">🎙️ KAF 농수산 라디오 · 팟캐스트</span><a href="#podcast">지난 회차 ›</a></div>
+        <h2 class="pod-t">${podKind(e)}<span>${esc(podTitle(e))}</span></h2>
+        <p class="pod-s">${esc(e.summary||"")}</p>
+        ${podPlayer(e)}
+        <div class="pod-foot">
+          <span class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"준비 중"} · ${esc((e.hosts||[]).join(" · "))}</span>
+          ${items.length?`<nav class="pod-chips" aria-label="오늘의 코너">${items.map(i=>`<a class="pod-chip" href="${esc(i.link)}">${esc(i.title)}</a>`).join("")}</nav>`:""}
+        </div>
+      </div>
+    </div>
   </section>`;
 }
 function podcastPage(){
-  const head=`<h1 class="page-h">🎙️ KAF 라디오</h1>
-    <p class="page-s">농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 KAF 라디오입니다. 매일 아침·저녁 7분 뉴스에, 매주 수요일 30분 분야별 종합판이 함께 올라옵니다. 한지원 앵커와 김도현 기자가 농정·재해·병해충·농기계·지원금을 대담으로 정리합니다. 여기에 <b>🌱 농사강의</b>가 더해져, 시기별·작물별로 실제 농사 시기보다 두 주 먼저 무엇을 준비할지 알려 드립니다. 팟캐스트 앱에서도 <b>kafnews.co.kr/podcast.xml</b> 로 구독하실 수 있습니다.</p>`;
+  const head=`<h1 class="page-h">🎙️ KAF 농수산 라디오·팟캐스트</h1>
+    <p class="page-s">농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 KAF 농수산 라디오·팟캐스트입니다. 매일 아침·저녁 7분 뉴스에, 매주 수요일 30분 분야별 종합판이 함께 올라옵니다. 한지원 앵커와 김도현 기자가 농정·재해·병해충·농기계·지원금을 대담으로 정리합니다. 여기에 <b>🌱 농사강의</b>가 더해져, 시기별·작물별로 실제 농사 시기보다 두 주 먼저 무엇을 준비할지 알려 드립니다. 팟캐스트 앱에서도 <b>kafnews.co.kr/podcast.xml</b> 로 구독하실 수 있습니다.</p>`;
   if(!P.length) return head+`<p class="empty">첫 회차를 준비하고 있습니다.</p>`;
   const card=e=>{
     const list=(e.items||[]).map((i,n)=>`<li><b>${esc(i.no||String(n+1).padStart(2,"0"))}</b><a href="${esc(i.link)}">${esc(i.title)}</a></li>`).join("");
@@ -91,12 +156,13 @@ function home(){
       <a class="lead" href="#a-${l[0].id}">${aph(l[0])}<h3 class="t">${esc(l[0].title)}</h3><p class="meta">${esc(l[0].lead)}</p></a>
       ${l.length>1?`<ul>${l.slice(1,4).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ul>`:""}</section>`}).join("");
   const voice=vsec("voice"),news=vsec("news"),shorts=vsec("shorts");
-  return podHome()+`<div class="top">
+  return `<div class="top">
     <article class="hero"><a href="#a-${h.id}">${aph(h)}<h2 class="t">${esc(h.title)}</h2><p>${esc(h.lead)}</p></a>
       <div class="subs">${subs.map(a=>alink(a,`${aph(a)}<h3 class="t">${esc(a.title)}</h3>`)).join("")}</div></article>
     <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}${adsOf("side").slice(0,1).map(adBox).join("")}</div>
     ${side()}
   </div>
+  ${podHome()}
   ${adsOf("band").slice(0,1).map(adBand).join("")}
   <div class="secs">${secs}</div>
   ${commentsHome()}
@@ -610,6 +676,7 @@ function route(){
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
   view.innerHTML=html;
+  podBind(view);
   document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`
