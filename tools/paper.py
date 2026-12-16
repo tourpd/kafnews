@@ -21,6 +21,13 @@ EDITIONS = {
 }
 FIRST = {"farm": None, "livestock": "livestock", "fishery": "fishery", "all": None}
 e = lambda s: html.escape(str(s), quote=True)
+
+
+def paras(a, n=None):  # 본문 가운데 글 문단만(본문 그림 항목은 지면에서는 건너뜀)
+    ps = [p for p in a.get("body", []) if isinstance(p, str)]
+    return ps[:n] if n else ps
+
+
 CSS = """
 @page{size:A4;margin:13mm 12mm 14mm}
 *{box-sizing:border-box}
@@ -96,7 +103,7 @@ def page(key, arts, today):
     items = "".join(
         "<div class=\"it\">%s<p class=\"k\">%s</p><h3>%s</h3><p class=\"ld\">%s</p>%s%s</div>"
         % (img(a, "im"), e(CATS.get(a["cat"], "")), e(a["title"]), e(a["lead"]),
-           "".join("<p>%s</p>" % e(p) for p in a.get("body", [])[:2]), src(a)) for a in rest)
+           "".join("<p>%s</p>" % e(p) for p in paras(a, 2)), src(a)) for a in rest)
     return ("<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>KAF뉴스 %s %s</title><style>%s</style></head><body>"
             "<div class=\"mast\"><h1>KAF<i>뉴스</i></h1><p>KOREA AGRI·FISHERIES NEWS</p></div>"
             "<div class=\"bar\"><span><b>%s</b></span><span>%d년 %d월 %d일 %s요일</span><span>kafnews.co.kr</span></div>"
@@ -106,7 +113,7 @@ def page(key, arts, today):
             "<span>현장 제보: 카카오톡 채널 한국농수산TV <a href=\"https://pf.kakao.com/_tySHxj/chat\">pf.kakao.com/_tySHxj</a></span></div></body></html>"
             % (name, today.isoformat(), CSS, name, today.year, today.month, today.day, wd,
                e(CATS.get(lead["cat"], "")), e(lead["title"]), e(lead["lead"]), pic,
-               "".join("<p>%s</p>" % e(p) for p in lead.get("body", [])), src(lead), box, items))
+               "".join("<p>%s</p>" % e(p) for p in paras(lead)), src(lead), box, items))
 
 
 def main():

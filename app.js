@@ -14,6 +14,8 @@ const adsOf=slot=>AD.filter(x=>x.slot===slot&&(!x.until||x.until>=today()));
 const adBox=x=>`<a class="adbox" href="${esc(x.url)}" target="_blank" rel="sponsored noopener"><span class="adtag">광고</span>${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:""}<span class="adb">${esc(x.brand)}</span><strong>${esc(x.name)}</strong><span class="adc">${esc(x.copy)}</span>${x.price?`<span class="adp">${esc(x.price)}</span>`:""}<span class="adgo">${esc(x.cta||"자세히 보기")} ›</span></a>`;
 const adBand=x=>`<a class="adband" href="${esc(x.url)}" target="_blank" rel="sponsored noopener"><span class="adtag">광고</span>${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:""}<span class="adbt"><span class="adb">${esc(x.brand)}</span><strong>${esc(x.name)}</strong><span class="adc">${esc(x.copy)}</span></span>${x.price?`<span class="adp">${esc(x.price)}</span>`:""}<span class="adgo">${esc(x.cta||"자세히 보기")} ›</span></a>`;
 const fmt=d=>{const p=d.split("-");return p[0]+"."+p[1]+"."+p[2]};
+const btext=a=>(a.body||[]).filter(p=>typeof p==="string");  // 본문 글 문단만(그림 항목 제외)
+const bodyHTML=a=>(a.body||[]).map(p=>typeof p==="string"?`<p>${esc(p)}</p>`:(p&&p.img?`<figure class="bfig"><img src="${esc(p.img)}" alt="${esc(p.alt||p.cap||"")}" loading="lazy" onerror="this.parentNode.remove()">${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}</figure>`:"")).join("");
 const yurl=(id,kind)=>kind==="shorts"?"https://www.youtube.com/shorts/"+id:"https://www.youtube.com/watch?v="+id;
 // 사진: 유튜브 썸네일을 시도하고, 막힌 곳에서는 색 칸으로 남는다
 const ph=(color,label,vid,play,card)=>`<span class="ph${play?" play":""}" style="--c1:${color}">${vid?`<img src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:card?`<img src="${card.startsWith("img/")?card:"img/"+card+".png"}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${label||""}</span></span>`;
@@ -192,7 +194,7 @@ function art(a){
     <div class="txt">
       <p class="sub">${esc(a.lead)}</p>
       ${a.video?`<div class="vembed${a.videoKind==="shorts"?" tall":""}"><iframe src="https://www.youtube-nocookie.com/embed/${a.video}" title="${esc(a.title)} 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="vcap"><a class="t" href="${yurl(a.video,a.videoKind)}">한국농수산TV 유튜브에서 보기 ›</a></p>`:(pf(a)?`<figure class="afig"><img src="${pf(a)}" alt="${esc(a.title)}" onerror="this.onerror=null;this.src='img/d/${a.cat}.jpg';this.nextElementSibling.textContent='KAF뉴스 자료 이미지'"><figcaption>사진 ${esc(a.photo.credit||"")}</figcaption></figure>`:`<figure class="afig"><img src="img/${a.id}.png" alt="${esc(a.fig||a.title)}" onerror="this.parentNode.remove()"><figcaption>그림 KAF뉴스</figcaption></figure>`)}
-      ${(a.body||[]).map(p=>`<p>${esc(p)}</p>`).join("")}
+      ${bodyHTML(a)}
       ${a.sponsored?"":adsOf("article").slice(0,1).map(adBand).join("")}
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}
       <div class="share"><button class="k" data-share="${a.id}">이 기사 보내기</button><button data-copy="${a.id}">주소 복사</button></div>
@@ -300,10 +302,10 @@ function myPage(){
   </section>
   <article class="paper">
     <header class="p-mast"><b>KAF<i>뉴스</i></b><span>나의 신문 · ${day}${cr.length?" · "+cr.join("·"):""}</span></header>
-    ${lead?`<div class="p-lead"><p class="kick">${cn(lead.cat)}</p><h2><a href="#a-${lead.id}">${esc(lead.title)}</a></h2><p class="sub">${esc(lead.lead)}</p><div class="p-cols">${(lead.body||[]).map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>`:`<p class="empty">고른 분야에 새 기사가 없습니다. 분야를 더 골라 보십시오.</p>`}
+    ${lead?`<div class="p-lead"><p class="kick">${cn(lead.cat)}</p><h2><a href="#a-${lead.id}">${esc(lead.title)}</a></h2><p class="sub">${esc(lead.lead)}</p><div class="p-cols">${btext(lead).map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>`:`<p class="empty">고른 분야에 새 기사가 없습니다. 분야를 더 골라 보십시오.</p>`}
     <div class="p-rest">
       ${dls.length?`<div class="p-dl"><b>놓치면 안 되는 마감</b>${dls.map(a=>`<div>${esc(a.deadlineLabel||a.title)}<span>${fmt(a.deadline)}까지</span></div>`).join("")}</div>`:""}
-      ${rest.map(a=>`<div class="p-it"><p class="kick">${cn(a.cat)}</p><h3><a href="#a-${a.id}">${esc(a.title)}</a></h3><p class="ld">${esc(a.lead)}</p>${(a.body||[]).slice(0,2).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("")}
+      ${rest.map(a=>`<div class="p-it"><p class="kick">${cn(a.cat)}</p><h3><a href="#a-${a.id}">${esc(a.title)}</a></h3><p class="ld">${esc(a.lead)}</p>${btext(a).slice(0,2).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("")}
     </div>
     <footer class="p-foot">kafnews.co.kr · 현장 제보는 <a href="${KAKAO}" target="_blank" rel="noopener">카카오톡 채널 한국농수산TV</a></footer>
   </article>`;
@@ -368,7 +370,7 @@ function fitCount(t,kw){
 }
 function fitHay(a){
   if(a._fh===undefined)a._fh=fitNorm([a.title,a.lead,(a.crops||[]).join(" "),cn(a.cat)].join(" "));
-  if(a._fb===undefined)a._fb=fitNorm((a.body||[]).join(" "));
+  if(a._fb===undefined)a._fb=fitNorm(btext(a).join(" "));
 }
 function fitOptHit(a,o,isRegion){
   if(!isRegion&&o.cats&&o.cats.includes(a.cat))return true;
@@ -613,7 +615,7 @@ const hl=(s,t)=>{let h=esc(s);t.forEach(w=>{const k=esc(w).replace(/[.*+?^${}()|
 function searchHits(q){
   const t=terms(q);if(!t.length)return {t,arts:[],vids:[]};
   const arts=A.map(a=>{
-    const ti=norm(a.title),le=norm(a.lead),all=[ti,le,norm((a.body||[]).join(" ")),norm(cn(a.cat)),norm((a.crops||[]).join(" ")),norm((a.src||[]).map(s=>s.name).join(" ")),norm(a.deadlineLabel)].join(" ");
+    const ti=norm(a.title),le=norm(a.lead),all=[ti,le,norm(btext(a).join(" ")),norm(cn(a.cat)),norm((a.crops||[]).join(" ")),norm((a.src||[]).map(s=>s.name).join(" ")),norm(a.deadlineLabel)].join(" ");
     if(!t.every(w=>all.includes(w)))return null;
     const sc=t.reduce((n,w)=>n+(ti.includes(w)?10:0)+(le.includes(w)?3:0),0)+(live(a)?2:0);
     return {a,sc}}).filter(Boolean).sort((x,y)=>y.sc-x.sc||(x.a.date<y.a.date?1:-1)).map(x=>x.a);

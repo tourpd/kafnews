@@ -44,6 +44,19 @@ def when(a):
     return datetime.datetime(y, m, d, 6, 0, tzinfo=KST)
 
 
+def body_html(a):
+    """본문: 글 문단은 <p>, {"img":..., "cap":...} 항목은 본문 그림 <figure>로 그린다."""
+    out = []
+    for p in a.get("body", []):
+        if isinstance(p, str):
+            out.append("<p>%s</p>" % e(p))
+        elif isinstance(p, dict) and p.get("img"):
+            out.append("<figure class=\"bfig\"><img src=\"%s\" alt=\"%s\" loading=\"lazy\">%s</figure>"
+                       % (e(p["img"]), e(p.get("alt") or p.get("cap") or ""),
+                          ("<figcaption>%s</figcaption>" % e(p["cap"])) if p.get("cap") else ""))
+    return "".join(out)
+
+
 DEFAULT_RULES = [  # 사진 없는 기사에 넣을 분야별 기본 사진(제미나이로 만든 그림). 숫자 카드는 기사 사진으로 쓰지 않는다(대표 규칙 2026-12-05)
     ("weather", r"비|호우|폭우|장마|태풍|강수|침수", "weather-rain"),
 ]
@@ -97,8 +110,10 @@ def main():
         img = ("https://i.ytimg.com/vi/%s/hqdefault.jpg" % a["video"]) if a.get("video") else \
             ("%s/img/p/%s.jpg" % (SITE, a["id"]) if pho else "%s/img/%s.png" % (SITE, a["id"]))
         cap = ("사진 %s" % pho.get("credit", "")) if pho else "그림 KAF뉴스"
+        figs = [SITE + "/" + p["img"].lstrip("/") for p in a.get("body", [])
+                if isinstance(p, dict) and p.get("img")]
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
-              "description": a["lead"], "datePublished": when(a).isoformat(), "image": [img],
+              "description": a["lead"], "datePublished": when(a).isoformat(), "image": [img] + figs,
               "mainEntityOfPage": url, "articleSection": CATS.get(a["cat"], ""),
               "author": {"@type": "Organization", "name": NAME, "url": SITE},
               "publisher": {"@type": "Organization", "name": NAME, "url": SITE}}
@@ -112,7 +127,7 @@ def main():
                 "<div class=\"by meta\"><span>%s</span><span>입력 %s</span></div>"
                 "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"><figcaption>%s</figcaption></figure>%s%s</div></article>"
                 % (e(CATS.get(a["cat"], "")), e(a["title"]), NAME, e(a["date"]), e(a["lead"]), e(img), e(a["title"]), e(cap),
-                   "".join("<p>%s</p>" % e(p) for p in a.get("body", [])),
+                   body_html(a),
                    ("<div class=\"srcbox\"><b>근거 자료</b><ul>%s</ul></div>" % src) if src else ""))
         page = region(tpl, "HEAD", head("%s - %s" % (a["title"], NAME), a["lead"], url, img, extra))
         page = region(page, "VIEW", body)
