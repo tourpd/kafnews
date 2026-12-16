@@ -276,7 +276,7 @@ function rankWidget(){
     <div class="rw-in">
       <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}" title="${esc(k.name)}">${k.emoji}<span>${esc(k.name)}</span></button>`).join("")}</div>
       <div class="rw-search"><input id="rw-q" type="search" inputmode="search" autocomplete="off" placeholder="🔍 퇴비, 고추모종, 전지가위…" aria-label="검색순위 안에서 찾기"><button type="button" class="rw-qx" data-rwclear="1" aria-label="지우기">×</button></div>
-      <p class="rw-stamp">${stamp?stamp+" 기준":""} · ${esc(rperiod()||"최근 1개월")} · ${esc(c.query||"")} 분야</p>
+      <p class="rw-stamp">${esc(rperiod()||"최근 1개월")} · ${esc(c.query||"")} 분야</p>
       <div id="rw-res">${rwList(c,10)}</div>
     </div>
     <p class="rw-foot">순위는 판매 실적이 아니라 데이터랩 인기검색어 클릭 순서. '쿠팡 제휴' 링크는 일정액 수수료를 받습니다.</p>
