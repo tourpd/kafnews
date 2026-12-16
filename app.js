@@ -241,7 +241,13 @@ const rperiod=()=>RG&&RG.period?RG.period.label:"";
 function rIndex(){
   if(rIndex.cache&&rIndex.cache.length===rcats().length)return rIndex.cache;
   const out=[];
-  rcats().forEach(c=>(c.items||[]).forEach(it=>out.push({c,it,text:[rkw(it),c.name,c.field||"",(it.tags||[]).join(" "),it.note||""].join(" ").toLowerCase()})));
+  rcats().forEach(c=>(c.items||[]).forEach(it=>out.push({c,it,rel:false,
+    text:[rkw(it),c.name,c.field||"",(it.tags||[]).join(" "),it.note||""].join(" ").toLowerCase()})));
+  /* 순위 밖 상시 품목(related)도 찾을 수 있게 — 순위는 매기지 않고 '순위 밖'으로 표시한다 */
+  rcats().forEach(c=>(c.related||[]).forEach(k=>{
+    const it={keyword:k,links:{}};
+    out.push({c,it,rel:true,text:[k,c.name,c.field||"","순위밖 상시품목"].join(" ").toLowerCase()});
+  }));
   rIndex.cache=out;return out;
 }
 const rq=()=>rIndex();
@@ -253,7 +259,7 @@ function rFind(q){
 }
 const rEmptySearch=q=>`<div class="rs-none"><b>‘${esc(q)}’</b> 는 이번 달 데이터랩 순위 안에 없습니다. 아래에서 바로 찾아보세요.
   <div class="rs-go"><a href="${esc(nsLink(q))}" target="_blank" rel="noopener">네이버 최저가</a><a href="${esc(cpLink(q))}" target="_blank" rel="noopener">쿠팡</a><a href="https://kaftv24.cafe24.com/product/search.html?banner_action=&keyword=${encodeURIComponent(q)}" target="_blank" rel="noopener">자사몰</a></div></div>`;
-const rFound=(q,rows,cls)=>rows.length?`<ol class="rw-list ${cls||""}">${rows.map((r,i)=>`<li><a class="rw-row" href="${esc(rlinks(r.it)[rlinks(r.it).length-1].href)}" target="_blank" rel="noopener"><b class="rw-n">${i+1}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rkw(r.it))}</span></span><span class="rw-nb">${esc(r.c.name)} · ${esc(rdrank(r.it)||"순위 없음")}</span></span><span class="rw-bt">${rlBtns(r.it,"sm")}</span></a></li>`).join("")}</ol>`:rEmptySearch(q);
+const rFound=(q,rows,cls)=>rows.length?`<ol class="rw-list ${cls||""}">${rows.map((r,i)=>`<li><a class="rw-row" href="${esc(rlinks(r.it)[rlinks(r.it).length-1].href)}" target="_blank" rel="noopener"><b class="rw-n">${r.rel?"·":i+1}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rkw(r.it))}</span></span><span class="rw-nb">${esc(r.c.name)} · ${esc(r.rel?"순위 밖 상시 품목":rdrank(r.it)||"")}</span></span><span class="rw-bt">${rlBtns(r.it,"sm")}</span></a></li>`).join("")}</ol>`:rEmptySearch(q);
 
 /* ── 홈 우측 사이드바 위젯: 옛 실검처럼 콤팩트하게 1~10위 ── */
 function rwList(c,n){
@@ -362,10 +368,12 @@ document.addEventListener("input",e=>{
   if(!q){rkRender(rwCat);return}
   const rows=rFind(q);
   box.innerHTML=`<div class="rk-head"><h2>🔍 ‘${esc(q)}’ 검색 결과 ${rows.length}건</h2><span class="meta">데이터랩 순위에서 찾기</span></div>`+
-    (rows.length?`<ol class="rk">${rows.map((r,i)=>`<li><b class="rk-n">${i+1}</b><div class="rk-b"><div class="rk-name"><span class="t">${esc(rkw(r.it))}</span> <span class="rk-dr">${esc(r.c.name)}</span>${rdrank(r.it)?`<span class="rk-dr">${esc(rdrank(r.it))}</span>`:""}</div><div class="rk-meta">${rmeta(r.it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${r.it.note?`<p class="rk-note">${esc(r.it.note)}</p>`:""}</div><div class="rk-buy">${rlBtns(r.it)}</div></li>`).join("")}</ol>`
+    (rows.length?`<ol class="rk">${rows.map((r,i)=>`<li><b class="rk-n">${r.rel?"·":i+1}</b><div class="rk-b"><div class="rk-name"><span class="t">${esc(rkw(r.it))}</span> <span class="rk-dr">${esc(r.c.name)}</span>${r.rel?`<span class="rk-dr">순위 밖 상시 품목</span>`:(rdrank(r.it)?`<span class="rk-dr">${esc(rdrank(r.it))}</span>`:"")}</div><div class="rk-meta">${rmeta(r.it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${r.it.note?`<p class="rk-note">${esc(r.it.note)}</p>`:""}</div><div class="rk-buy">${rlBtns(r.it)}</div></li>`).join("")}</ol>`
     :rEmptySearch(q));
 });
 document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-rkfill]");
+  if(f){const q=document.getElementById("rk-q");if(q){q.value=f.dataset.rkfill;q.dispatchEvent(new Event("input",{bubbles:true}));q.focus()}return}
   if(!e.target.closest("[data-rkclear]"))return;
   const q=document.getElementById("rk-q");if(q)q.value="";rkRender(rwCat);
 });
@@ -380,6 +388,7 @@ function rankingPage(id){
     <div class="rk-tabs">${rcats().map(k=>`<a href="#ranking-${k.id}" class="rk-tab${k.id===c.id?" on":""}">${k.emoji} ${esc(k.name)}</a>`).join("")}</div>
     ${rkSearchBox()}
     <div id="rk-res">${rkList(c)}</div>
+    ${(c.related||[]).length?`<p class="rk-rel"><b>농가가 함께 찾는 말</b> <span class="rk-reln">데이터랩 1개월 순위 밖 · 순위 아님</span> ${c.related.map(k=>`<button type="button" class="rk-relc" data-rkfill="${esc(k)}">${esc(k)}</button>`).join("")}</p>`:""}
     <div id="rk-mach">${c.id==="machine"?rankMachinery(RG.machinery):""}</div>
     <div id="rk-guide">${c.id==="protect"?rankGuide(RG.pesticideGuide):""}</div>
     <p class="rk-note2"><b>근거</b> ${esc(RG.method||"")}<br><b>추림 규칙</b> ${esc(RG.filterRule||"")}<br><b>출처</b> 네이버 데이터랩 쇼핑인사이트(분야별 인기검색어)·검색어트렌드 · 수집 ${esc(RG.collectedAt||"")}</p>
