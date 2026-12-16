@@ -222,6 +222,9 @@ const rmeta=it=>[it.rating?"★"+it.rating:null,it.reviews?"리뷰 "+Number(it.r
   it.purchases?"구매 "+Number(it.purchases).toLocaleString("ko-KR"):null,
   it.mall||null,it.sellers?"판매처 "+it.sellers+"곳":null].filter(Boolean);
 const rwCur=()=>rcat(rwCat)||rcats()[0]||null;
+/* 위젯 설명 줄: 카테고리 basis에서 '네이버 쇼핑 인기순 · ' 접두사만 떼고 나머지 근거는 그대로 쓴다. */
+const rbasis=c=>String((c&&c.basis)||"").replace(/^네이버\s*쇼핑\s*(인기순|인기상품)\s*·\s*/,"")||"상품 노출 순";
+const rnow=()=>String((RG&&RG.updated)||"").replace(/-/g,".");
 
 function rankWidget(){
   const c=rwCur();if(!c)return "";
@@ -230,13 +233,13 @@ function rankWidget(){
   const stamp=(RG.updated||"").replace(/-/g,".");
   return `<section class="rw" id="rw" aria-labelledby="rw-t">
     <div class="rw-h">
-      <div class="rw-hl"><h2 id="rw-t"><span class="rw-fire" aria-hidden="true">🔥</span>지금 농어민 급상승 인기 순위</h2>
-        <p class="rw-sub"><b>농민들의 선택</b><span class="rw-dot">·</span>${stamp?stamp+" 기준":"이번 주"}</p></div>
+      <div class="rw-hl"><h2 id="rw-t"><span class="rw-fire" aria-hidden="true">🔥</span>실시간 농어민 검색순위</h2>
+        <p class="rw-sub"><b>네이버 쇼핑 인기순</b><span class="rw-dot">·</span>${stamp?stamp+" 기준":"이번 주"}</p></div>
       <div class="rw-hr"><span class="rw-live"><i aria-hidden="true"></i>실시간 기준</span><a class="rw-more" href="#ranking-${c.id}">전체 순위 →</a></div>
     </div>
     <div class="rw-in">
     <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}">${k.emoji} ${esc(k.name)}</button>`).join("")}</div>
-    <p class="rw-stamp">${esc(RG.collectedAt||"")} 조회 · ${esc(c.basis||"네이버 쇼핑 인기순")} · 판매 실적 순위가 아닙니다.</p>
+    <p class="rw-stamp">네이버 쇼핑 최근 누적 인기순 (${stamp?stamp+" 확인":"이번 주 확인"} · 매주 누적 기록) · ${esc(rbasis(c))} · 판매 실적 순위가 아닙니다.</p>
     <ol class="rw-list">${items.map(it=>`<li><a class="rw-row" href="${esc(rlink(it))}" target="_blank" rel="noopener${rkind(it)==="coupang"?" sponsored":""}"><b class="rw-n">${it.rank}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(it.name)}</span> ${rbadge(it)}</span>${it.note?`<span class="rw-nb">${esc(it.note)}</span>`:""}</span><span class="rw-p">${rwon(it.price)}</span><span class="rw-go">${rkind(it)==="coupang"?"사러가기":rkind(it)==="own"?"자사몰":"바로가기"} ›</span></a></li>`).join("")}</ol>
     ${picks.length?`<div class="rw-pick"><h3>이번 주 KAF 픽 · 제휴·자사몰</h3>${picks.map(p=>`<a href="${esc(p.link)}" target="_blank" rel="noopener sponsored"><b>${esc(p.name)}</b><span class="p">${rwon(p.price)}</span><span class="go">${p.linkKind==="coupang"?"쿠팡":"자사몰"} ›</span></a>`).join("")}</div>`:""}
     <p class="rw-foot">${esc(RG.week||"")} · 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p>
@@ -270,7 +273,7 @@ function rankingPage(id){
   const list=(c.items||[]).slice().sort((x,y)=>x.rank-y.rank);
   return `<div class="cols"><section class="rank-page">
     <h1 class="page-h">🏆 농민들의 선택 · 주간 인기 순위</h1>
-    <p class="rk-lead"><b>${esc(RG.week||"")}</b> · 지금 농가가 실제로 찾고 사는 품목을 6대 카테고리로 나눠 정리했습니다. 순위는 <b>${esc(c.basis||"네이버 쇼핑 인기순")}</b>, 조회 ${esc(RG.collectedAt||"")}.</p>
+    <p class="rk-lead"><b>${esc(RG.week||"")}</b> · 지금 농가가 실제로 찾고 사는 품목을 6대 카테고리로 나눠 정리했습니다. 순위는 <b>네이버 쇼핑 최근 누적 인기순</b>(${esc(rbasis(c))}${rnow()?", "+rnow()+" 확인 · 매주 누적 기록":""}), 판매 실적 순위가 아닙니다.</p>
     <div class="rk-tabs">${rcats().map(k=>`<a href="#ranking-${k.id}" class="rk-tab${k.id===c.id?" on":""}">${k.emoji} ${esc(k.name)}</a>`).join("")}</div>
     <div class="rk-head"><h2>${c.emoji} ${esc(c.name)} TOP ${list.length}</h2><span class="meta">검색어 ‘${esc(c.query||"")}’</span></div>
     <ol class="rk">${list.map(it=>`<li>
