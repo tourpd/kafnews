@@ -255,7 +255,12 @@
     var done = function () {
       refresh();
       var id = pushId();
-      if (id) msg('🔔 이 휴대폰·브라우저로도 알림을 받습니다.', 'ok');
+      if (id) { msg('🔔 이 휴대폰·브라우저로도 알림을 받습니다.', 'ok'); return; }
+      if (window.Notification && Notification.permission === 'denied') {
+        msg('브라우저가 알림을 차단하고 있습니다. 주소창의 자물쇠(또는 ⋮ 메뉴) → 사이트 설정 → 알림 → <b>허용</b>으로 바꾸면 휴대폰 알림도 켜집니다. 이메일은 그대로 받으십니다.', 'err');
+        return;
+      }
+      msg('알림 권한을 받지 못했습니다. 이메일로는 그대로 받으십니다.', '');
     };
     if (o && window.Notification) {
       try {

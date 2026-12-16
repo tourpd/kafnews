@@ -419,9 +419,13 @@ def send_push(payloads, key):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 body = json.loads(r.read().decode())
-            sent.append({"ok": True, "id": body.get("id"), "recipients": body.get("recipients")})
+            if body.get("errors"):
+                sent.append({"ok": False, "errors": body.get("errors")})
+            else:
+                sent.append({"ok": True, "id": body.get("id"), "recipients": body.get("recipients")})
         except urllib.error.HTTPError as e:
-            sent.append({"ok": False, "status": e.code, "error": e.read().decode()[:300]})
+            body = e.read().decode()
+            sent.append({"ok": False, "status": e.code, "error": body[:300]})
         except Exception as e:
             sent.append({"ok": False, "error": str(e)})
         time.sleep(0.3)
