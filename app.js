@@ -868,7 +868,7 @@ async function initPush(){
     window.OneSignalDeferred=window.OneSignalDeferred||[];
     window.OneSignalDeferred.push(async function(OneSignal){
       try{
-        await OneSignal.init({appId:appId,serviceWorkerPath:"push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/push/onesignal/"}});
+        await OneSignal.init({appId:appId,safari_web_id:(cfg.safari_web_id||undefined),serviceWorkerPath:"OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/"}});
         window.__kafOneSignal=OneSignal;syncPushTags();renderNotify();
         try{OneSignal.Notifications.addEventListener("permissionChange",()=>renderNotify())}catch(_){}
       }catch(_){}

@@ -1,0 +1,8 @@
+{
+  "sheet_id": "1cDSiyPl-g-o8o_09PDXBe-YZFmT-Ld0RObuq06qvZQg",
+  "sheet_tab": "구독자",
+  "subscribe_url": "https://script.google.com/macros/s/AKfycbzrscYNxzTIgtGFpsNhCbXuWzLU_CPjb8XMrfG_YW_d0shRsPS-_YMO6wWu9_70wVVtEA/exec",
+  "onesignal_app_id": "04cb7fda-86b9-4d22-bd28-857602d94bd3",
+  "sig_salt": "kaf-fit-2026-12",
+  "note": "subscribe_url 에 Apps Script 웹앱 /exec 주소를, onesignal_app_id 에 OneSignal App ID를 넣으면 웹사이트 구독 카드·푸시 태그·맞춤 발송이 모두 연결된다. sig_salt 는 apps_script_subscribe.gs 의 SIG_SALT 와 같아야 해지 링크가 맞는다."
+}
