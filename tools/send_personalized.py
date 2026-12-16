@@ -269,9 +269,9 @@ def subject_for(sub, arts):
     return "%s%s 맞춤 소식 %d건" % (nm, head, len(arts)) if head else "%s오늘의 KAF뉴스 %d건" % (nm, len(arts))
 
 
-def ad_html(ad, consent_ad):
-    label = "광고" if consent_ad else "제휴 상품"
-    disc = "판매 실적에 따라 수수료가 발생합니다" if consent_ad else "KAF뉴스가 함께 소개하는 상품입니다"
+def ad_html(ad, consent_ad=True):
+    label = "광고"
+    disc = "판매 실적에 따라 수수료가 발생합니다"
     return f"""
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dfe6dd;border-radius:8px;margin:18px 0">
       <tr><td style="padding:12px 14px;background:#f4f7f3;border-bottom:1px solid #e3eae1;font:700 11px/1.4 -apple-system,'Malgun Gothic',sans-serif;color:#6b7a69;letter-spacing:.04em">{label}</td></tr>
@@ -473,7 +473,8 @@ def main():
     for s in subs:
         email = s["email"].strip().lower()
         picked = pick_articles(s, arts, days=args.days, n=args.per_mail)
-        ad = pick_ad(s, picked, prods)
+        # 광고성 정보는 consent_ad=Y 인 사람에게만 붙인다(정보통신망법 제50조). 동의 없으면 기사만 보낸다.
+        ad = pick_ad(s, picked, prods) if str(s.get("consent_ad") or "").upper() == "Y" else None
         html_body = render_mail(s, picked, ad, cfg, issue_note=args.note)
         fn = re.sub(r"[^a-z0-9@._-]", "_", email)[:80] + ".html"
         with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
