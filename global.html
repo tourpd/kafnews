@@ -79,7 +79,7 @@ p{margin:0}
 
 /* ── 히어로 ─────────────────────────────── */
 .hero{background:var(--wash);border-bottom:1px solid var(--line)}
-.hero .wrap{padding-top:44px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.hero .wrap{padding-top:40px;padding-bottom:34px;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:34px;align-items:start}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
 .hero h1{font-size:38px;font-weight:900}
 .hero .lead{margin-top:16px;font-size:17px;color:#2b3a33;max-width:60ch}
@@ -90,12 +90,27 @@ p{margin:0}
 .btn.ghost:hover{background:var(--brand);color:#fff}
 .hero .fine{margin-top:14px;font-size:13px;color:var(--sub)}
 .hero .fine a{color:var(--brand);border-bottom:1px solid rgba(14,59,44,.35)}
-.hero aside{border-left:3px solid var(--accent);padding-left:18px}
+.hero aside{grid-column:1/-1;border-left:3px solid var(--accent);padding-left:18px;margin-top:6px}
 .hero aside h2{font-size:15px;font-family:var(--body);font-weight:700;color:var(--brand);letter-spacing:.02em}
-.hero aside ul{list-style:none;padding:0;margin:10px 0 0;font-size:14px;color:#2b3a33}
+.hero aside ul{list-style:none;padding:0;margin:10px 0 0;font-size:14px;color:#2b3a33;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 22px}
 .hero aside li{padding:7px 0;border-bottom:1px dotted var(--line)}
 .hero aside li:last-child{border-bottom:0}
 .hero aside b{color:var(--brand)}
+
+/* ── 사진 · 이미지 ──────────────────────── */
+img{display:block;max-width:100%;height:auto}
+.topmark img{height:22px;width:auto;flex:none}
+.brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-chip{display:inline-flex;align-items:center;background:#fff;border-radius:3px;padding:7px 11px;line-height:0;flex:none}
+.logo-chip img{height:32px;width:auto}
+.fig{margin:0;border:1px solid var(--line);background:var(--paper)}
+.fig img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e7ece8;color:transparent}
+.fig figcaption{font-size:12.5px;color:var(--sub);padding:8px 11px;border-top:1px solid var(--line);line-height:1.55}
+.herofig{margin:0}
+.herofig figcaption{font-size:12.5px}
+.showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 30px}
+.showcase figcaption b{display:block;font-family:var(--body);font-size:13px;font-weight:700;color:var(--brand);margin-bottom:3px;letter-spacing:.01em}
+.showcase figcaption span{display:block;font-size:13px;color:#2b3a33;line-height:1.5}
 
 /* ── 공통 절 ────────────────────────────── */
 section{padding:52px 0;border-bottom:1px solid var(--line)}
@@ -122,7 +137,10 @@ section{padding:52px 0;border-bottom:1px solid var(--line)}
 .geo>span{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--wash);padding:9px 12px;font-size:14px;font-weight:500}
 .geo>span>b{font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--brand);background:#e6ede8;border-radius:2px;padding:2px 5px;flex:none}
 .sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
-.sector{border-left:3px solid var(--gold);background:var(--wash);padding:16px 16px 18px}
+.sector{display:flex;flex-direction:column;border-left:3px solid var(--gold);background:var(--wash);padding:0 0 16px;overflow:hidden}
+.sector .sfig{margin:0;border:0;background:#e2e8e3}
+.sector .sfig img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sector .sbody{padding:12px 16px 0}
 .sector h4{font-size:17px;margin-bottom:6px}
 .sector p{font-size:14px;color:#2b3a33}
 
@@ -181,6 +199,7 @@ body>footer p{max-width:60ch}
   .hero .wrap{grid-template-columns:1fr;gap:24px}
   .hero aside{border-left:0;border-top:3px solid var(--accent);padding:14px 0 0}
   .stats{grid-template-columns:1fr}
+  .showcase{grid-template-columns:1fr}
   .creds{grid-template-columns:1fr}
   .tracks{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr 1fr}
@@ -197,6 +216,10 @@ body>footer p{max-width:60ch}
   section{padding:38px 0}
   .flow{grid-template-columns:1fr}
   .topmark span{display:none}
+  .topmark img{height:19px}
+  .logo-chip{padding:6px 9px}
+  .logo-chip img{height:26px}
+  .logo{font-size:29px}
   .lang button{padding:5px 10px;font-size:13px}
 }
 @media print{.topbar,.mast .links,.cta{display:none}body>footer{background:#fff;color:#000}}
@@ -207,7 +230,7 @@ body>footer p{max-width:60ch}
 <!-- 상단: 언어 전환 -->
 <div class="topbar">
   <div class="wrap">
-    <a class="topmark" href="/">KAF<i>Global</i><span id="brandSub" data-i18n="brand.sub">PARTNERSHIP &amp; BUSINESS DESK</span></a>
+    <a class="topmark" href="/"><img src="assets/logo.png" alt="한국농수산TV · Korea Agri-Fishery TV" data-i18n-alt="alt.logo" width="1200" height="344">KAF<i>Global</i><span id="brandSub" data-i18n="brand.sub">PARTNERSHIP &amp; BUSINESS DESK</span></a>
     <div class="lang" role="tablist" aria-label="Language / 언어 / 语言 / 言語">
       <button type="button" role="tab" data-set="ko" aria-selected="false" lang="ko">한국어</button>
       <button type="button" role="tab" data-set="en" aria-selected="true" lang="en">English</button>
@@ -220,7 +243,10 @@ body>footer p{max-width:60ch}
 <header class="mast">
   <div class="wrap">
     <div>
-      <a class="logo" href="/" aria-label="KAF News">KAF<em>News</em></a>
+      <div class="brandrow">
+        <a class="logo-chip" href="/" aria-label="Korea Agri-Fishery TV"><img src="assets/logo.png" alt="한국농수산TV · Korea Agri-Fishery TV" data-i18n-alt="alt.logo" width="1200" height="344"></a>
+        <a class="logo" href="/" aria-label="KAF News">KAF<em>News</em></a>
+      </div>
       <small id="brandSmall">GLOBAL PARTNERSHIP · KOREA AGRI-FISHERY TV</small>
     </div>
     <div class="who">
@@ -248,6 +274,10 @@ body>footer p{max-width:60ch}
       </div>
       <p class="fine"><span data-i18n="hero.fine">Replies come from tourpd70@gmail.com. Korean speakers can also reach us on KakaoTalk.</span> <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-i18n="hero.kakao">KakaoTalk channel →</a></p>
     </div>
+    <figure class="fig herofig">
+      <img src="assets/img/hero-field.jpg" alt="Two KAF News reporters checking a field survey sheet beside a tractor in a soybean field after harvest" data-i18n-alt="alt.hero" width="1600" height="900" fetchpriority="high" decoding="async">
+      <figcaption data-i18n="cap.hero">Field check with growers after the harvest · KAF News</figcaption>
+    </figure>
     <aside>
       <h2 data-i18n="hero.at">At a glance</h2>
       <ul>
@@ -284,6 +314,20 @@ body>footer p{max-width:60ch}
         <div class="d" data-i18n="power.s3d">KAF News (kafnews.co.kr) — Korean agri-fishery news through the day, with automated breaking coverage</div>
       </div>
     </div>
+    <div class="showcase">
+      <figure class="fig">
+        <img src="assets/img/newsroom-desk.jpg" alt="A KAF News anchor at the newsroom desk in front of the KAF News logo wall" data-i18n-alt="alt.sh1" width="1600" height="900" loading="lazy" decoding="async">
+        <figcaption><b data-i18n="sh.t1">YouTube · Korea Agri-Fishery TV</b><span data-i18n="sh.c1">Broadcast-standard video made in Korean: news, growing guides, pest and disease lectures.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/d/tech.jpg" alt="A grower inspecting a tomato plant in a greenhouse" data-i18n-alt="alt.sh2" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption><b data-i18n="sh.t2">TikTok · @tourpd</b><span data-i18n="sh.c2">One-minute farming, market and product videos, published every day.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/d/policy.jpg" alt="A KAF News reporter going through a briefing sheet with farmers outside a rural community centre" data-i18n-alt="alt.sh3" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption><b data-i18n="sh.t3">KAF News · kafnews.co.kr</b><span data-i18n="sh.c3">Korean agri-fishery news through the day, with automated breaking coverage.</span></figcaption>
+      </figure>
+    </div>
     <div class="creds">
       <h3 data-i18n="power.h3">Why overseas partners work with us</h3>
       <div><i>01</i><span data-i18n="power.c1">Thirty years in broadcast: founder and publisher Cho Se-hwan directed SBS TV Animal Farm from its first episode and led SBS's morning news and daytime live current-affairs programmes.</span></div>
@@ -319,11 +363,30 @@ body>footer p{max-width:60ch}
     <p class="note" data-i18n="cov.note">North Korea is monitored for agriculture and food-security news only.</p>
     <p class="sub-h" style="margin-top:30px" data-i18n="cov.slabel">Sectors we cover</p>
     <div class="sectors">
-      <div class="sector"><h4 data-i18n="cov.f1t">Agriculture</h4><p data-i18n="cov.f1d">Field crops, horticulture, protected cultivation, seeds, fertiliser and crop protection.</p></div>
-      <div class="sector"><h4 data-i18n="cov.f2t">Livestock</h4><p data-i18n="cov.f2d">Cattle, swine and poultry, feed, barn equipment, animal health and biosecurity.</p></div>
-      <div class="sector"><h4 data-i18n="cov.f3t">Forestry</h4><p data-i18n="cov.f3d">Forest management, seedlings, timber and non-timber forest products.</p></div>
-      <div class="sector"><h4 data-i18n="cov.f4t">Agro-healing (care farming)</h4><p data-i18n="cov.f4d">Social and therapeutic farming, rural welfare and healing-tourism programmes.</p></div>
-      <div class="sector"><h4 data-i18n="cov.f5t">Smart farm, machinery and drones</h4><p data-i18n="cov.f5d">Automation, sensors, greenhouse systems, agri-machinery, spray and field drones.</p></div>
+      <div class="sector">
+        <figure class="sfig"><img src="assets/img/greenhouse-grower.jpg" alt="A strawberry grower checking the frame of a snow-covered greenhouse" data-i18n-alt="alt.s1" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div class="sbody"><h4 data-i18n="cov.f1t">Agriculture</h4><p data-i18n="cov.f1d">Field crops, horticulture, protected cultivation, seeds, fertiliser and crop protection.</p></div>
+      </div>
+      <div class="sector">
+        <figure class="sfig"><img src="assets/img/livestock-winter.jpg" alt="A farmer clearing snow from the roof of a cattle shed in winter" data-i18n-alt="alt.s2" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div class="sbody"><h4 data-i18n="cov.f2t">Livestock</h4><p data-i18n="cov.f2d">Cattle, swine and poultry, feed, barn equipment, animal health and biosecurity.</p></div>
+      </div>
+      <div class="sector">
+        <figure class="sfig"><img src="img/d/forest.jpg" alt="A forester measuring a pine trunk in a managed forest" data-i18n-alt="alt.s3" width="1200" height="675" loading="lazy" decoding="async"></figure>
+        <div class="sbody"><h4 data-i18n="cov.f3t">Forestry</h4><p data-i18n="cov.f3d">Forest management, seedlings, timber and non-timber forest products.</p></div>
+      </div>
+      <div class="sector">
+        <figure class="sfig"><img src="assets/img/fishery-seaweed.jpg" alt="A work boat among seaweed lines on a tidal flat at sunrise" data-i18n-alt="alt.s4" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        <div class="sbody"><h4 data-i18n="cov.f6t">Fisheries</h4><p data-i18n="cov.f6d">Capture fisheries and aquaculture — vessels, gear, seaweed and shellfish farming, processing and distribution.</p></div>
+      </div>
+      <div class="sector">
+        <figure class="sfig"><img src="img/d/support.jpg" alt="A grower standing between greenhouses and a farm machinery shed" data-i18n-alt="alt.s5" width="1200" height="675" loading="lazy" decoding="async"></figure>
+        <div class="sbody"><h4 data-i18n="cov.f4t">Agro-healing (care farming)</h4><p data-i18n="cov.f4d">Social and therapeutic farming, rural welfare and healing-tourism programmes.</p></div>
+      </div>
+      <div class="sector">
+        <figure class="sfig"><img src="img/d/machine.jpg" alt="A farmer attaching an implement to a tractor in the field" data-i18n-alt="alt.s6" width="1200" height="675" loading="lazy" decoding="async"></figure>
+        <div class="sbody"><h4 data-i18n="cov.f5t">Smart farm, machinery and drones</h4><p data-i18n="cov.f5d">Automation, sensors, greenhouse systems, agri-machinery, spray and field drones.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -536,6 +599,26 @@ Thank you. We look forward to your reply.
     "cov.f4d": "Social and therapeutic farming, rural welfare and healing-tourism programmes.",
     "cov.f5t": "Smart farm, machinery and drones",
     "cov.f5d": "Automation, sensors, greenhouse systems, agri-machinery, spray and field drones.",
+    "cov.f6t": "Fisheries",
+    "cov.f6d": "Capture fisheries and aquaculture — vessels, gear, seaweed and shellfish farming, processing and distribution.",
+    "alt.logo": "Korea Agri-Fishery TV — KAF News",
+    "alt.hero": "Two KAF News reporters checking a field survey sheet beside a tractor in a soybean field after harvest",
+    "cap.hero": "Field check with growers after the harvest · KAF News",
+    "alt.sh1": "A KAF News anchor at the newsroom desk in front of the KAF News logo wall",
+    "sh.t1": "YouTube · Korea Agri-Fishery TV",
+    "sh.c1": "Broadcast-standard video made in Korean: news, growing guides, pest and disease lectures.",
+    "alt.sh2": "A grower inspecting a tomato plant in a greenhouse",
+    "sh.t2": "TikTok · @tourpd",
+    "sh.c2": "One-minute farming, market and product videos, published every day.",
+    "alt.sh3": "A KAF News reporter going through a briefing sheet with farmers outside a rural community centre",
+    "sh.t3": "KAF News · kafnews.co.kr",
+    "sh.c3": "Korean agri-fishery news through the day, with automated breaking coverage.",
+    "alt.s1": "A strawberry grower checking the frame of a snow-covered greenhouse",
+    "alt.s2": "A farmer clearing snow from the roof of a cattle shed in winter",
+    "alt.s3": "A forester measuring a pine trunk in a managed forest",
+    "alt.s4": "A work boat among seaweed lines on a tidal flat at sunrise",
+    "alt.s5": "A grower standing between greenhouses and a farm machinery shed",
+    "alt.s6": "A farmer attaching an implement to a tractor in the field",
     "tr.h2": "Three partnership tracks",
     "tr.lead": "Choose the one that fits your goal, or ask us to combine them. Scope, schedule and a fixed quote are confirmed in writing before any work begins.",
     "tr.t1tag": "TRACK 01",
@@ -658,6 +741,26 @@ Thank you. We look forward to your reply.
     "cov.f4d": "社会型与治疗型农业、农村福利及疗愈旅游项目。",
     "cov.f5t": "智慧农场、农机与无人机",
     "cov.f5d": "自动化、传感器、温室系统、农业机械、喷洒与田间无人机。",
+    "cov.f6t": "水产业",
+    "cov.f6d": "捕捞与养殖——渔船、渔具、紫菜与贝类养殖、加工与流通。",
+    "alt.logo": "韩国农水产TV — KAF新闻",
+    "alt.hero": "收获后的豆田里，KAF新闻记者在拖拉机旁核对采访资料",
+    "cap.hero": "收获季与农户一起进行的田间确认 · KAF新闻",
+    "alt.sh1": "坐在KAF新闻标志墙前主播台上的主播",
+    "sh.t1": "YouTube · 韩国农水产TV",
+    "sh.c1": "按播出标准制作的韩语视频——新闻、栽培方法、病虫害讲座。",
+    "alt.sh2": "在温室里查看番茄植株的种植者",
+    "sh.t2": "TikTok · @tourpd",
+    "sh.c2": "每天发布一分钟的农事、市场与产品视频。",
+    "alt.sh3": "在村会馆前向农户说明资料的KAF新闻记者",
+    "sh.t3": "KAF新闻 · kafnews.co.kr",
+    "sh.c3": "全天更新的农林水产新闻，突发消息自动推送。",
+    "alt.s1": "检查积雪温室骨架的草莓种植户",
+    "alt.s2": "冬季在牛舍屋顶清除积雪的养殖户",
+    "alt.s3": "在管理林中测量松树树干的林业人员",
+    "alt.s4": "日出时分在紫菜养殖架间穿行的作业渔船",
+    "alt.s5": "站在温室与农机库之间的农户",
+    "alt.s6": "在田间为拖拉机安装作业机具的农民",
     "tr.h2": "三项合作方案",
     "tr.lead": "请选择符合您目标的方案，也可要求组合。工作开始前，范围、日程与固定报价均以书面确认。",
     "tr.t1tag": "方案 01",
@@ -780,6 +883,26 @@ Thank you. We look forward to your reply.
     "cov.f4d": "社会・治療的農業、農村福祉、癒やしの観光プログラム。",
     "cov.f5t": "スマート農業・機械・ドローン",
     "cov.f5d": "自動化、センサー、温室システム、農業機械、散布・圃場用ドローン。",
+    "cov.f6t": "水産業",
+    "cov.f6d": "漁船・漁具、海苔・貝類の養殖、水産物の加工と流通まで。",
+    "alt.logo": "韓国農水産TV — KAFニュース",
+    "alt.hero": "収穫後の大豆畑で、トラクターのそばで取材資料を確認するKAFニュースの記者",
+    "cap.hero": "収穫を終えた畑で農家と行う現地確認 · KAFニュース",
+    "alt.sh1": "KAFニュースのロゴ壁を背にデスクに座るアンカー",
+    "sh.t1": "YouTube · 韓国農水産TV",
+    "sh.c1": "放送基準で制作する韓国語映像 — ニュース、栽培法、病害虫講座。",
+    "alt.sh2": "温室でトマトの株を確認する栽培者",
+    "sh.t2": "TikTok · @tourpd",
+    "sh.c2": "1分の農作業・市場・製品動画を毎日配信。",
+    "alt.sh3": "集会所の前で農家に資料を説明するKAFニュース記者",
+    "sh.t3": "KAFニュース · kafnews.co.kr",
+    "sh.c3": "一日中続く農水産ニュース、速報は自動で展開します。",
+    "alt.s1": "雪をかぶったビニールハウスの骨組みを点検するイチゴ農家",
+    "alt.s2": "冬に牛舎の屋根の雪下ろしをする畜産農家",
+    "alt.s3": "管理林で松の幹を測る林業従事者",
+    "alt.s4": "日の出の海苔養殖場を進む作業船",
+    "alt.s5": "ビニールハウスと農機具庫の間に立つ農家",
+    "alt.s6": "畑でトラクターに作業機を付ける農家",
     "tr.h2": "3つのパートナーシップ",
     "tr.lead": "目的に合うものをお選びください。組み合わせのご相談も可能です。作業開始前に、範囲・日程・固定見積を書面で確認します。",
     "tr.t1tag": "プラン 01",
@@ -902,6 +1025,26 @@ Thank you. We look forward to your reply.
     "cov.f4d": "사회적·치료적 농업, 농촌 복지, 치유 관광 프로그램.",
     "cov.f5t": "스마트팜·농기계·드론",
     "cov.f5d": "자동화, 센서, 온실 시스템, 농기계, 방제·농업용 드론.",
+    "cov.f6t": "수산",
+    "cov.f6d": "어선과 어구, 김·패류 양식, 수산물 가공과 유통까지.",
+    "alt.logo": "한국농수산TV — KAF뉴스",
+    "alt.hero": "콩 수확이 끝난 밭에서 트랙터 옆에 서서 취재 자료를 확인하는 KAF뉴스 취재진",
+    "cap.hero": "수확을 마친 들녘에서 농가와 함께한 현장 점검 · KAF뉴스",
+    "alt.sh1": "KAF뉴스 로고 월 앞 보도국 데스크에 앉은 앵커",
+    "sh.t1": "유튜브 · 한국농수산TV",
+    "sh.c1": "방송 제작 기준으로 만드는 한국어 영상 — 뉴스, 재배법, 병해충 강의.",
+    "alt.sh2": "온실에서 토마토 작물을 살피는 재배자",
+    "sh.t2": "틱톡 · @tourpd",
+    "sh.c2": "1분 농사·시장·제품 영상을 매일 올립니다.",
+    "alt.sh3": "마을회관 앞에서 농민들에게 안내 자료를 설명하는 KAF뉴스 기자",
+    "sh.t3": "KAF뉴스 · kafnews.co.kr",
+    "sh.c3": "하루 종일 이어지는 농수산 뉴스, 속보는 자동으로 전개합니다.",
+    "alt.s1": "눈 덮인 비닐하우스 골조를 점검하는 딸기 재배 농가",
+    "alt.s2": "겨울철 축사 지붕의 눈을 치우는 축산 농가",
+    "alt.s3": "관리림에서 소나무 수피를 재는 임업인",
+    "alt.s4": "해 뜰 무렵 김 양식장 사이를 지나는 작업 어선",
+    "alt.s5": "비닐하우스와 농기계 창고 사이에 선 농가",
+    "alt.s6": "들녘에서 트랙터에 작업기를 다는 농민",
     "tr.h2": "세 가지 제휴 트랙",
     "tr.lead": "목표에 맞는 것을 고르시고, 함께 묶기를 원하시면 말씀해 주십시오. 일을 시작하기 전에 범위·일정·고정 견적을 서면으로 확정합니다.",
     "tr.t1tag": "트랙 01",
@@ -998,6 +1141,11 @@ Thank you. We look forward to your reply.
       var on = tabs[j].getAttribute("data-set") === lang;
       tabs[j].setAttribute("aria-selected", on ? "true" : "false");
       tabs[j].tabIndex = on ? 0 : -1;
+    }
+    var alts = document.querySelectorAll("[data-i18n-alt]");
+    for (var m = 0; m < alts.length; m++){
+      var av = d[alts[m].getAttribute("data-i18n-alt")];
+      if (typeof av === "string") alts[m].setAttribute("alt", av);
     }
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
     if (d["meta.title"]) document.title = d["meta.title"];
