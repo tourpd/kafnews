@@ -98,6 +98,8 @@ def build():
             else ("kaf-radio-%s-%s" % (e["id"], e.get("slot", "am")))
         hosts = e.get("hosts") or ["한지원", "김도현"]
         body += "<p>진행 %s · 한국농수산TV KAF뉴스</p>" % " · ".join(esc(h) for h in hosts)
+        # itunes:episode 는 값이 있을 때만 (빈 태그는 Apple 검증 오류)
+        ep_tag = ("<itunes:episode>%s</itunes:episode>" % esc(e["episode"])) if e.get("episode") not in (None, "") else ""
         items.append(
             "<item>"
             "<title>%s</title>"
@@ -108,14 +110,14 @@ def build():
             "<pubDate>%s</pubDate>"
             '<enclosure url="%s" length="%d" type="audio/mpeg"/>'
             "<itunes:duration>%s</itunes:duration>"
-            "<itunes:episode>%s</itunes:episode>"
+            "%s"
             "<itunes:explicit>false</itunes:explicit>"
             "<itunes:summary><![CDATA[%s]]></itunes:summary>"
             "</item>\n"
             % (esc(e.get("title", "")), esc(e.get("title", "")), body, SITE,
                esc(guid), format_datetime(pub),
                esc(url), p.stat().st_size, mmss(e.get("seconds")),
-               esc(e.get("episode") or ""), esc(e.get("summary", ""))))
+               ep_tag, esc(e.get("summary", ""))))
     now = datetime.datetime.now(KST)
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
