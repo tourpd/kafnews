@@ -38,6 +38,7 @@ function side(){
 const podReady=e=>!!(e&&e.file);
 const podDur=s=>{const n=Math.round(+(s||0));return n?(Math.floor(n/60)+"분 "+String(n%60).padStart(2,"0")+"초"):""};
 const podLatest=()=>P.filter(podReady)[0]||P[0]||null;
+const podKind=e=>e&&e.kind==="lecture"?`<span class="pod-kind">🌱 농사강의</span>`:"";
 function podPlayer(e){
   if(podReady(e)) return `<audio class="pod-a" controls preload="metadata" src="${esc(e.file)}"></audio>`;
   return `<p class="pod-hold">음성 파일을 마무리하고 있습니다. 아래 대본으로 먼저 들으실 수 있습니다.</p>`;
@@ -47,7 +48,7 @@ function podHome(){
   const list=(e.items||[]).slice(0,5).map(i=>`<li><a href="${esc(i.link)}">${esc(i.title)}</a></li>`).join("");
   return `<section class="pod">
     <div class="pod-h"><span class="pod-tag">🎙️ 오늘의 농수산 라디오</span><a href="#podcast">지난 회차 ›</a></div>
-    <h2 class="pod-t">${esc(e.title)}</h2>
+    <h2 class="pod-t">${podKind(e)}${esc(e.title)}</h2>
     <p class="pod-s">${esc(e.summary||"")}</p>
     ${podPlayer(e)}
     <div class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"준비 중"} · ${esc((e.hosts||[]).join(" · "))}</div>
@@ -56,7 +57,7 @@ function podHome(){
 }
 function podcastPage(){
   const head=`<h1 class="page-h">🎙️ KAF 라디오</h1>
-    <p class="page-s">농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 KAF 라디오입니다. 매일 아침·저녁 7분 뉴스에, 매주 수요일 30분 분야별 종합판이 함께 올라옵니다. 한지원 앵커와 김도현 기자가 농정·재해·병해충·농기계·지원금을 대담으로 정리합니다. 팟캐스트 앱에서도 <b>kafnews.co.kr/podcast.xml</b> 로 구독하실 수 있습니다.</p>`;
+    <p class="page-s">농민·축산인·어민이 작업 중·운전 중에 귀로 듣는 KAF 라디오입니다. 매일 아침·저녁 7분 뉴스에, 매주 수요일 30분 분야별 종합판이 함께 올라옵니다. 한지원 앵커와 김도현 기자가 농정·재해·병해충·농기계·지원금을 대담으로 정리합니다. 여기에 <b>🌱 농사강의</b>가 더해져, 시기별·작물별로 실제 농사 시기보다 두 주 먼저 무엇을 준비할지 알려 드립니다. 팟캐스트 앱에서도 <b>kafnews.co.kr/podcast.xml</b> 로 구독하실 수 있습니다.</p>`;
   if(!P.length) return head+`<p class="empty">첫 회차를 준비하고 있습니다.</p>`;
   const card=e=>{
     const list=(e.items||[]).map((i,n)=>`<li><b>${esc(i.no||String(n+1).padStart(2,"0"))}</b><a href="${esc(i.link)}">${esc(i.title)}</a></li>`).join("");
@@ -66,7 +67,7 @@ function podcastPage(){
     }).join("");
     return `<article class="podcard">
       <div class="pod-meta">${fmt(e.date)} · ${podReady(e)?podDur(e.seconds):"음성 준비 중"} · ${esc((e.hosts||[]).join(" · "))}</div>
-      <h2 class="pod-t">${esc(e.title)}</h2>
+      <h2 class="pod-t">${podKind(e)}${esc(e.title)}</h2>
       <p class="pod-s">${esc(e.summary||"")}</p>
       ${podPlayer(e)}
       ${list?`<ol class="pod-items">${list}</ol>`:""}

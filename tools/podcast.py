@@ -84,13 +84,18 @@ def build():
         p = ROOT / e["file"]
         url = "%s/%s" % (SITE, e["file"])
         y, m, d = map(int, e["date"].split("-"))
-        hour = 6 if e.get("slot", "am") == "am" else 17
+        hour = {"am": 6, "pm": 17, "lecture": 12}.get(e.get("slot", "am"), 17)
         pub = datetime.datetime(y, m, d, hour, 0, tzinfo=KST)
         body = "<p>%s</p>" % esc(e.get("summary", ""))
+        if e.get("kind") == "lecture":
+            body = ("<p><b>[농사강의]</b> 시기별·작물별 농사 강의 — 실제 농사 시기보다 두 주 먼저. "
+                    "자료: 안희영 강사·코리아아그로TV 강의 정리</p>" + body)
         lis = "".join('<li><a href="%s%s">%s</a></li>' % (SITE, i.get("link", ""), esc(i.get("title", "")))
                       for i in e.get("items", []) if i.get("title"))
         if lis:
             body += "<p><b>오늘 다룬 꼭지</b></p><ul>%s</ul>" % lis
+        guid = ("kaf-lecture-%s" % e["id"]) if e.get("kind") == "lecture" \
+            else ("kaf-radio-%s-%s" % (e["id"], e.get("slot", "am")))
         hosts = e.get("hosts") or ["한지원", "김도현"]
         body += "<p>진행 %s · 한국농수산TV KAF뉴스</p>" % " · ".join(esc(h) for h in hosts)
         items.append(
@@ -99,7 +104,7 @@ def build():
             '<itunes:title>%s</itunes:title>'
             "<description><![CDATA[%s]]></description>"
             "<link>%s/#podcast</link>"
-            '<guid isPermaLink="false">kaf-radio-%s-%s</guid>'
+            '<guid isPermaLink="false">%s</guid>'
             "<pubDate>%s</pubDate>"
             '<enclosure url="%s" length="%d" type="audio/mpeg"/>'
             "<itunes:duration>%s</itunes:duration>"
@@ -108,7 +113,7 @@ def build():
             "<itunes:summary><![CDATA[%s]]></itunes:summary>"
             "</item>\n"
             % (esc(e.get("title", "")), esc(e.get("title", "")), body, SITE,
-               esc(e["id"]), esc(e.get("slot", "am")), format_datetime(pub),
+               esc(guid), format_datetime(pub),
                esc(url), p.stat().st_size, mmss(e.get("seconds")),
                esc(e.get("episode") or ""), esc(e.get("summary", ""))))
     now = datetime.datetime.now(KST)
@@ -168,6 +173,10 @@ def add(a):
         e["hosts"] = [h.strip() for h in a.hosts.split(",")]
     if items:
         e["items"] = items
+    if a.kind:
+        e["kind"] = a.kind
+    if a.script_file:
+        e["script"] = [l.rstrip() for l in pathlib.Path(a.script_file).read_text(encoding="utf-8").splitlines()]
     if e.get("title") and e.get("id") not in [x.get("id") for x in eps]:
         eps.append(e)
     elif e.get("title"):
@@ -185,7 +194,9 @@ def main():
     p = sub.add_parser("add")
     p.add_argument("--id", required=True, help="YYYYMMDD")
     p.add_argument("--date")
-    p.add_argument("--slot", choices=["am", "pm"], default="am")
+    p.add_argument("--slot", choices=["am", "pm", "lecture"], default="am")
+    p.add_argument("--kind", help="lecture 이면 [농사강의]로 표시")
+    p.add_argument("--script-file", help="대본 파일(사이트 '대본 보기'에 그대로 올라간다)")
     p.add_argument("--title")
     p.add_argument("--summary")
     p.add_argument("--file", help="예: audio/podcast_20261216.mp3")
