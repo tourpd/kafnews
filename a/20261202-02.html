@@ -142,7 +142,7 @@ main{padding:28px 0 56px}
 .up{color:var(--accent)}.dn{color:#1f5fae}
 .note{font-size:12px;color:var(--sub);margin-top:6px}
 
-/* 🏆 농민들의 선택 · 인기 순위 — 홈 위젯 TOP 5 + #ranking 지면 */
+/* 🏆 실시간 농어민 검색순위 — 홈 위젯 TOP 5 + #ranking 지면 */
 .top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-bottom:28px;border-bottom:2px solid var(--ink);align-items:stretch}
 .top-main{display:flex;flex-direction:column;gap:24px;min-width:0}
 .top-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;min-width:0}
@@ -209,6 +209,83 @@ main{padding:28px 0 56px}
 .rbd.up{background:#fdeaea;color:#c8102e}
 .rbd.down{background:#e9f1fc;color:#1f5fae}
 .rbd.same{background:var(--wash);color:var(--sub)}
+
+/* ── 🔥 실시간 농어민 검색순위 · 우측 사이드바 콤팩트판 ───────────────── */
+.side-rw{margin-top:0;border-width:2px;border-radius:12px}
+.side-rw .rw-h{padding:10px 12px 11px;gap:8px}
+.side-rw .rw-h h2{font-size:16.5px;gap:5px;letter-spacing:-.03em}
+.side-rw .rw-fire{font-size:15px}
+.side-rw .rw-sub{font-size:10.5px;margin-top:2px;gap:4px}
+.side-rw .rw-more{font-size:11.5px}
+.side-rw .rw-in{padding:8px 10px 0}
+.side-rw .rw-tabs{gap:4px;margin-bottom:6px}
+.side-rw .rw-tab{padding:4px 7px;font-size:11.5px;gap:3px;display:inline-flex;align-items:center;border-radius:8px}
+.side-rw .rw-tab span{display:none}
+.side-rw .rw-tab.on span{display:inline}
+.side-rw .rw-stamp{font-size:10px;line-height:1.45;margin:0 0 5px}
+.side-rw .rw-list li{border-top:1px dotted #cfdcd4}
+.side-rw .rw-row{grid-template-columns:22px minmax(0,1fr);gap:7px;padding:6px 0}
+.side-rw .rw-n{width:21px;height:21px;border-radius:6px;font-size:12px}
+.side-rw .rw-list li:nth-child(-n+3) .rw-n{font-size:12.5px;width:22px;height:22px}
+.side-rw .rw-t{font-size:13.5px;font-weight:800}
+.side-rw .rw-nb{font-size:10.5px;margin-top:0}
+.side-rw .rw-bt{grid-column:2;display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.side-rw .rw-foot{font-size:9.5px;margin:7px 10px 9px;line-height:1.5}
+/* 검색 입력 */
+.rw-search{position:relative;margin-bottom:5px}
+.rw-search input{width:100%;border:1px solid #bcd4c5;background:#fff;border-radius:8px;padding:6px 24px 6px 9px;font:inherit;font-size:12.5px;color:#123}
+.rw-search input:focus{outline:none;border-color:#14452f;box-shadow:0 0 0 2px rgba(20,69,47,.13)}
+.rw-qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:#7c938a;font-size:15px;line-height:1;padding:2px 5px;cursor:pointer}
+/* 링크 버튼(자사몰·쿠팡·최저가) */
+.rlb{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;border:1px solid transparent}
+.rlb.own{background:#14452f;border-color:#0f3524;color:#fff}
+.rlb.coupang{background:#fff2ee;border-color:#f3c3b4;color:#b3341a}
+.rlb.naver{background:#eef4ff;border-color:#c6d7f5;color:#1f4fae}
+.rlb:hover{filter:brightness(1.05);text-decoration:none}
+.rlb.sm{padding:3px 8px;font-size:11px;border-radius:7px}
+.rw-srch .rw-list li{border-top:1px dotted #cfdcd4}
+.rs-none{margin:8px 0 2px;font-size:12px;line-height:1.6;color:#33423b;background:#fff8e8;border:1px solid #efdcae;border-radius:8px;padding:9px 10px}
+.rs-go{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rs-go a{border:1px solid #cfe1d5;background:#fff;color:#14452f;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:700}
+/* 지면 검색창 */
+.rk-search{display:flex;gap:8px;margin:16px 0 4px}
+.rk-search input{flex:1;border:2px solid var(--brand);background:#fff;border-radius:8px;padding:11px 14px;font:inherit;font-size:15px;color:#132a20}
+.rk-search input:focus{outline:none;box-shadow:0 0 0 3px rgba(20,69,47,.14)}
+.rk-qx{border:1px solid var(--line);background:var(--wash);color:var(--sub);border-radius:8px;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer}
+.rk-dr{display:inline-block;font-size:11px;font-weight:800;color:#14452f;background:#e8f4ec;border:1px solid #c4dccd;border-radius:4px;padding:1px 6px;vertical-align:1px}
+.rk-buy{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:112px}
+.rk-buy .rlb{justify-content:center;padding:6px 10px;font-size:12.5px}
+/* 농기계 제조사 표 */
+.rmach{margin-top:28px;border-top:2px solid var(--ink);padding-top:6px}
+.rm-lead{font-size:13.5px;color:#33423b;line-height:1.7;margin:4px 0 12px;background:var(--wash);padding:10px 12px}
+.rm-wrap{overflow-x:auto}
+.rm-t{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.rm-t th,.rm-t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;white-space:nowrap}
+.rm-t thead th{background:var(--wash);font-size:12px;color:var(--sub);font-weight:700}
+.rm-t tbody th{font-family:var(--display);font-weight:900;color:var(--brand);text-align:center}
+.rm-t td:nth-child(2){text-align:left;white-space:normal}
+.rm-t td small{display:block;font-size:11px;color:var(--sub);font-weight:400}
+.rm-models{list-style:none;margin:12px 0 0;padding:0;font-size:13px;line-height:1.6}
+.rm-models li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;border-top:1px dotted #cfdcd4;padding:6px 0}
+.rm-models b{color:var(--brand)}
+.rm-models span{color:#33423b}
+.rm-share{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;font-size:12.5px}
+.rm-share div{background:var(--wash);padding:10px 12px;border-left:3px solid var(--brand)}
+.rm-share b{display:block;font-size:12.5px;margin-bottom:5px;color:#14452f}
+.rm-share span{display:inline-block;margin:2px 8px 0 0;font-weight:700}
+.rm-note,.rm-cav,.rm-src{font-size:12px;line-height:1.7;color:var(--sub);margin-top:10px}
+.rm-cav{background:#fff8e8;border:1px solid #efdcae;padding:8px 10px;color:#6b5210}
+/* 좌측 넓은 칼럼의 마감 임박 */
+.top-main .sec-dl{background:var(--wash);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:12px 16px 10px}
+.top-main .sec-dl .dl-h{border-top:0;padding:0 0 8px}
+.top-main .sec-dl .dl-h h3{font-size:20px}
+.top-main .sec-dl .dl-chips{margin-bottom:10px}
+.top-main .sec-dl .dl2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.top-main .sec-dl .dl2 li:nth-child(2){border-top:1px solid var(--line)}
+.top-main .sec-dl .dl2 a{grid-template-columns:46px minmax(0,1fr) auto;padding:10px 0}
+.top-main .sec-dl .dl2-t{font-size:15px}
+@media(max-width:1020px){.top-main .sec-dl .dl2{grid-template-columns:1fr}.top-main .sec-dl .dl2 li:nth-child(2){border-top:1px solid var(--line)}.rm-share{grid-template-columns:1fr}}
+
 .rank-page .rk-lead{font-size:15px;color:#33423b;line-height:1.7;margin:12px 0 16px}
 .rank-page .rk-lead b{color:var(--ink)}
 .rk-tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--ink)}
@@ -896,6 +973,6 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>

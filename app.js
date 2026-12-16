@@ -27,9 +27,9 @@ const of=c=>A.filter(a=>a.cat===c);
 const vcard=v=>`<a href="${yurl(v.id,v.kind)}">${ph("#1c5a44",v.kind==="shorts"?"쇼츠":"영상",v.id,true)}<h3 class="t">${esc(v.title)}</h3></a>`;
 const vsec=s=>V.filter(v=>v.sec===s&&vlive(v));
 
-function side(){
+function side(hideRw){
   return `<aside class="side">
-  ${dlSection()}
+  ${hideRw?"":rankWidget()}
   <section class="sec-latest"><div class="box-h">최신 기사</div><ol class="rank">${A.filter(live).slice(0,6).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ol></section>
   <section class="tip"><div class="box-h">기사 제보</div><p>현장에서 겪은 일, 피해, 제도의 불편을 알려 주십시오.</p><p class="tel">010-8216-1253 · 010-8556-1010</p><a class="kbtn" href="${KAKAO}" target="_blank" rel="noopener">카카오톡으로 제보하기</a><a class="btn solid" href="#voice">영상 제보 방법 보기</a></section>
   </aside>`;
@@ -206,50 +206,98 @@ function podcastPage(){
   return head+P.map(card).join("");
 }
 
-/* ── 🏆 농민들의 선택 · 인기 순위 랭킹 (data/ranking.json) ─────────────────────
-   순위는 네이버 쇼핑 인기순(네이버 랭킹순) 노출 순서. 광고비로 순위를 바꾸지 않는다.
-   상품 링크: 쿠팡 파트너스 단축링크(linkKind=coupang) / 자사몰(own) / 네이버 쇼핑 검색(기본). */
+/* ── 🔥 실시간 농어민 검색순위 (data/ranking.json · 네이버 데이터랩 1개월 기준) ─────
+   순위 = 네이버 데이터랩 쇼핑인사이트(분야별 인기검색어) 최근 1개월 클릭 순서, 또는 데이터랩에
+   분야가 없을 때 검색어트렌드 상대 검색량. 광고비로 순위를 바꾸지 않는다.
+   링크 = 자사몰(직접 판매) · 쿠팡(제휴 단축링크가 있을 때만 '제휴') · 네이버 쇼핑 최저가. */
 const rcats=()=>RG&&Array.isArray(RG.categories)?RG.categories:[];
 const rcat=id=>rcats().find(c=>c.id===id)||null;
 const rwon=n=>n==null?"":Number(n).toLocaleString("ko-KR")+"원";
 const nsLink=n=>"https://search.shopping.naver.com/search/all?query="+encodeURIComponent(n);
-const rlink=it=>it.link||nsLink(it.name);
-const rkind=it=>it.linkKind||"naver";
-const rbadge=it=>it.prev==null?`<span class="rbd new">NEW</span>`
+const cpLink=n=>"https://www.coupang.com/np/search?q="+encodeURIComponent(n);
+const rkw=it=>it.keyword||it.name||"";
+const rfield=it=>it.field||"";
+const rdrank=it=>it.datalabRank==null?null:`${it.field?it.field+" ":""}${it.datalabRank}위`;
+/* 항목별 수익 링크 버튼 — 자사몰(있을 때) · 쿠팡(제휴 있으면 '제휴') · 최저가(네이버 쇼핑) */
+const rlinks=it=>{
+  const L=it.links||{},out=[];
+  if(L.own)out.push({k:"own",label:"자사몰",href:L.own,rel:"noopener"});
+  if(L.coupang)out.push({k:"coupang",label:"쿠팡 제휴",href:L.coupang,rel:"noopener sponsored"});
+  else out.push({k:"coupang",label:"쿠팡",href:cpLink(rkw(it)),rel:"noopener"});
+  out.push({k:"naver",label:"최저가",href:L.naver||nsLink(rkw(it)),rel:"noopener"});
+  return out;
+};
+const rlBtns=(it,cls)=>rlinks(it).map(l=>`<a class="rlb ${cls||""} ${l.k}" href="${esc(l.href)}" target="_blank" rel="${l.rel}">${l.label}</a>`).join("");
+const rbadge=it=>it.prev==null||(RG&&RG.basisChanged)?""
   :it.prev>it.rank?`<span class="rbd up">▲${it.prev-it.rank}</span>`
   :it.prev<it.rank?`<span class="rbd down">▼${it.rank-it.prev}</span>`:`<span class="rbd same">–</span>`;
-const rmeta=it=>[it.rating?"★"+it.rating:null,it.reviews?"리뷰 "+Number(it.reviews).toLocaleString("ko-KR"):null,
-  it.purchases?"구매 "+Number(it.purchases).toLocaleString("ko-KR"):null,
-  it.mall||null,it.sellers?"판매처 "+it.sellers+"곳":null].filter(Boolean);
+const rmeta=it=>[it.tags?it.tags.join(" · "):null,rdrank(it)].filter(Boolean);
 const rwCur=()=>rcat(rwCat)||rcats()[0]||null;
-/* 위젯 설명 줄: 카테고리 basis에서 '네이버 쇼핑 인기순 · ' 접두사만 떼고 나머지 근거는 그대로 쓴다. */
-const rbasis=c=>String((c&&c.basis)||"").replace(/^네이버\s*쇼핑\s*(인기순|인기상품)\s*·\s*/,"")||"상품 노출 순";
+const rbasis=c=>String((c&&c.basis)||"").replace(/^데이터랩\s*쇼핑인사이트\s*·\s*/,"")||"데이터랩 인기검색어";
 const rnow=()=>String((RG&&RG.updated)||"").replace(/-/g,".");
+const rperiod=()=>RG&&RG.period?RG.period.label:"";
 
+/* ── 검색: 6대 카테고리·품목명·제조사·모델·특징말을 한 번에 훑는다 ── */
+function rIndex(){
+  if(rIndex.cache&&rIndex.cache.length===rcats().length)return rIndex.cache;
+  const out=[];
+  rcats().forEach(c=>(c.items||[]).forEach(it=>out.push({c,it,text:[rkw(it),c.name,c.field||"",(it.tags||[]).join(" "),it.note||""].join(" ").toLowerCase()})));
+  rIndex.cache=out;return out;
+}
+const rq=()=>rIndex();
+function rFind(q){
+  const t=String(q||"").trim().toLowerCase();
+  if(!t)return [];
+  const words=t.split(/\s+/);
+  return rq().filter(r=>words.every(w=>r.text.includes(w))).slice(0,40);
+}
+const rEmptySearch=q=>`<div class="rs-none"><b>‘${esc(q)}’</b> 는 이번 달 데이터랩 순위 안에 없습니다. 아래에서 바로 찾아보세요.
+  <div class="rs-go"><a href="${esc(nsLink(q))}" target="_blank" rel="noopener">네이버 최저가</a><a href="${esc(cpLink(q))}" target="_blank" rel="noopener">쿠팡</a><a href="https://kaftv24.cafe24.com/product/search.html?banner_action=&keyword=${encodeURIComponent(q)}" target="_blank" rel="noopener">자사몰</a></div></div>`;
+const rFound=(q,rows,cls)=>rows.length?`<ol class="rw-list ${cls||""}">${rows.map((r,i)=>`<li><a class="rw-row" href="${esc(rlinks(r.it)[rlinks(r.it).length-1].href)}" target="_blank" rel="noopener"><b class="rw-n">${i+1}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rkw(r.it))}</span></span><span class="rw-nb">${esc(r.c.name)} · ${esc(rdrank(r.it)||"순위 없음")}</span></span><span class="rw-bt">${rlBtns(r.it,"sm")}</span></a></li>`).join("")}</ol>`:rEmptySearch(q);
+
+/* ── 홈 우측 사이드바 위젯: 옛 실검처럼 콤팩트하게 1~10위 ── */
+function rwList(c,n){
+  return `<ol class="rw-list">${(c.items||[]).slice(0,n||10).map(it=>`<li>
+    <div class="rw-row"><b class="rw-n">${it.rank}</b>
+      <span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rkw(it))}</span>${rbadge(it)}</span>
+      <span class="rw-nb">${esc((it.tags||[]).join(" · ")||(it.note||"").slice(0,36))}</span></span>
+      <span class="rw-bt">${rlBtns(it,"sm")}</span>
+    </div></li>`).join("")}</ol>`;
+}
 function rankWidget(){
   const c=rwCur();if(!c)return "";
-  const items=(c.items||[]).slice(0,5);
-  const picks=(RG.editorPicks||[]).slice(0,3);
   const stamp=(RG.updated||"").replace(/-/g,".");
-  return `<section class="rw" id="rw" aria-labelledby="rw-t">
+  return `<section class="rw side-rw" id="rw" aria-labelledby="rw-t">
     <div class="rw-h">
       <div class="rw-hl"><h2 id="rw-t"><span class="rw-fire" aria-hidden="true">🔥</span>실시간 농어민 검색순위</h2>
-        <p class="rw-sub"><b>네이버 쇼핑 인기순</b><span class="rw-dot">·</span>${stamp?stamp+" 기준":"이번 주"}</p></div>
-      <div class="rw-hr"><span class="rw-live"><i aria-hidden="true"></i>실시간 기준</span><a class="rw-more" href="#ranking-${c.id}">전체 순위 →</a></div>
+        <p class="rw-sub"><b>네이버 데이터랩</b><span class="rw-dot">·</span>최근 1개월</p></div>
+      <div class="rw-hr"><a class="rw-more" href="#ranking-${c.id}">전체 ›</a></div>
     </div>
     <div class="rw-in">
-    <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}">${k.emoji} ${esc(k.name)}</button>`).join("")}</div>
-    <p class="rw-stamp">네이버 쇼핑 최근 누적 인기순 (${stamp?stamp+" 확인":"이번 주 확인"} · 매주 누적 기록) · ${esc(rbasis(c))} · 판매 실적 순위가 아닙니다.</p>
-    <ol class="rw-list">${items.map(it=>`<li><a class="rw-row" href="${esc(rlink(it))}" target="_blank" rel="noopener${rkind(it)==="coupang"?" sponsored":""}"><b class="rw-n">${it.rank}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(it.name)}</span> ${rbadge(it)}</span>${it.note?`<span class="rw-nb">${esc(it.note)}</span>`:""}</span><span class="rw-p">${rwon(it.price)}</span><span class="rw-go">${rkind(it)==="coupang"?"사러가기":rkind(it)==="own"?"자사몰":"바로가기"} ›</span></a></li>`).join("")}</ol>
-    ${picks.length?`<div class="rw-pick"><h3>이번 주 KAF 픽 · 제휴·자사몰</h3>${picks.map(p=>`<a href="${esc(p.link)}" target="_blank" rel="noopener sponsored"><b>${esc(p.name)}</b><span class="p">${rwon(p.price)}</span><span class="go">${p.linkKind==="coupang"?"쿠팡":"자사몰"} ›</span></a>`).join("")}</div>`:""}
-    <p class="rw-foot">${esc(RG.week||"")} · 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p>
-    </div></section>`;
+      <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}" title="${esc(k.name)}">${k.emoji}<span>${esc(k.name)}</span></button>`).join("")}</div>
+      <div class="rw-search"><input id="rw-q" type="search" inputmode="search" autocomplete="off" placeholder="🔍 퇴비, 고추모종, 전지가위…" aria-label="검색순위 안에서 찾기"><button type="button" class="rw-qx" data-rwclear="1" aria-label="지우기">×</button></div>
+      <p class="rw-stamp">${stamp?stamp+" 기준":""} · ${esc(rperiod()||"최근 1개월")} · ${esc(c.query||"")} 분야</p>
+      <div id="rw-res">${rwList(c,10)}</div>
+    </div>
+    <p class="rw-foot">순위는 판매 실적이 아니라 데이터랩 인기검색어 클릭 순서. '쿠팡 제휴' 링크는 일정액 수수료를 받습니다.</p>
+  </section>`;
 }
-
+document.addEventListener("input",e=>{
+  if(e.target.id!=="rw-q")return;
+  const q=e.target.value.trim(),box=document.getElementById("rw-res");
+  if(!box)return;
+  box.innerHTML=q?`<div class="rw-srch">${rFound(q,rFind(q),"sm")}</div>`:rwList(rwCur(),10);
+});
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-rwclear]")){
+    const q=document.getElementById("rw-q"),box=document.getElementById("rw-res");
+    if(q)q.value="";if(box)box.innerHTML=rwList(rwCur(),10);return;
+  }
   const b=e.target.closest("[data-rw]");if(!b)return;
   e.preventDefault();rwCat=b.dataset.rw;
   const el=document.getElementById("rw");if(el){el.outerHTML=rankWidget()}
+  const rp=document.getElementById("rk-res");
+  if(rp&&typeof rkRender==="function"){rkRender(rwCat)}
 });
 
 function rankPickHtml(){
@@ -263,31 +311,82 @@ function rankGuide(g){
   return `<section class="rguide"><h3>${esc(g.headline||"")}</h3><p>${esc(g.body||"")}</p>
     <div class="rg-2"><div><b>어디서 사나</b><ul>${(g.where||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     <div><b>안전사용 기준</b><ul>${(g.safety||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
-    ${(g.searchedKeywords||[]).length?`<p class="rg-kw"><b>농가가 함께 찾은 말</b> ${g.searchedKeywords.map(k=>`<a href="https://search.shopping.naver.com/search/all?query=${encodeURIComponent(k)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</p>`:""}</section>`;
+    ${(g.searchedKeywords||[]).length?`<p class="rg-kw"><b>농가가 함께 찾은 말</b> ${g.searchedKeywords.map(k=>`<a href="${esc(nsLink(k))}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" ")}</p>`:""}</section>`;
 }
+
+/* ── 농기계 카테고리: 국내 트랙터·이앙기 제조사 매출·점유율·주력 모델 ── */
+function rankMachinery(m){
+  if(!m)return "";
+  const mk=m.makers||[];
+  return `<section class="rmach">
+    <div class="sec-h"><h2>🚜 ${esc(m.title||"농기계 제조사")}</h2><span class="meta">2025 사업연도 결산</span></div>
+    <p class="rm-lead">${esc(m.market||"")}</p>
+    <div class="rm-wrap"><table class="rm-t"><thead><tr><th scope="col">순위</th><th scope="col">제조사</th><th scope="col">매출</th><th scope="col">영업이익</th><th scope="col">영업이익률</th><th scope="col">내수 비중</th></tr></thead><tbody>
+      ${mk.map(x=>`<tr><th scope="row">${x.rank}</th><td><b>${esc(x.name)}</b><small>${esc(x.listed||"")}</small></td><td>${Number(x.revenue_eok).toLocaleString("ko-KR")}억</td><td>${Number(x.op_income_eok).toLocaleString("ko-KR")}억</td><td>${x.op_margin_pct}%</td><td>${x.domestic_pct}%</td></tr>`).join("")}
+    </tbody></table></div>
+    <ul class="rm-models">${mk.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(x.models||"")}</span></li>`).join("")}</ul>
+    ${m.share?`<div class="rm-share">
+      <div><b>트랙터 점유율(2025·대수)</b>${(m.share.tractor||[]).map(s=>`<span>${esc(s.maker)} ${s.pct}%</span>`).join("")}</div>
+      <div><b>이앙기 점유율(2025·대수)</b>${(m.share.transplanter||[]).map(s=>`<span>${esc(s.maker)} ${s.pct}%</span>`).join("")}</div></div>`:""}
+    ${m.loan?`<p class="rm-note"><b>구매 참고</b> ${esc(m.loan)}</p>`:""}
+    ${m.caveat?`<p class="rm-cav">${esc(m.caveat)}</p>`:""}
+    <p class="rm-src">근거 ${esc(m.basis||"")}</p>
+  </section>`;
+}
+
+function rkList(c){
+  const list=(c.items||[]).slice().sort((x,y)=>x.rank-y.rank);
+  return `<div class="rk-head"><h2>${c.emoji} ${esc(c.name)} TOP ${list.length}</h2><span class="meta">데이터랩 ${esc(c.field||"")}</span></div>
+  <ol class="rk">${list.map(it=>`<li>
+    <b class="rk-n">${it.rank}</b>
+    <div class="rk-b"><div class="rk-name"><span class="t">${esc(rkw(it))}</span> ${rbadge(it)} ${rdrank(it)?`<span class="rk-dr">${esc(rdrank(it))}</span>`:""}</div>
+      <div class="rk-meta">${rmeta(it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+      ${it.note?`<p class="rk-note">${esc(it.note)}</p>`:""}</div>
+    <div class="rk-buy">${rlBtns(it)}</div></li>`).join("")}</ol>`;
+}
+function rkSearchBox(){
+  return `<div class="rk-search"><input id="rk-q" type="search" inputmode="search" autocomplete="off" placeholder="🔍 예: 퇴비, 고추모종, 전지가위, 트랙터 — 6대 카테고리·품목·제조사·모델에서 바로 찾기" aria-label="검색순위 검색"><button type="button" class="rk-qx" data-rkclear="1">지우기</button></div>`;
+}
+function rkRender(id){
+  const c=rcat(id)||rcats()[0];rwCat=c.id;
+  const box=document.getElementById("rk-res");if(!box)return;
+  box.innerHTML=rkList(c);
+  document.querySelectorAll(".rk-tab").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#ranking-"+c.id));
+  const mg=document.getElementById("rk-mach"),pg=document.getElementById("rk-guide");
+  if(mg)mg.innerHTML=c.id==="machine"?rankMachinery(RG.machinery):"";
+  if(pg)pg.innerHTML=c.id==="protect"?rankGuide(RG.pesticideGuide):"";
+}
+document.addEventListener("input",e=>{
+  if(e.target.id!=="rk-q")return;
+  const q=e.target.value.trim(),box=document.getElementById("rk-res");if(!box)return;
+  if(!q){rkRender(rwCat);return}
+  const rows=rFind(q);
+  box.innerHTML=`<div class="rk-head"><h2>🔍 ‘${esc(q)}’ 검색 결과 ${rows.length}건</h2><span class="meta">데이터랩 순위에서 찾기</span></div>`+
+    (rows.length?`<ol class="rk">${rows.map((r,i)=>`<li><b class="rk-n">${i+1}</b><div class="rk-b"><div class="rk-name"><span class="t">${esc(rkw(r.it))}</span> <span class="rk-dr">${esc(r.c.name)}</span>${rdrank(r.it)?`<span class="rk-dr">${esc(rdrank(r.it))}</span>`:""}</div><div class="rk-meta">${rmeta(r.it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${r.it.note?`<p class="rk-note">${esc(r.it.note)}</p>`:""}</div><div class="rk-buy">${rlBtns(r.it)}</div></li>`).join("")}</ol>`
+    :rEmptySearch(q));
+});
+document.addEventListener("click",e=>{
+  if(!e.target.closest("[data-rkclear]"))return;
+  const q=document.getElementById("rk-q");if(q)q.value="";rkRender(rwCat);
+});
 
 function rankingPage(id){
   if(!rcats().length)
-    return `<div class="cols"><section><h1 class="page-h">🏆 농민들의 선택 · 주간 인기 순위</h1><p class="empty">랭킹 자료를 불러오지 못했습니다. 잠시 뒤 화면을 새로 고쳐 주십시오.</p></section>${side()}</div>`;
-  const c=rcat(id)||rcats()[0];
-  const list=(c.items||[]).slice().sort((x,y)=>x.rank-y.rank);
+    return `<div class="cols"><section><h1 class="page-h">🔥 실시간 농어민 검색순위</h1><p class="empty">순위 자료를 불러오지 못했습니다. 잠시 뒤 화면을 새로 고쳐 주십시오.</p></section>${side()}</div>`;
+  const c=rcat(id)||rcats()[0];rwCat=c.id;
   return `<div class="cols"><section class="rank-page">
-    <h1 class="page-h">🏆 농민들의 선택 · 주간 인기 순위</h1>
-    <p class="rk-lead"><b>${esc(RG.week||"")}</b> · 지금 농가가 실제로 찾고 사는 품목을 6대 카테고리로 나눠 정리했습니다. 순위는 <b>네이버 쇼핑 최근 누적 인기순</b>(${esc(rbasis(c))}${rnow()?", "+rnow()+" 확인 · 매주 누적 기록":""}), 판매 실적 순위가 아닙니다.</p>
+    <h1 class="page-h">🔥 실시간 농어민 검색순위</h1>
+    <p class="rk-lead"><b>${esc(RG.week||"")}</b> · <b>네이버 데이터랩 최근 1개월(${esc(rperiod()||"")})</b> 인기검색어 순위를 뼈대로, 항목마다 <b>자사몰 · 쿠팡 · 네이버 최저가</b>로 바로 이어집니다. 순위는 판매 실적이 아니라 데이터랩 클릭 순서이며 광고비와 무관합니다.</p>
     <div class="rk-tabs">${rcats().map(k=>`<a href="#ranking-${k.id}" class="rk-tab${k.id===c.id?" on":""}">${k.emoji} ${esc(k.name)}</a>`).join("")}</div>
-    <div class="rk-head"><h2>${c.emoji} ${esc(c.name)} TOP ${list.length}</h2><span class="meta">검색어 ‘${esc(c.query||"")}’</span></div>
-    <ol class="rk">${list.map(it=>`<li>
-      <b class="rk-n">${it.rank}</b>
-      <div class="rk-b"><div class="rk-name"><a class="t" href="${esc(rlink(it))}" target="_blank" rel="noopener">${esc(it.name)}</a> ${rbadge(it)}</div>
-        <div class="rk-meta">${rmeta(it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-        ${it.note?`<p class="rk-note">${esc(it.note)}</p>`:""}</div>
-      <div class="rk-buy"><span class="rk-price">${rwon(it.price)}</span><a class="rk-btn" href="${esc(rlink(it))}" target="_blank" rel="noopener">${rkind(it)==="coupang"?"쿠팡":rkind(it)==="own"?"자사몰":"최저가"} ›</a></div></li>`).join("")}</ol>
-    <p class="rk-note2">${esc(RG.filterRule||"")} ${esc(RG.method||"")}</p>
-    ${c.id==="protect"?rankGuide(RG.pesticideGuide):""}
+    ${rkSearchBox()}
+    <div id="rk-res">${rkList(c)}</div>
+    <div id="rk-mach">${c.id==="machine"?rankMachinery(RG.machinery):""}</div>
+    <div id="rk-guide">${c.id==="protect"?rankGuide(RG.pesticideGuide):""}</div>
+    <p class="rk-note2"><b>근거</b> ${esc(RG.method||"")}<br><b>추림 규칙</b> ${esc(RG.filterRule||"")}<br><b>출처</b> 네이버 데이터랩 쇼핑인사이트(분야별 인기검색어)·검색어트렌드 · 수집 ${esc(RG.collectedAt||"")}</p>
     ${rankPickHtml()}
     <div class="rk-ad" id="coupang-carousel"></div>
     <p class="rk-disc"><b>대가성 고지</b> ${esc(RG.disclosure||"")}</p>
-  </section>${side()}</div>`;
+  </section>${side(1)}</div>`;
 }
 
 /* ── 📈 도매시세 (data/market_prices.json · tools/fetch_market.py 가 매일 채운다) ──
@@ -377,7 +476,7 @@ function home(){
       <div class="subs">${subs.map(a=>alink(a,`${aph(a)}<h3 class="t">${esc(a.title)}</h3>`)).join("")}</div></article>
     <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}${adsOf("side").slice(0,1).map(adBox).join("")}</div>
     </div>
-    ${rankWidget()}
+    ${dlSection()}
     ${marketWidget()}
     </div>
     ${side()}
