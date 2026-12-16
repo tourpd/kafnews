@@ -166,10 +166,12 @@ const rwCur=()=>rcat(rwCat)||rcats()[0]||null;
 function rankWidget(){
   const c=rwCur();if(!c)return "";
   const items=(c.items||[]).slice(0,5);
+  const picks=(RG.editorPicks||[]).slice(0,3);
   return `<section class="rw" id="rw"><div class="rw-h"><h2>🏆 이번 주 농사 인기가요 <small>TOP 5</small></h2><a href="#ranking-${c.id}">전체 6대 카테고리 TOP 10 보기 →</a></div>
     <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}">${k.emoji} ${esc(k.name)}</button>`).join("")}</div>
-    <ol class="rw-list">${items.map(it=>`<li><b class="rw-n">${it.rank}</b><span class="rw-nm"><a class="t" href="${esc(rlink(it))}" target="_blank" rel="noopener">${esc(it.name)}</a> ${rbadge(it)}</span><span class="rw-p">${rwon(it.price)}</span><a class="rw-go" href="${esc(rlink(it))}" target="_blank" rel="noopener">${rkind(it)==="naver"?"최저가":"보기"} ›</a></li>`).join("")}</ol>
-    <p class="rw-foot">기준 ${esc(RG.collectedAt||"")} · ${esc(c.basis||"네이버 쇼핑 인기순")} · 상품 링크 중 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p></section>`;
+    <ol class="rw-list">${items.map(it=>`<li><b class="rw-n">${it.rank}</b><div class="rw-b"><a class="t rw-t" href="${esc(rlink(it))}" target="_blank" rel="noopener">${esc(it.name)}</a> ${rbadge(it)}${it.note?`<p class="rw-nb">${esc(it.note)}</p>`:""}</div><span class="rw-p">${rwon(it.price)}</span><a class="rw-go" href="${esc(rlink(it))}" target="_blank" rel="noopener">${rkind(it)==="naver"?"최저가":"보기"} ›</a></li>`).join("")}</ol>
+    ${picks.length?`<div class="rw-pick"><h3>이번 주 KAF 픽 · 제휴·자사몰</h3>${picks.map(p=>`<a href="${esc(p.link)}" target="_blank" rel="noopener sponsored"><b>${esc(p.name)}</b><span class="p">${rwon(p.price)}</span><span class="go">${p.linkKind==="coupang"?"쿠팡":"자사몰"} ›</span></a>`).join("")}</div>`:""}
+    <p class="rw-foot">기준 ${esc(RG.collectedAt||"")} · ${esc(c.basis||"네이버 쇼핑 인기순")} · 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p></section>`;
 }
 
 document.addEventListener("click",e=>{
