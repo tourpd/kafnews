@@ -141,6 +141,79 @@ main{padding:28px 0 56px}
 .up{color:var(--accent)}.dn{color:#1f5fae}
 .note{font-size:12px;color:var(--sub);margin-top:6px}
 
+/* 🏆 농사 인기가요 — 홈 위젯 TOP 5 + #ranking 지면 */
+.top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-bottom:28px;border-bottom:2px solid var(--ink);align-items:stretch}
+.top-main{display:flex;flex-direction:column;gap:24px;min-width:0}
+.top-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;min-width:0}
+.hero{min-width:0}
+.rw{flex:1;display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:12px;min-height:0}
+.rw-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:10px}
+.rw-h h2{font-size:21px;font-weight:900}
+.rw-h h2 small{font-family:var(--body);font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-left:4px}
+.rw-h a{font-size:13px;color:var(--sub);white-space:nowrap}
+.rw-h a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.rw-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.rw-tab{border:1px solid var(--line);background:var(--wash);color:var(--sub);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;line-height:1.2}
+.rw-tab:hover{border-color:var(--brand);color:var(--brand)}
+.rw-tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.rw-list{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
+.rw-list li{flex:1 1 0;display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px;min-height:38px}
+.rw-n{font-family:var(--display);font-weight:900;font-size:18px;color:var(--brand);line-height:1;text-align:center}
+.rw-list li:nth-child(-n+3) .rw-n{color:var(--accent)}
+.rw-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rw-nm .rbd{margin-left:5px}
+.rw-p{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.rw-go{font-size:12px;font-weight:700;color:var(--brand);border:1px solid var(--line);border-radius:2px;padding:4px 8px;white-space:nowrap}
+.rw-go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.rw-foot{font-size:11px;color:var(--sub);margin-top:8px;line-height:1.5}
+.rbd{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:2px;letter-spacing:-.01em;white-space:nowrap;vertical-align:1px}
+.rbd.new{background:#fff1e6;color:var(--accent);border:1px solid #f2cdb8}
+.rbd.up{background:#fdeaea;color:#c8102e}
+.rbd.down{background:#e9f1fc;color:#1f5fae}
+.rbd.same{background:var(--wash);color:var(--sub)}
+.rank-page .rk-lead{font-size:15px;color:#33423b;line-height:1.7;margin:12px 0 16px}
+.rank-page .rk-lead b{color:var(--ink)}
+.rk-tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.rk-tab{border:1px solid var(--line);background:var(--wash);color:var(--sub);border-radius:2px;padding:8px 13px;font-size:14px;font-weight:700;white-space:nowrap}
+.rk-tab:hover{border-color:var(--brand);color:var(--brand)}
+.rk-tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.rk-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0 10px;flex-wrap:wrap}
+.rk-head h2{font-size:23px;font-weight:900}
+.rk{list-style:none;margin:0;padding:0}
+.rk li{display:grid;grid-template-columns:44px minmax(0,1fr) 132px;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.rk-n{font-family:var(--display);font-weight:900;font-size:28px;line-height:.95;color:var(--brand);text-align:center}
+.rk li:nth-child(-n+3) .rk-n{color:var(--accent)}
+.rk-b{min-width:0}
+.rk-name{font-size:17px;font-weight:700;line-height:1.4}
+.rk-meta{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--sub);margin-top:5px;font-variant-numeric:tabular-nums}
+.rk-note{font-size:14px;color:#33423b;line-height:1.6;margin-top:7px}
+.rk-buy{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.rk-price{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk-btn{border:1px solid var(--brand);border-radius:2px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--brand);white-space:nowrap}
+.rk-btn:hover{background:var(--brand);color:#fff}
+.rk-note2{font-size:12px;color:var(--sub);line-height:1.7;margin-top:16px;background:var(--wash);padding:12px 14px}
+.rpick{margin-top:26px}
+.rpick-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rpick-c{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-top:3px solid var(--brand);padding:14px}
+.rpick-c:hover{border-color:var(--brand)}
+.rpick-c b{font-size:15px;font-weight:700;line-height:1.45}
+.rpick-p{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.rpick-n{font-size:13px;color:var(--sub);line-height:1.5}
+.rpick-go{font-size:12px;font-weight:800;color:var(--brand);margin-top:auto}
+.rguide{border:1px solid #ecd9a4;background:#fffaf0;padding:18px;margin-top:24px}
+.rguide h3{font-size:19px;font-weight:900;color:#6b5210;margin-bottom:8px}
+.rguide p{font-size:14px;line-height:1.75;color:#4a3a12}
+.rg-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.rg-2 b{display:block;font-size:14px;margin-bottom:6px;color:#6b5210}
+.rg-2 ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#4a3a12}
+.rg-kw{margin-top:14px;font-size:13px}
+.rg-kw b{margin-right:6px}
+.rg-kw a{display:inline-block;border:1px solid #ecd9a4;background:#fff;border-radius:999px;padding:3px 10px;margin:4px 5px 0 0;font-size:12px;color:#6b5210}
+.rk-ad{margin:26px 0 8px}
+.rk-disc{font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.gnb a.gnb-rk{background:rgba(255,217,160,.16);color:#ffd9a0;font-weight:700}
+.gnb a.gnb-rk.on{background:rgba(255,217,160,.26);color:#fff}
+
 .secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;padding:32px 0}
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
 .sec-h h2{font-size:21px;font-weight:900}
@@ -197,7 +270,9 @@ footer dd{margin:0;color:#dfe8e3}
 footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
 
 @media (max-width:1020px){
-  .top{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .top{grid-template-columns:minmax(0,1fr)}
+  .top-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .rpick-g{grid-template-columns:1fr 1fr}
   .side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .secs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vod-g{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -209,6 +284,18 @@ footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
   .mast .slogan{display:none}
   .logo{font-size:40px}
   .top,.side,.secs,.op,.hero .subs{grid-template-columns:minmax(0,1fr)}
+  .top-main,.top-row{display:contents}
+  .rw{order:4;margin-top:22px;flex:none}
+  .rw-list li{font-size:14px;grid-template-columns:20px minmax(0,1fr) auto;gap:8px}
+  .rw-go{grid-column:3;grid-row:1;padding:3px 7px;font-size:11px}
+  .rw-p{grid-column:2;grid-row:2;font-size:13px;color:var(--sub)}
+  .rw-nm{grid-column:2;grid-row:1}
+  .rw-n{grid-row:1/span 2;align-self:center}
+  .rk li{grid-template-columns:34px minmax(0,1fr);gap:12px}
+  .rk-n{font-size:23px}
+  .rk-buy{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .rpick-g{grid-template-columns:minmax(0,1fr)}
+  .rg-2{grid-template-columns:minmax(0,1fr)}
   .hero h2{font-size:26px}
   .art h1{font-size:27px}
   .art .txt{font-size:17px}
@@ -682,6 +769,6 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

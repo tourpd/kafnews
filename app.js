@@ -3,7 +3,8 @@ const CATS={policy:["농정·정책","#1f4e5f"],support:["지원사업","#7a4a1e
 const EXTRA={podcast:"🎙️ 라디오·팟캐스트",voice:"현장의 목소리",comments:"댓글 여론",video:"영상뉴스",my:"나의 신문"};
 const WHO={farm:"농민의 목소리",livestock:"축산인의 목소리",fishery:"어민의 목소리"};
 let Q=[];
-let A=[],V=[],AD=[],CM=[],P=[];
+let A=[],V=[],AD=[],CM=[],P=[],RG=null;
+let rwCat=null;  // 홈 위젯에서 고른 카테고리
 const KAKAO="https://pf.kakao.com/_tySHxj/chat";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -145,6 +146,87 @@ function podcastPage(){
   return head+P.map(card).join("");
 }
 
+/* ── 🏆 농사 인기가요 랭킹 (data/ranking.json) ─────────────────────
+   순위는 네이버 쇼핑 인기순(네이버 랭킹순) 노출 순서. 광고비로 순위를 바꾸지 않는다.
+   상품 링크: 쿠팡 파트너스 단축링크(linkKind=coupang) / 자사몰(own) / 네이버 쇼핑 검색(기본). */
+const rcats=()=>RG&&Array.isArray(RG.categories)?RG.categories:[];
+const rcat=id=>rcats().find(c=>c.id===id)||null;
+const rwon=n=>n==null?"":Number(n).toLocaleString("ko-KR")+"원";
+const nsLink=n=>"https://search.shopping.naver.com/search/all?query="+encodeURIComponent(n);
+const rlink=it=>it.link||nsLink(it.name);
+const rkind=it=>it.linkKind||"naver";
+const rbadge=it=>it.prev==null?`<span class="rbd new">NEW</span>`
+  :it.prev>it.rank?`<span class="rbd up">▲${it.prev-it.rank}</span>`
+  :it.prev<it.rank?`<span class="rbd down">▼${it.rank-it.prev}</span>`:`<span class="rbd same">–</span>`;
+const rmeta=it=>[it.rating?"★"+it.rating:null,it.reviews?"리뷰 "+Number(it.reviews).toLocaleString("ko-KR"):null,
+  it.purchases?"구매 "+Number(it.purchases).toLocaleString("ko-KR"):null,
+  it.mall||null,it.sellers?"판매처 "+it.sellers+"곳":null].filter(Boolean);
+const rwCur=()=>rcat(rwCat)||rcats()[0]||null;
+
+function rankWidget(){
+  const c=rwCur();if(!c)return "";
+  const items=(c.items||[]).slice(0,5);
+  return `<section class="rw" id="rw"><div class="rw-h"><h2>🏆 이번 주 농사 인기가요 <small>TOP 5</small></h2><a href="#ranking-${c.id}">전체 6대 카테고리 TOP 10 보기 →</a></div>
+    <div class="rw-tabs">${rcats().map(k=>`<button type="button" class="rw-tab${k.id===c.id?" on":""}" data-rw="${k.id}">${k.emoji} ${esc(k.name)}</button>`).join("")}</div>
+    <ol class="rw-list">${items.map(it=>`<li><b class="rw-n">${it.rank}</b><span class="rw-nm"><a class="t" href="${esc(rlink(it))}" target="_blank" rel="noopener">${esc(it.name)}</a> ${rbadge(it)}</span><span class="rw-p">${rwon(it.price)}</span><a class="rw-go" href="${esc(rlink(it))}" target="_blank" rel="noopener">${rkind(it)==="naver"?"최저가":"보기"} ›</a></li>`).join("")}</ol>
+    <p class="rw-foot">기준 ${esc(RG.collectedAt||"")} · ${esc(c.basis||"네이버 쇼핑 인기순")} · 상품 링크 중 쿠팡 파트너스 링크는 일정액 수수료를 제공받습니다.</p></section>`;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-rw]");if(!b)return;
+  e.preventDefault();rwCat=b.dataset.rw;
+  const el=document.getElementById("rw");if(el){el.outerHTML=rankWidget()}
+});
+
+function rankPickHtml(){
+  const picks=(RG&&RG.editorPicks)||[];if(!picks.length)return "";
+  return `<section class="rpick"><div class="sec-h"><h2>이번 주 KAF 픽</h2><span class="meta">제휴·자사몰 상품</span></div>
+    <div class="rpick-g">${picks.map(p=>`<a class="rpick-c" href="${esc(p.link)}" target="_blank" rel="noopener sponsored"><b>${esc(p.name)}</b><span class="rpick-p">${rwon(p.price)}</span><span class="rpick-n">${esc(p.note||"")}</span><span class="rpick-go">${p.linkKind==="coupang"?"쿠팡에서 보기":"자사몰에서 보기"} ›</span></a>`).join("")}</div></section>`;
+}
+
+function rankGuide(g){
+  if(!g)return "";
+  return `<section class="rguide"><h3>${esc(g.headline||"")}</h3><p>${esc(g.body||"")}</p>
+    <div class="rg-2"><div><b>어디서 사나</b><ul>${(g.where||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div><b>안전사용 기준</b><ul>${(g.safety||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+    ${(g.searchedKeywords||[]).length?`<p class="rg-kw"><b>농가가 함께 찾은 말</b> ${g.searchedKeywords.map(k=>`<a href="https://search.shopping.naver.com/search/all?query=${encodeURIComponent(k)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</p>`:""}</section>`;
+}
+
+function rankingPage(id){
+  if(!rcats().length)
+    return `<div class="cols"><section><h1 class="page-h">🏆 농사 인기가요</h1><p class="empty">랭킹 자료를 불러오지 못했습니다. 잠시 뒤 화면을 새로 고쳐 주십시오.</p></section>${side()}</div>`;
+  const c=rcat(id)||rcats()[0];
+  const list=(c.items||[]).slice().sort((x,y)=>x.rank-y.rank);
+  return `<div class="cols"><section class="rank-page">
+    <h1 class="page-h">🏆 농사 인기가요</h1>
+    <p class="rk-lead"><b>${esc(RG.week||"")}</b> · 지금 농가가 실제로 찾고 사는 품목을 6대 카테고리로 나눠 정리했습니다. 순위는 <b>${esc(c.basis||"네이버 쇼핑 인기순")}</b>, 조회 ${esc(RG.collectedAt||"")}.</p>
+    <div class="rk-tabs">${rcats().map(k=>`<a href="#ranking-${k.id}" class="rk-tab${k.id===c.id?" on":""}">${k.emoji} ${esc(k.name)}</a>`).join("")}</div>
+    <div class="rk-head"><h2>${c.emoji} ${esc(c.name)} TOP ${list.length}</h2><span class="meta">검색어 ‘${esc(c.query||"")}’</span></div>
+    <ol class="rk">${list.map(it=>`<li>
+      <b class="rk-n">${it.rank}</b>
+      <div class="rk-b"><div class="rk-name"><a class="t" href="${esc(rlink(it))}" target="_blank" rel="noopener">${esc(it.name)}</a> ${rbadge(it)}</div>
+        <div class="rk-meta">${rmeta(it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+        ${it.note?`<p class="rk-note">${esc(it.note)}</p>`:""}</div>
+      <div class="rk-buy"><span class="rk-price">${rwon(it.price)}</span><a class="rk-btn" href="${esc(rlink(it))}" target="_blank" rel="noopener">${rkind(it)==="coupang"?"쿠팡":rkind(it)==="own"?"자사몰":"최저가"} ›</a></div></li>`).join("")}</ol>
+    <p class="rk-note2">${esc(RG.filterRule||"")} ${esc(RG.method||"")}</p>
+    ${c.id==="protect"?rankGuide(RG.pesticideGuide):""}
+    ${rankPickHtml()}
+    <div class="rk-ad" id="coupang-carousel"></div>
+    <p class="rk-disc"><b>대가성 고지</b> ${esc(RG.disclosure||"")}</p>
+  </section>${side()}</div>`;
+}
+
+function mountCoupangBanner(){
+  const box=document.getElementById("coupang-carousel");
+  if(!box||box.dataset.mounted)return;
+  box.dataset.mounted="1";
+  const s=document.createElement("script");
+  s.src="https://ads-partners.coupang.com/g.js";
+  s.async=true;
+  s.onload=()=>{try{new window.PartnersCoupang.G({id:1065986,template:"carousel",trackingCode:"AF5886979",width:"680",height:"140",tsource:""})}catch(_){}};
+  document.body.appendChild(s);
+}
+
 function home(){
   const L=A.filter(live);
   if(!L.length)return `<p class="empty">기사를 준비하고 있습니다.</p>`;
@@ -159,9 +241,14 @@ function home(){
       ${l.length>1?`<ul>${l.slice(1,4).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ul>`:""}</section>`}).join("");
   const voice=vsec("voice"),news=vsec("news"),shorts=vsec("shorts");
   return `<div class="top">
+    <div class="top-main">
+    <div class="top-row">
     <article class="hero"><a href="#a-${h.id}">${aph(h)}<h2 class="t">${esc(h.title)}</h2><p>${esc(h.lead)}</p></a>
       <div class="subs">${subs.map(a=>alink(a,`${aph(a)}<h3 class="t">${esc(a.title)}</h3>`)).join("")}</div></article>
     <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}${adsOf("side").slice(0,1).map(adBox).join("")}</div>
+    </div>
+    ${rankWidget()}
+    </div>
     ${side()}
   </div>
   ${podHome()}
@@ -674,16 +761,19 @@ function route(){
   else if(h==="video"){html=videoPage();on=h}
   else if(h==="my"){html=myPage();on=h}
   else if(h==="fit"){html=fitPage();on="fit"}
+  else if(h==="ranking"||h.startsWith("ranking-")||h.startsWith("ranking/")){const rid=h.replace(/^ranking[-/]/,"");html=rankingPage(rid||null);on="ranking"}
   else if(h==="search"||h.startsWith("search/")){let q="";try{q=decodeURIComponent(h.slice(7))}catch(_){q=h.slice(7)}html=searchPage(q);on="search"}
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
   view.innerHTML=html;
   podBind(view);
-  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":"KAF뉴스");
+  if(on==="ranking")mountCoupangBanner();
+  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="ranking"?"🏆 농사 인기가요 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`
     +`<a href="#fit" class="gnb-fit${on==="fit"?" on":""}">⭐ 내 맞춤<span class="fit-badge" data-gnb-fit-badge ${fact?"":"hidden"}>${fcnt}</span></a>`
     +`<a href="#fit" class="gnb-set" data-fit-settings="1">맞춤 설정</a>`
+    +`<a href="#ranking" class="gnb-rk${on==="ranking"?" on":""}">🏆 인기랭킹</a>`
     +Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")
     +Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("")
     +`<a href="#fit" class="gnb-bell" data-notify-open="1">🔔 맞춤 알림</a>`
@@ -710,6 +800,7 @@ async function boot(){
   try{P=await fetch("data/podcasts.json",{cache:"no-cache"}).then(r=>r.json());if(!Array.isArray(P))P=[]}catch(e){P=[]}
   try{BR=await fetch("data/breaking.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){BR=[]}
   try{CM=await fetch("data/comments.json",{cache:"no-cache"}).then(r=>r.json());if(!Array.isArray(CM))CM=[]}catch(e){CM=[]}
+  try{RG=await fetch("data/ranking.json",{cache:"no-cache"}).then(r=>r.json());if(!RG||!Array.isArray(RG.categories))RG=null}catch(e){RG=null}
   try{Q=await fetch("data/voices.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){Q=[]}
   const fitLink=fitApplyQuery();
   window.addEventListener("hashchange",route);route();tick();

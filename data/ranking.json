@@ -1,0 +1,164 @@
+{
+  "updated": "2026-12-17",
+  "week": "2026년 12월 3주차 (1회차)",
+  "title": "농사 인기가요",
+  "method": "네이버 쇼핑 '인기순(네이버 랭킹순)' 검색 결과 1페이지 노출 순서를 그대로 순위로 삼았다. 쿠팡닷컴·쿠팡 파트너스 상품검색은 2026-12-16부터 이 작업 환경에서 접속이 막혀(0개 결과·Access Denied) 순위 산정에 쓰지 못했고, 쿠팡은 아래 '편집자 추천'의 제휴 링크로만 연결한다. 가격은 조회 시점 네이버 최저가이며 배송비에 따라 달라진다. 같은 이름의 상품이라도 판매처·옵션이 여러 개이므로 구매 전 판매처와 구성을 확인해야 한다.",
+  "collectedAt": "2026-12-17 01:00~01:15 (KST)",
+  "filterRule": "정원·반려식물·반려동물용품은 농가 품목이 아니므로 제외하고, 순위는 제외 후 남은 품목의 노출 순서를 그대로 유지했다.",
+  "disclosure": "이 페이지의 상품 링크 중 쿠팡 파트너스 링크는 '쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다'에 해당한다. 순위는 판매 실적이 아니라 네이버 쇼핑 인기순 노출이며, 광고비를 받고 순위를 올려 드리지 않는다.",
+  "editorPicks": [
+    {
+      "cat": "machine",
+      "name": "나리온 21V 전동 전지가위 풀세트(배터리 2개+하드케이스)",
+      "price": 208000,
+      "note": "겨울 전정철 손목 부담을 줄이는 무선 전정가위. 상품평 900건대, 국내 A/S.",
+      "link": "https://link.coupang.com/a/jsFu0VBLQO",
+      "linkKind": "coupang"
+    },
+    {
+      "cat": "material",
+      "name": "카스 디지털 온습도계 T023",
+      "price": 9870,
+      "note": "하우스·저온저장고 온습도 관리용. 만 원 이하 로켓배송.",
+      "link": "https://link.coupang.com/a/juGPazMHOS",
+      "linkKind": "coupang"
+    },
+    {
+      "cat": "fertilizer",
+      "name": "아미65 1L 고농도 아미노산·붕소 미량요소 복합비료",
+      "price": 44000,
+      "note": "한국농수산TV 자사몰 판매. 총 아미노산 65%·유리아미노산 40%.",
+      "link": "https://kaftv24.cafe24.com/product/%EC%95%84%EB%AF%B865-1%EB%A6%AC%ED%84%B0-%EA%B3%A0%EB%86%8D%EB%8F%84-%EC%95%84%EB%AF%B8%EB%85%B8%EC%82%B0-%EB%B6%95%EC%86%8C-%EB%AF%B8%EB%9F%89%EC%9A%94%EC%86%8C-%EB%B3%B5%ED%95%A9%EB%B9%84%EB%A3%8C/128/category/64/display/1/",
+      "linkKind": "own"
+    }
+  ],
+  "categories": [
+    {
+      "id": "fertilizer",
+      "name": "영양제·비료",
+      "emoji": "🌱",
+      "query": "비료",
+      "basis": "네이버 쇼핑 인기순 · '비료' 1페이지",
+      "items": [
+        {"rank": 1, "name": "땅심토 퇴비 부엽토 완숙 텃밭거름 20kg", "price": 8500, "rating": 4.84, "reviews": 962, "purchases": 389, "mall": "태민농자재", "note": "20kg에 8,500원, 이번 주 단가가 가장 낮은 유기질 퇴비. 밑거름 대량 살포보다 텃밭·소규모 포장에 맞다.", "prev": null},
+        {"rank": 2, "name": "어분골드 15kg 혼합유기질비료", "price": 20000, "rating": 4.85, "reviews": 1458, "purchases": null, "sellers": 17, "note": "17개 판매처가 붙은 어분 유기질비료. 리뷰 1,400건대로 카테고리에서 가장 많이 검증된 축.", "prev": null},
+        {"rank": 3, "name": "슈퍼원예S 복합비료 칼슘유황 황산가리 20kg", "price": 28400, "rating": 4.82, "reviews": 1081, "purchases": null, "sellers": 7, "note": "칼슘·유황·가리를 한 포에 담은 20kg. 착과 뒤 칼슘 결핍이 잦은 과채에 웃거름으로 쓰기 좋다.", "prev": null},
+        {"rank": 4, "name": "두배업칼붕 칼슘 붕소 가리 칼륨 마그네슘 미량요소 비료", "price": 15000, "rating": 4.74, "reviews": 1370, "purchases": 2495, "mall": "스마트한 농부", "note": "구매 2,495건으로 이번 주 최다. 고추·배추·마늘 미량요소 보충용으로 이름에 작물을 직접 걸었다.", "prev": null},
+        {"rank": 5, "name": "장가바이오 플랜트연구소 식물영양제 35ml 30개입", "price": 5260, "rating": 4.93, "reviews": 728, "purchases": null, "sellers": 7, "note": "35ml 소포장 30개. 한 번에 다 쓰는 앰플형이라 잔량 관리가 쉽다.", "prev": null},
+        {"rank": 6, "name": "남해화학 칼슘유황비료 20kg", "price": 11800, "rating": 4.77, "reviews": 545, "purchases": null, "sellers": 5, "note": "국내 비료 3사 중 한 곳, 남해화학 이름을 건 칼슘유황 20kg. 1만 원대 초반.", "prev": null},
+        {"rank": 7, "name": "핸즈팜 식물영양제 해조추출물 500ml", "price": 10000, "rating": 4.89, "reviews": 35, "purchases": null, "sellers": 3, "note": "해조추출물 액상 500ml. 리뷰는 적지만 평점이 높다.", "prev": null},
+        {"rank": 8, "name": "감동원예 핸즈팜 친환경 올인원 복합비료 2kg", "price": 9500, "rating": 4.98, "reviews": 54, "purchases": null, "sellers": 6, "note": "2kg 소포장 복합비료. 평점 4.98은 이번 주 카테고리 최고.", "prev": null},
+        {"rank": 9, "name": "세경팜 오스모코트 일반 알비료", "price": 3500, "rating": 4.94, "reviews": 1073, "purchases": null, "sellers": 18, "note": "3,500원 완효성 알비료. 판매처 18곳으로 소량 구매 진입이 가장 쉽다.", "prev": null},
+        {"rank": 10, "name": "인칼가리 인산 칼륨 칼슘 수용성 비료 10kg", "price": 44500, "rating": 4.8, "reviews": 426, "purchases": null, "sellers": 16, "note": "인산·칼륨·칼슘 수용성 10kg. 관비·엽면시비용으로 단가가 높은 축.", "prev": null}
+      ]
+    },
+    {
+      "id": "seed",
+      "name": "묘종·종자",
+      "emoji": "🌶️",
+      "query": "고추모종",
+      "basis": "네이버 쇼핑 인기순 · '고추모종' 1페이지(고추냉이·상추 모종 제외)",
+      "items": [
+        {"rank": 1, "name": "고추모종 2027 예약판매 50구 이식묘 지니어스·칼탄킹", "price": 31000, "rating": null, "reviews": null, "purchases": 40, "mall": "이웃사촌육묘장", "note": "2027년 봄 예약 판매가 이미 1위. 50구 이식묘, 구매 40건.", "prev": null},
+        {"rank": 2, "name": "큰열(큰청양고추) 모종 5포기", "price": 10800, "rating": 4.85, "reviews": 542, "purchases": 30, "mall": "도시농업해담채", "note": "5포기 10,800원. 리뷰 542건으로 소량 재배 수요가 확실한 품목.", "prev": null},
+        {"rank": 3, "name": "고추모종 50구 복합내병계 ABS19", "price": 34000, "rating": 4.81, "reviews": 1127, "purchases": null, "mall": "흥농상사", "note": "복합내병계 50구. 리뷰 1,127건으로 모종 중 가장 많이 팔린 축.", "prev": null},
+        {"rank": 4, "name": "복합내병계 고추모종 불꽃스타 72구", "price": 35000, "rating": 4.58, "reviews": 200, "purchases": null, "mall": "삼대씨앗", "note": "72구 대량 트레이. 50구보다 한 판에 22구 더 들어 단가가 낮아진다.", "prev": null},
+        {"rank": 5, "name": "고추모종 2027 예약 지니어스 복합내병계", "price": 25000, "rating": null, "reviews": null, "purchases": null, "mall": "천안 성호육묘장", "note": "2만 5천 원 균일가 라인의 첫 품목. 예약 판매만 받는다.", "prev": null},
+        {"rank": 6, "name": "고추모종 2027 예약 7월명품 복합내병계", "price": 25000, "rating": 4.63, "reviews": 52, "purchases": null, "mall": "천안 성호육묘장", "note": "같은 육묘장의 '7월명품'. 늦게까지 수확하는 작형에 맞춘 이름.", "prev": null},
+        {"rank": 7, "name": "올복합 복합내병계 고추모종 72구", "price": 30000, "rating": 4.77, "reviews": 328, "purchases": null, "mall": "모두다팜 농자재", "note": "2026년산 72구가 3만 원. 예약이 아닌 당해 묘라는 점이 다르다.", "prev": null},
+        {"rank": 8, "name": "고추모종 2027 예약 올복합 복합내병계", "price": 25000, "rating": 4.37, "reviews": 38, "purchases": null, "mall": "천안 성호육묘장", "note": "올복합 예약분. 평점 4.37은 이번 주 모종 중 낮은 편이라 후기 확인이 필요하다.", "prev": null},
+        {"rank": 9, "name": "고추모종 2027 예약 칼탄킹 복합내병계", "price": 25000, "rating": 4.6, "reviews": 20, "purchases": null, "mall": "천안 성호육묘장", "note": "탄저병 방어를 앞세운 칼탄킹 예약분.", "prev": null},
+        {"rank": 10, "name": "아삭이(순한길상) 고추모종 5포기", "price": 10800, "rating": 4.83, "reviews": 139, "purchases": 16, "mall": "도시농업해담채", "note": "맵지 않은 아삭이 계열 5포기. 12월 검색 상위에 식용·장아찌용이 함께 오른다.", "prev": null}
+      ]
+    },
+    {
+      "id": "material",
+      "name": "농자재",
+      "emoji": "🧰",
+      "query": "농자재",
+      "basis": "네이버 쇼핑 인기순 · '농자재' 1페이지",
+      "items": [
+        {"rank": 1, "name": "청년농자재 비닐하우스 파이프 조리개 22mm 10개", "price": 1100, "rating": 4.75, "reviews": 3175, "purchases": 813, "mall": "청년 농자재", "note": "1,100원짜리 부속이 리뷰 3,175건으로 1위. 겨울 하우스 보강철물 수요가 그만큼 크다.", "prev": null},
+        {"rank": 2, "name": "낙타표 짱짱비닐 0.1mm×4m×12m 하우스비닐", "price": 38000, "rating": 4.83, "reviews": 374, "purchases": 126, "mall": "케이농자재", "note": "0.1mm 두께 4×12m. 설하중·풍압이 센 지역은 0.1mm 이상이 기본.", "prev": null},
+        {"rank": 3, "name": "자사 조립식 비닐하우스", "price": 75270, "rating": null, "reviews": null, "purchases": null, "sellers": 47, "note": "7만 원대 조립식 하우스. 판매처 47곳으로 규격·자재 구성이 제각각이니 치수부터 확인.", "prev": null},
+        {"rank": 4, "name": "마이스토어 미니 비닐하우스 온실", "price": 23900, "rating": 4.72, "reviews": 89, "purchases": null, "sellers": 112, "note": "2만 원대 미니 온실. 육묘·월동용 소형.", "prev": null},
+        {"rank": 5, "name": "강선활대 4.35mm 180cm 텃밭 터널 한냉사", "price": 500, "rating": 4.77, "reviews": 844, "purchases": null, "mall": "한솔농자재", "note": "한 개 500원 활대. 터널 재배 골격을 낱개로 맞출 때 쓴다.", "prev": null},
+        {"rank": 6, "name": "마이스토어 조립식 비닐하우스 파이프 프레임", "price": 60520, "rating": 4.0, "reviews": 3, "purchases": null, "sellers": 114, "note": "6만 원대 파이프 프레임. 평가 4.0·리뷰 3건뿐이라 구매 전 판매처 문의가 필요하다.", "prev": null},
+        {"rank": 7, "name": "멀칭고정핀 1000개 15cm", "price": 38000, "rating": 4.72, "reviews": 1251, "purchases": 605, "mall": "계룡산농자재", "note": "1,000개 3만 8천 원. 부직포·멀칭 고정에 겨울 바람이 잡아당기는 피해를 막는다.", "prev": null},
+        {"rank": 8, "name": "키밍 미니 비닐하우스", "price": 10090, "rating": 4.54, "reviews": 26, "purchases": null, "sellers": 123, "note": "9,900원대 초소형. 123개 판매처가 같은 이름으로 올려 옵션 확인이 필수.", "prev": null},
+        {"rank": 9, "name": "토공포 부직포 보온덮개", "price": 25700, "rating": 4.75, "reviews": 24, "purchases": null, "sellers": 51, "note": "겨울 보온덮개. 26,000원 안팎, 평량(평방미터당 무게)을 확인해야 한다.", "prev": null},
+        {"rank": 10, "name": "비닐하우스패드 아연패드 칼라패드 2M", "price": 300, "rating": 4.78, "reviews": 764, "purchases": null, "sellers": 34, "note": "300원 패드. 하우스 비닐 고정 부속 중 최저 단가.", "prev": null}
+      ]
+    },
+    {
+      "id": "machine",
+      "name": "농기계",
+      "emoji": "🚜",
+      "query": "농기계",
+      "basis": "네이버 쇼핑 인기순 · '농기계' 1페이지",
+      "items": [
+        {"rank": 1, "name": "다온 미니 경운기", "price": 146390, "rating": 4.8, "reviews": 293, "purchases": null, "sellers": 166, "note": "14만 원대 미니 경운기. 판매처 166곳으로 같은 이름에 엔진·로터리 구성이 다르다.", "prev": null},
+        {"rank": 2, "name": "유니즈 잔가지 파쇄기 8.5마력 4행정 UN-R1006K", "price": 1890000, "rating": 4.74, "reviews": 188, "purchases": 124, "mall": "유니즈", "note": "8.5마력 4행정 파쇄기 189만 원. 전정 가지 처리용으로는 이번 주 최대 판매 축.", "prev": null},
+        {"rank": 3, "name": "미니 18마력 경운기", "price": 3386700, "rating": null, "reviews": null, "purchases": null, "sellers": 12, "note": "18마력 338만 원. 리뷰가 없어 사양서와 A/S망부터 확인할 품목.", "prev": null},
+        {"rank": 4, "name": "방가 대동 소형트랙터 170 가솔린 4륜", "price": 700530, "rating": null, "reviews": null, "purchases": null, "sellers": 39, "note": "대동 이름을 건 170 가솔린 4륜. 70만 원대는 본체가 아닌 부속·부품 기준일 수 있다.", "prev": null},
+        {"rank": 5, "name": "아세아관리기 텃밭 경작기 소형 전동", "price": 445080, "rating": null, "reviews": null, "purchases": null, "sellers": 7, "note": "아세아 관리기 44만 원대. 관리기는 경운기보다 좁은 두둑 작업에 맞다.", "prev": null},
+        {"rank": 6, "name": "청년농기계 관리기 배토기 미니관리기", "price": 869000, "rating": 4.86, "reviews": 151, "purchases": null, "mall": "청년농기계", "note": "배토기 포함 86만 원. 평점 4.86·리뷰 151건.", "prev": null},
+        {"rank": 7, "name": "농업용 관리기 미니 트랙터 2행정 UN44-5", "price": 206000, "rating": 4.63, "reviews": 63, "purchases": 9, "mall": "유니즈", "note": "20만 원대 2행정 관리기. 가격이 낮은 만큼 마력·작업폭이 좁다.", "prev": null},
+        {"rank": 8, "name": "유니즈 텃밭 관리기 48F 로타리·골타기", "price": 272000, "rating": 4.81, "reviews": 121, "purchases": 30, "mall": "유니즈", "note": "27만 원대 48F. 로타리·골타기 겸용.", "prev": null},
+        {"rank": 9, "name": "비비드 풍구 전동 곡물선별기", "price": 62100, "rating": 4.29, "reviews": 48, "purchases": null, "sellers": 1, "note": "6만 원대 곡물 선별기. 판매처가 한 곳뿐이다.", "prev": null},
+        {"rank": 10, "name": "형제농기계 미니 관리기 BM-460A", "price": 900000, "rating": 4.84, "reviews": 443, "purchases": null, "mall": "형제농기계", "note": "90만 원 관리기 중 리뷰 443건. 제초·배토 겸용으로 가장 많이 검증된 축.", "prev": null}
+      ]
+    },
+    {
+      "id": "feed",
+      "name": "사료",
+      "emoji": "🐄",
+      "query": "소사료",
+      "basis": "네이버 쇼핑 인기순 · '소사료' 1페이지 중 축산 사료만(새·반려동물 용품 제외)",
+      "items": [
+        {"rank": 1, "name": "옥수수알곡 압착형 소사료", "price": 20900, "rating": 4.88, "reviews": 65, "purchases": null, "sellers": 2, "note": "압착 옥수수 알곡. 소화율을 높이려 낟알을 눌러 찌그러뜨린 형태다.", "prev": null},
+        {"rank": 2, "name": "한일 흑염소사료 20kg", "price": 13100, "rating": 4.82, "reviews": 365, "purchases": null, "sellers": 22, "note": "20kg 1만 3천 원. 염소·산양 사료 중 리뷰가 가장 많다.", "prev": null},
+        {"rank": 3, "name": "옥수수알곡 파쇄형 사료 25kg", "price": 22900, "rating": 4.51, "reviews": 168, "purchases": null, "sellers": 3, "note": "파쇄형 25kg. 압착보다 곱게 부순 형태로 어린 가축에 쓴다.", "prev": null},
+        {"rank": 4, "name": "한일 흑염소사료 번식 20kg", "price": 13600, "rating": 4.87, "reviews": 148, "purchases": 274, "mall": "한양사료유통", "note": "번식용 20kg, 구매 274건. 번식기 영양 설계를 따로 둔 제품.", "prev": null},
+        {"rank": 5, "name": "사료용쌀", "price": 18530, "rating": 4.3, "reviews": 10, "purchases": null, "sellers": 3, "note": "사료용 벼·쌀. 쌀값이 높을 때 배합 원료 대체로 검색이 붙는다.", "prev": null},
+        {"rank": 6, "name": "포도당 닭 병아리 영양제 3kg", "price": 13000, "rating": 4.81, "reviews": 27, "purchases": null, "sellers": 11, "note": "육추 첫 주 포도당 급여용. 사료가 아니라 보조제다.", "prev": null}
+      ]
+    },
+    {
+      "id": "protect",
+      "name": "농약·방제",
+      "emoji": "🛡️",
+      "query": "농약",
+      "basis": "네이버 쇼핑 인기상품 · '농약' 1페이지 노출 순(비료·영양제 제외, 광고 상품 제외)",
+      "items": [
+        {"rank": 1, "name": "대유 총진싹 입제 토양살충제", "price": 9350, "rating": 4.76, "reviews": 2122, "purchases": null, "sellers": 135, "note": "리뷰 2,122건, 판매처 135곳. 이번 주 방제 카테고리에서 가장 널리 쓰이는 입제.", "prev": null},
+        {"rank": 2, "name": "락발삼 수목 상처 보호 도포제 1kg", "price": 29250, "rating": 4.8, "reviews": 344, "purchases": null, "sellers": 39, "note": "전정·접목 상처에 바르는 도포제. 이번 주 2위에 오른 이례적 품목 — 겨울 전정철과 맞물린다.", "prev": null},
+        {"rank": 3, "name": "대유 병해뚝 입제 3kg", "price": 16000, "rating": 4.81, "reviews": 1633, "purchases": null, "sellers": 80, "note": "병해 관리용 입제 3kg. 리뷰 1,600건대.", "prev": null},
+        {"rank": 4, "name": "나라바이오 모두싹 프리미엄 500ml", "price": 8900, "rating": 4.77, "reviews": 332, "purchases": null, "sellers": 83, "note": "8,900원 액상. 판매처 83곳으로 소량부터 살 수 있다.", "prev": null},
+        {"rank": 5, "name": "대유 충사탄 입제 1.5kg", "price": 20220, "rating": 4.77, "reviews": 324, "purchases": null, "sellers": 70, "note": "충해 관리 입제 1.5kg. 액제·스프레이와 같은 이름으로 나온다.", "prev": null},
+        {"rank": 6, "name": "대유 충사탄 액제 200ml", "price": 11000, "rating": 4.75, "reviews": 578, "purchases": null, "sellers": 89, "note": "200ml 액제 1만 1천 원. 소면적·국소 처리에 맞는 소포장.", "prev": null},
+        {"rank": 7, "name": "프리밤골드 살충제 1L", "price": 47550, "rating": 4.76, "reviews": 348, "purchases": null, "sellers": 48, "note": "1L 4만 7천 원대. 액상 방제 중 단가가 높은 축.", "prev": null},
+        {"rank": 8, "name": "삼진충 토양살충제 1개", "price": 19000, "rating": 4.78, "reviews": 1042, "purchases": 345, "mall": "모두의가든", "note": "구매 345건. 토양 해충(뿌리파리·고자리파리) 대상으로 검색이 몰린다.", "prev": null},
+        {"rank": 9, "name": "대유 팡싹충싹 토양 병해충 관리제 1.5kg", "price": 13290, "rating": 4.84, "reviews": 625, "purchases": null, "sellers": 64, "note": "병해·충해를 한 포에 담은 관리제 1.5kg.", "prev": null},
+        {"rank": 10, "name": "아즈모엠지 유황 500g", "price": 9000, "rating": 4.87, "reviews": 198, "purchases": null, "sellers": 76, "note": "유황 500g 9,000원. 겨울 하우스 흰가루병 시즌과 겹쳐 검색이 오른다.", "prev": null}
+      ]
+    }
+  ],
+  "pesticideGuide": {
+    "headline": "진짜 농약(작물보호제)은 온라인에서 팔 수 없다",
+    "body": "네이버 쇼핑에서 '농약'으로 검색해 상위에 오르는 제품은 대부분 '유기농업자재(농약 아님)'다. 실제 등록 농약인 작물보호제는 판매업 신고와 판매관리인 자격을 갖춘 곳에서만 팔 수 있어, 인터넷 판매는 대부분 불법이다. 이 페이지는 온라인 구매가 가능한 유기농업자재·방제용품만 링크하고, 등록 농약은 구매처와 안전 기준만 안내한다.",
+    "where": [
+      "지역 농협 하나로마트·판매장(경제사업장) — 판매관리인이 상주하고 판매기록을 남긴다.",
+      "시판상(농약·종묘상) — 대부분 지역 단위로 등록된 판매업소. 등록증과 판매관리인 자격을 확인할 수 있다.",
+      "작목반·지역농협 공동구매 — 성분·등록작물이 같은 약제를 묶어 사면 단가가 낮아진다."
+    ],
+    "safety": [
+      "살포 전 농약안전정보시스템(psis.rda.go.kr)에서 등록작물·안전사용기준(희석배수·사용시기·횟수)을 확인한다.",
+      "등록되지 않은 작물에 쓰면 PLS(농약허용물질목록관리제도) 위반이 되어 출하 물량이 폐기될 수 있다.",
+      "내성 관리를 위해 같은 작용기작 약제 연속 사용을 피하고, 라벨에 적힌 작용기작 코드를 확인해 교차 살포한다.",
+      "살포 뒤에는 방제복·장갑 착용과 개인 위생, 빈 용기의 수거·세척을 지킨다.",
+      "하우스 안 유황·연무 처리는 작물 약해와 피복 필름 손상, 작업자 노출을 함께 살펴야 한다."
+    ],
+    "searchedKeywords": ["제초제", "진딧물 농약", "농약 살충제", "배추 농약", "잡초제거 농약", "노린재 농약", "친환경 농약", "토양살충제", "고추 농약", "잔디 농약"]
+  }
+}
