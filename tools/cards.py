@@ -10,8 +10,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATS = {"policy": ("농정·정책", "#1f4e5f"), "support": ("지원사업", "#7a4a1e"), "weather": ("날씨·재해", "#2c4a7c"),
         "livestock": ("축산", "#8a2f2a"), "fishery": ("수산·어촌", "#12606b"), "forest": ("산림", "#2f6b3a"),
         "tech": ("재배기술", "#3d6b2f"), "notice": ("알림", "#0e3b2c")}
-SERIF = ["/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"]
-SANS = ["/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"]
+SERIF = ["/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc",
+         "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.otf", "/workspace/work/fonts/BlackHanSans.ttf"]
+SANS = ["/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf", "/workspace/assets/fonts/NanumGothic-Bold.ttf"]
 NUM = re.compile(r"\d[\d,\.~]*\s?(?:억\s?원|만\s?원|조\s?원|원|어가|농가|곳|명|건|도|%|㏊|ha|톤|마리|일|개)")
 
 
@@ -19,7 +21,11 @@ def font(paths, size):
     from PIL import ImageFont
     for p in paths:
         if pathlib.Path(p).exists():
-            return ImageFont.truetype(p, size, index=1)
+            for idx in (1, 0):
+                try:
+                    return ImageFont.truetype(p, size, index=idx)
+                except Exception:
+                    continue
     raise RuntimeError("한글 글꼴 없음")
 
 
