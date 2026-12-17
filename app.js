@@ -465,10 +465,131 @@ function mountCoupangBanner(){
   document.body.appendChild(s);
 }
 
+/* ── 1면 분야별 톱 캐러셀 ─────────────────────────────────────────
+   분야(농업·수산·축산·임업/정책·해외)마다 그날 가장 앞에 세울 기사 한 편씩을
+   자동으로 골라 5초마다 좌→우로 넘긴다. 기사에 "top":true 를 달면 그 분야에서
+   먼저 뽑히고, "topField":"farm" 처럼 분야를 직접 지정할 수도 있다.
+   → 매일 기사가 늘어도 사람 손 없이 분야별 4~5편이 채워진다. */
+const TOPF=[
+  {id:"farm",emoji:"🌾",label:"농업",c:"#2f6b3a",cats:["weather","tech","machine"]},
+  {id:"fishery",emoji:"🐟",label:"수산",c:"#12606b",cats:["fishery"]},
+  {id:"livestock",emoji:"🐄",label:"축산",c:"#8a2f2a",cats:["livestock"]},
+  {id:"policy",emoji:"🌲",label:"임업/정책",c:"#5a6b1f",cats:["forest","policy","support"]},
+  {id:"world",emoji:"🌏",label:"해외",c:"#2c4a7c",cats:[]}
+];
+const WORLDRX=/(해외|글로벌|수출|미국|일본|중국|인도|베트남|네덜란드|이스라엘|유럽|남미|아프리카|브라질|태국|인도네시아|필리핀|호주|캐나다|러시아|우크라이나|칠레|페루|멕시코|사우디|이집트|케냐|탄자니아|뉴질랜드|덴마크|프랑스|독일|스페인|이탈리아|영국)/;
+const topFieldOf=a=>{
+  if(a.topField)return a.topField;
+  if(a.cat==="notice"||a.sponsored)return null;
+  if(WORLDRX.test(a.title||""))return "world";
+  const f=TOPF.find(x=>x.cats.includes(a.cat));
+  return f?f.id:null;
+};
+const topScore=a=>{
+  const days=Math.round((new Date(today())-new Date(a.date))/864e5);
+  const fresh=days<=0?5:days===1?4:days===2?3:days<=4?2:days<=6?1:0; // 오늘 것이 먼저
+  return fresh*1000+Math.min(btext(a).length,20)*3+(a.top?200:0)+(a.breaking?10:0);
+};
+function topSlides(){
+  const L=A.filter(a=>live(a)&&a.cat!=="notice"&&!a.sponsored),used=new Set(),out=[];
+  TOPF.forEach(f=>{
+    const pool=L.filter(a=>!used.has(a.id)&&topFieldOf(a)===f.id);
+    if(!pool.length)return;
+    pool.sort((x,y)=>topScore(y)-topScore(x)||(x.id<y.id?1:x.id>y.id?-1:0));
+    used.add(pool[0].id);
+    out.push({a:pool[0],f});
+  });
+  return out;
+}
+function topCarousel(items){
+  const slide=(it,i)=>`<article class="tcar-sl${i===0?" on":""}" role="group" aria-roledescription="슬라이드" aria-label="${i+1}/${items.length} ${it.f.label} 톱 기사">
+      <a class="tcar-a" href="#a-${it.a.id}">
+        <span class="tcar-fig">${aph(it.a)}</span>
+        <span class="tcar-kick" style="color:${it.f.c}">${it.f.emoji} ${it.f.label}</span>
+        <h2>${esc(it.a.title)}</h2>
+        <p>${esc(it.a.lead)}</p>
+      </a></article>`;
+  const dots=items.map((it,i)=>`<button type="button" class="tcar-dot${i===0?" on":""}" data-go="${i}" data-em="${it.f.emoji}" data-lb="${it.f.label}" data-c="${it.f.c}" style="--fc:${it.f.c}" title="${it.f.label}" aria-label="${i+1}번 ${it.f.label} 톱 기사"${i===0?' aria-current="true"':""}>${i+1}</button>`).join("");
+  return `<div class="tcar" data-tcar role="region" aria-label="오늘의 분야별 톱 기사" aria-roledescription="캐러셀">
+    <div class="tcar-vp"><div class="tcar-tr">${items.map(slide).join("")}</div></div>
+    <div class="tcar-bar">
+      <button type="button" class="tcar-ar" data-tcar-prev aria-label="이전 톱 기사">‹</button>
+      <span class="tcar-now" data-tcar-now style="color:${items[0].f.c}">${items[0].f.emoji} ${items[0].f.label}</span>
+      <div class="tcar-dots" role="group" aria-label="톱 기사 순서">${dots}</div>
+      <button type="button" class="tcar-ar tcar-pause" data-tcar-pause aria-label="자동 넘김 멈춤" aria-pressed="false"><i></i></button>
+      <button type="button" class="tcar-ar" data-tcar-next aria-label="다음 톱 기사">›</button>
+    </div>
+  </div>`;
+}
+let TCAR=null;
+function mountTopCarousel(root){
+  if(TCAR){clearInterval(TCAR.timer);TCAR=null}
+  const car=root&&root.querySelector("[data-tcar]");
+  if(!car)return;
+  const vp=car.querySelector(".tcar-vp"),tr=car.querySelector(".tcar-tr"),
+        sl=[...car.querySelectorAll(".tcar-sl")],dots=[...car.querySelectorAll("[data-go]")],
+        now=car.querySelector("[data-tcar-now]"),pau=car.querySelector("[data-tcar-pause]");
+  const N=sl.length;if(N<2)return;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i=0,paused=false,hover=false,drag=null;
+  const place=(dx=0)=>{tr.style.transform=`translateX(calc(${-i*100}% + ${dx}px))`};
+  function go(n){
+    i=(n%N+N)%N;
+    tr.style.transition="";place();
+    sl.forEach((s,k)=>s.classList.toggle("on",k===i));
+    dots.forEach((d,k)=>{d.classList.toggle("on",k===i);if(k===i)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")});
+    now.textContent=dots[i].dataset.em+" "+dots[i].dataset.lb;
+    now.style.color=dots[i].dataset.c||"";
+  }
+  const stop=()=>{if(TCAR){clearInterval(TCAR.timer);TCAR.timer=0}};
+  const play=()=>{stop();if(!TCAR||reduced||paused||hover||drag)return;TCAR.timer=setInterval(()=>go(i+1),5000)};
+  TCAR={timer:0};play();
+  car.addEventListener("click",e=>{
+    const b=e.target.closest("[data-go],[data-tcar-prev],[data-tcar-next],[data-tcar-pause]");if(!b)return;
+    if(b.hasAttribute("data-tcar-pause")){
+      paused=!paused;b.setAttribute("aria-pressed",paused?"true":"false");
+      b.setAttribute("aria-label",paused?"자동 넘김 다시 시작":"자동 넘김 멈춤");
+      paused?stop():play();return;
+    }
+    if(b.hasAttribute("data-tcar-prev"))go(i-1);
+    else if(b.hasAttribute("data-tcar-next"))go(i+1);
+    else go(Number(b.dataset.go)||0);
+    play();
+  });
+  car.addEventListener("mouseenter",()=>{hover=true;stop()});
+  car.addEventListener("mouseleave",()=>{hover=false;play()});
+  car.addEventListener("focusin",stop);
+  car.addEventListener("focusout",e=>{if(!car.contains(e.relatedTarget))play()});
+  car.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft"){e.preventDefault();go(i-1);play()}
+    else if(e.key==="ArrowRight"){e.preventDefault();go(i+1);play()}
+  });
+  const endDrag=()=>{
+    if(!drag)return;
+    const dx=drag.dx;drag=null;tr.style.transition="";
+    if(Math.abs(dx)>Math.max(40,vp.clientWidth*0.12))go(dx<0?i+1:i-1);
+    else place();
+    play();
+  };
+  vp.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse")return;
+    drag={x:e.clientX,dx:0,id:e.pointerId};stop();tr.style.transition="none";place(0);
+    try{vp.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  vp.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    drag.dx=e.clientX-drag.x;place(drag.dx);
+  });
+  vp.addEventListener("pointerup",endDrag);
+  vp.addEventListener("pointercancel",endDrag);
+}
 function home(){
   const L=A.filter(live);
   if(!L.length)return `<p class="empty">기사를 준비하고 있습니다.</p>`;
-  const h=L.find(a=>a.top)||L[0],rest=L.filter(a=>a!==h),subs=rest.slice(0,2),heads=rest.slice(2,6);
+  const slides=topSlides(),car=slides.length>=2;
+  const h=car?slides[0].a:(L.find(a=>a.top)||L[0]);
+  const skip=new Set(car?slides.map(s=>s.a.id):[h.id]);
+  const rest=L.filter(a=>!skip.has(a.id)),subs=rest.slice(0,2),heads=rest.slice(2,6);
   const secs=Object.keys(CATS).map(c=>{
     const l=of(c).filter(live);
     if(c==="tech"){const lv=vsec("lecture").slice(0,4);if(!lv.length)return "";
@@ -481,7 +602,7 @@ function home(){
   return `<div class="top">
     <div class="top-main">
     <div class="top-row">
-    <article class="hero"><a href="#a-${h.id}">${aph(h)}<h2 class="t">${esc(h.title)}</h2><p>${esc(h.lead)}</p></a>
+    <article class="hero">${car?topCarousel(slides):`<a href="#a-${h.id}">${aph(h)}<h2 class="t">${esc(h.title)}</h2><p>${esc(h.lead)}</p></a>`}
       <div class="subs">${subs.map(a=>alink(a,`${aph(a)}<h3 class="t">${esc(a.title)}</h3>`)).join("")}</div></article>
     <div class="heads">${heads.map(a=>alink(a,`<span class="kick">${cn(a.cat)}${a.sponsored?` · <em class="spn">제품 소개</em>`:""}</span><h3 class="t">${esc(a.title)}</h3><p>${esc(a.lead)}</p>`)).join("")}${adsOf("side").slice(0,1).map(adBox).join("")}</div>
     </div>
@@ -1009,6 +1130,7 @@ function route(){
   else html=home();
   view.innerHTML=html;
   podBind(view);
+  mountTopCarousel(view);
   if(on==="ranking")mountCoupangBanner();
   document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="market"?"📈 도매시세 - KAF뉴스":on==="ranking"?"🔥 실시간 농어민 검색순위 - KAF뉴스":on==="archive"?"📅 날짜별 신문 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);

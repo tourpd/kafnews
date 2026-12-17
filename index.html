@@ -148,6 +148,39 @@ main{padding:28px 0 56px}
 .hero{min-width:0;display:flex;flex-direction:column}
 .hero>a{display:flex;flex-direction:column;flex:1}
 .hero>a .ph{flex:1;aspect-ratio:auto;min-height:230px}
+
+/* ── 1면 분야별 톱 캐러셀 — 5초 자동 순환, 좌우 화살표·인디케이터·분야 배지 ── */
+.tcar{flex:1;min-width:0;display:flex;flex-direction:column}
+.tcar-vp{position:relative;flex:1;min-width:0;overflow:hidden;touch-action:pan-y}
+.tcar-tr{display:flex;height:100%;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.tcar-sl{flex:0 0 100%;min-width:0;display:flex;flex-direction:column}
+.tcar-a{display:flex;flex-direction:column;flex:1;min-width:0}
+.tcar-fig{display:flex;flex:1;min-width:0;min-height:230px}
+.tcar-fig .ph{flex:1;aspect-ratio:auto;min-height:230px}
+.tcar-kick{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.tcar-sl h2{font-size:34px;font-weight:900;margin:6px 0 10px;letter-spacing:-.015em}
+.tcar-sl p{color:#33423b;font-size:17px}
+.tcar-bar{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line)}
+.tcar-now{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcar-dots{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.tcar-dot{width:22px;height:22px;padding:0;border-radius:50%;border:1px solid #c9d8d0;background:#fff;color:#5d746a;font-family:var(--body);font-size:11.5px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tcar-dot:hover{border-color:var(--brand);color:var(--brand)}
+.tcar-dot.on{background:var(--fc,var(--brand));border-color:var(--fc,var(--brand));color:#fff}
+.tcar-ar{flex:0 0 auto;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid #c9d8d0;background:#fff;color:var(--brand);font-size:16px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tcar-ar:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.tcar-ar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tcar-pause i{display:block;width:8px;height:9px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.tcar-pause[aria-pressed="true"]{color:var(--accent);border-color:#e3d2a8;background:#fff8e8}
+.tcar-pause[aria-pressed="true"] i{width:0;height:0;border:0;border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+@media (prefers-reduced-motion:reduce){.tcar-tr{transition:none}}
+@media (max-width:680px){
+  .tcar-fig,.tcar-fig .ph{min-height:190px}
+  .tcar-sl h2{font-size:26px}
+  .tcar-bar{gap:6px;margin-top:12px}
+  .tcar-dot{width:21px;height:21px;font-size:11px}
+  .tcar-ar{width:24px;height:24px;font-size:15px}
+  .tcar-now{font-size:12.5px}
+}
 .rw{flex:0 0 auto;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;
   background:linear-gradient(180deg,#eef8f1 0%,#f8fcf6 44%,#fffdf5 100%);
   border:2px solid #14452f;border-radius:14px;margin-top:2px;
@@ -983,7 +1016,7 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
