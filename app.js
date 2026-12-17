@@ -1004,17 +1004,19 @@ function route(){
   else if(h==="fit"){html=fitPage();on="fit"}
   else if(h==="ranking"||h.startsWith("ranking-")||h.startsWith("ranking/")){const rid=h.replace(/^ranking[-/]/,"");html=rankingPage(rid||null);on="ranking"}
   else if(h==="search"||h.startsWith("search/")){let q="";try{q=decodeURIComponent(h.slice(7))}catch(_){q=h.slice(7)}html=searchPage(q);on="search"}
+  else if(h==="archive"||h.indexOf("archive/")===0||h.indexOf("date/")===0){html=window.KAFArchive?window.KAFArchive.page(h):`<p class="empty">날짜별 신문을 불러오지 못했습니다.</p>`;on="archive"}
   else if(DOCS[h]){html=doc(h);on=""}
   else html=home();
   view.innerHTML=html;
   podBind(view);
   if(on==="ranking")mountCoupangBanner();
-  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="market"?"📈 도매시세 - KAF뉴스":on==="ranking"?"🔥 실시간 농어민 검색순위 - KAF뉴스":"KAF뉴스");
+  document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="market"?"📈 도매시세 - KAF뉴스":on==="ranking"?"🔥 실시간 농어민 검색순위 - KAF뉴스":on==="archive"?"📅 날짜별 신문 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);
   gnb.innerHTML=`<a href="#home" class="${on==="home"?"on":""}">전체</a>`
     +`<a href="#fit" class="gnb-fit${on==="fit"?" on":""}">⭐ 내 맞춤<span class="fit-badge" data-gnb-fit-badge ${fact?"":"hidden"}>${fcnt}</span></a>`
     +`<a href="#fit" class="gnb-set" data-fit-settings="1">맞춤 설정</a>`
     +`<a href="#ranking" class="gnb-rk${on==="ranking"?" on":""}">🏆 인기순위</a>`
+    +`<a href="#archive" class="gnb-arc${on==="archive"?" on":""}">📅 날짜별 신문</a>`
     +Object.keys(CATS).map(c=>`<a href="#${c}" class="${on===c?"on":""}">${cn(c)}</a>`).join("")
     +Object.keys(EXTRA).map(c=>`<a href="#${c}" class="${on===c?"on":""}${c==="voice"?" hl":""}">${EXTRA[c]}</a>`).join("")
     +`<a href="#fit" class="gnb-bell" data-notify-open="1">🔔 맞춤 알림</a>`
@@ -1037,6 +1039,7 @@ async function boot(){
   try{[A,V]=await Promise.all([fetch("data/articles.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json())])}
   catch(e){view.innerHTML=`<p class="empty">기사를 불러오지 못했습니다. 화면을 새로 고쳐 주십시오.</p>`;return}
   A.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));
+  window.KAFARTS=A;  /* 날짜별 신문(archive.js)이 같은 기사 목록을 쓴다 */
   try{AD=await fetch("data/ads.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){AD=[]}
   try{P=await fetch("data/podcasts.json",{cache:"no-cache"}).then(r=>r.json());if(!Array.isArray(P))P=[]}catch(e){P=[]}
   try{BR=await fetch("data/breaking.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){BR=[]}
