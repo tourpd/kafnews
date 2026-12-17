@@ -147,7 +147,7 @@
     months.sort().reverse();
     var newest = D.dates[0], oldest = D.dates[D.dates.length - 1];
     var total = D.list.length;
-    return '<section>' +
+    return '<div class="cols"><section>' +
       '<h1 class="page-h">📅 날짜별 신문</h1>' +
       '<p class="arc-intro">KAF뉴스가 지금까지 올린 기사 <b>' + total + '건</b>을 <b>날짜·요일(호)</b>로 모았습니다. ' +
       "날짜를 누르면 그날 기사 전체를 일간지 한 장처럼 볼 수 있고, 지난 기사는 아래 검색이나 <a href=\"#search\">🔍 기사 검색</a>에서 낱말·날짜·분야로 찾습니다.</p>" +
@@ -157,7 +157,7 @@
       '<p class="arc-note">전체 <b>' + total + "건</b> · " + longDate(oldest) + " ~ " + longDate(newest) +
       " (" + D.dates.length + "일) · 지난 기사는 모두 지워지지 않고 <code>data/articles.json</code>과 기사별 고정 주소(<code>/a/ID.html</code>)에 쌓입니다.</p>" +
       '<div class="arc-pdf"><a href="paper/latest-all.pdf">오늘 지면 PDF(종합판)</a><a href="paper/latest-farm.pdf">농업판</a><a href="paper/latest-livestock.pdf">축산판</a><a href="paper/latest-fishery.pdf">수산판</a></div>' +
-      "</section>" + side();
+      "</section>" + side() + "</div>";
   }
 
   /* ── 요일별 ──────────────────────────────────────────────── */
@@ -177,9 +177,9 @@
           return '<a class="arc-chip" href="#date/' + d + '">' + shortDate(d) + "<b>" + count(d) + "</b></a>";
         }).join("") + "</div></section>";
     }).join("");
-    return "<section><h1 class=\"page-h\">📅 요일별 지난 기사</h1>" +
+    return "<div class=\"cols\"><section><h1 class=\"page-h\">📅 요일별 지난 기사</h1>" +
       '<p class="arc-intro">같은 요일에 올라온 호들을 모았습니다. 요일을 정해 두고 그날 나온 뉴스를 몰아 보거나, ' +
-      "날짜를 눌러 그날 호 전체를 봅니다.</p>" + tabs("weekday") + findBox() + html + "</section>" + side();
+      "날짜를 눌러 그날 호 전체를 봅니다.</p>" + tabs("weekday") + findBox() + html + "</section>" + side() + "</div>";
   }
 
   /* ── 전체 기사(날짜별 전체 목록) ─────────────────────────── */
@@ -197,9 +197,9 @@
     var more = ALL.n < D.dates.length
       ? '<div class="arc-more"><button class="btn solid" data-arc-more>이전 기사 더 보기 (+12일)</button>' +
         "<span>" + D.dates.length + "일 가운데 " + ALL.n + "일 보는 중</span></div>" : "";
-    return '<section><h1 class="page-h">📅 전체 기사</h1>' +
+    return '<div class="cols"><section><h1 class="page-h">📅 전체 기사</h1>' +
       '<p class="arc-intro">최신 호부터 날짜별로 이어 붙였습니다. ' + D.list.length + '건 · ' + D.dates.length + "일.</p>" +
-      tabs("all") + findBox() + html + more + "</section>" + side();
+      tabs("all") + findBox() + html + more + "</section>" + side() + "</div>";
   }
 
   /* ── 그날의 호 ───────────────────────────────────────────── */
@@ -207,9 +207,9 @@
     var D = data();
     var list = D.map[d];
     if (!list || !list.length) {
-      return '<section><h1 class="page-h">' + longDate(d) + "</h1>" +
+      return '<div class="cols"><section><h1 class="page-h">' + longDate(d) + "</h1>" +
         '<p class="empty">이 날은 발행한 기사가 없습니다.<br>' +
-        '<a class="btn" href="#archive">날짜별 신문에서 다른 날 고르기</a></p></section>' + side();
+        '<a class="btn" href="#archive">날짜별 신문에서 다른 날 고르기</a></p></section>' + side() + "</div>";
     }
     var i = D.dates.indexOf(d);
     var newer = i > 0 ? D.dates[i - 1] : null;       // 최신이 앞 → i-1 이 다음 날
@@ -233,14 +233,14 @@
       '<p class="arc-sub">' + esc(lead.lead) + "</p>" + (body ? '<div class="arc-body">' + body + "</div>" : "") +
       '<a class="arc-more2" href="#a-' + lead.id + '">기사 전문 보기 ›</a></article>';
 
-    return '<section><p class="arc-crumb"><a href="#archive">📅 날짜별 신문</a> › ' + longDate(d) + "호</p>" +
+    return '<div class="cols"><section><p class="arc-crumb"><a href="#archive">📅 날짜별 신문</a> › ' + longDate(d) + "호</p>" +
       '<header class="arc-ed"><p class="arc-kicker">KAF뉴스 지난 호</p>' +
       '<h1>' + longDate(d) + "</h1>" +
       '<p class="arc-sum">이 날 발행한 기사 <b>' + list.length + "건</b></p>" +
       '<div class="arc-cats">' + catsHtml + "</div></header>" + nav + leadHtml +
       (rest.length ? '<div class="arc-h">같은 날 다른 기사</div><div class="list">' +
         rest.map(function (a) { return item(a, null, { bare: true }); }).join("") + "</div>" : "") +
-      nav + '<p class="arc-note">이 날 기사는 모두 고정 주소로 남아 있습니다. 낱말로 더 찾으려면 <a href="#search">🔍 기사 검색</a>에서 날짜·분야를 함께 고르십시오.</p></section>' + side();
+      nav + '<p class="arc-note">이 날 기사는 모두 고정 주소로 남아 있습니다. 낱말로 더 찾으려면 <a href="#search">🔍 기사 검색</a>에서 날짜·분야를 함께 고르십시오.</p></section>' + side() + "</div>";
   }
 
   /* ── 검색(#search)에 날짜·분야 필터 덧붙이기 ─────────────── */
