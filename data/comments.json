@@ -1,6 +1,66 @@
 [
  {
   "date": "2026-12-17",
+  "field": "fishery",
+  "video": {
+   "id": "l_wPUpZMhtk",
+   "title": "Biofloc fish farming is Bihar's new startup craze. It's pondless, profitable & risky",
+   "channel": "ThePrint",
+   "comments": 51,
+   "views": 184073
+  },
+  "summary": "인도 매체 ThePrint가 12월 10일 공개한 비하르주 바이오플락 양식 현장 보고. 물고기 배설물 암모니아를 미생물이 먹고 그 미생물을 다시 물고기가 먹는 무환수 고밀도 양식으로, 공무원 시험에 낙방한 형제가 탱크 6동으로 연 1,000만 루피를 번다고 주장했다. 조회 18만 4,073회·댓글 51개. 댓글은 '진짜 저널리즘'이라는 호평과 함께 보조금·세금·전기·판로에 대한 냉정한 지적이 섞였다.",
+  "issues": [
+   "정부 보조금이 현장에 닿지 않고, 세금과 투자비 부담이 크다는 지적",
+   "물고기 배설물이 섞인 물을 작물에 '꿈의 비료'로 쓰자는 활용 제안",
+   "가뭄 지역(마하라슈트라) 농민에게도 가능한가라는 적용 질문",
+   "작은 탱크로도 가능하다는 격려와, 소형 고밀도 탱크의 산소 부족·폐사 우려",
+   "어류 공급망과 깨끗한 시장 접근성부터 개선해야 한다는 요구",
+   "공무원 시험 대신 창업한 형제를 '옳은 결정'으로 평가한 응원과 취재 방식 호평"
+  ],
+  "top": [
+   {
+    "text": "SSC 준비생들은 아직도 파트나에서 '달밥초카'를 먹고 있을 거예요. 정말 옳은 결정을 하셨네요, 형님. (원문 'Ssc wale abhi tak patna me daal bhat chokha kha rhe honge. Ekdm shi decision liye ho bhai')",
+    "likes": 28
+   },
+   {
+    "text": "이게 진짜 저널리즘이다. ('This is real journalism.')",
+    "likes": 26
+   },
+   {
+    "text": "말할 것도 없지요. 물고기 배설물이 섞인 물은 작물에 꿈의 비료가 될 겁니다. ('Not to mention the fish waste water will be a dream fertilizer for crops')",
+    "likes": 5
+   },
+   {
+    "text": "투자비가 아주 비싼데 정부 보조금도 없고, 소득에는 세금까지 냅니다. ('It's a very expensive investment and no government subsidies and you pay tax on income.')",
+    "likes": 5
+   },
+   {
+    "text": "정말 좋네요. 마하라슈트라주처럼 가뭄이 잦은 지역 농민에게도 이런 양식이 도움이 될까요? ('Can such farming help farmers living in Drought-prone regions in Maharashtra?')",
+    "likes": 4
+   },
+   {
+    "text": "판가스(메기)를 정말 좋아합니다. 제가 가장 좋아하는 생선 중 하나예요. ('I love pangus machli, seriously it's one of my favourite ones')",
+    "likes": 4
+   },
+   {
+    "text": "저분은 큰 규모로 하고 있지만, 작은 탱크로도 할 수 있습니다. ('he is doing it on a large scale, one can also do it in small tanks')",
+    "likes": 1
+   },
+   {
+    "text": "어류 공급망도 함께 개선돼야 합니다. 깨끗하고 접근하기 쉬운 생선 시장이 꼭 필요합니다. ('Fish supply chain should also needs to be worked upon. Clean and accessible fish market is really necessary to increase sales.')",
+    "likes": 0
+   },
+   {
+    "text": "제안을 드릴 그 농가에 어떻게 연락할 수 있나요? 연락처를 공유해 주실 수 있나요? ('how to reach the farmer for suggestions. Can u share details?')",
+    "likes": 0
+   }
+  ],
+  "meaning": "댓글은 기술과 취재에는 호평하면서도, 보조금·세금·전기·판로가 해결되지 않으면 개인 창업자가 버티기 어렵다고 본다. 물고기 배설수를 작물 비료로 쓰는 순환 활용과 가뭄 지역 적용 가능성이 다음 질문으로 떠올랐고, 소형 탱크 고밀도 양식의 위험은 현장 공무원의 우려와 맞물린다.",
+  "kaf": "https://kafnews.co.kr/a/20261217-06.html"
+ },
+ {
+  "date": "2026-12-17",
   "field": "farm",
   "video": {
    "id": "cgoWGmQ7tUQ",
