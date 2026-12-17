@@ -86,11 +86,15 @@ def prod_html(a, pr):
 
 
 def body_html(a):
-    """본문: 글 문단은 <p>, {"img":..., "cap":...} 항목은 본문 그림 <figure>로 그린다."""
+    """본문: 글 문단은 <p>, {"img":..., "cap":...} 항목은 본문 그림 <figure>로 그린다.
+    문단 안의 http(s) 주소는 링크로 만든다(자사몰·출처 주소)."""
     out = []
     for p in a.get("body", []):
         if isinstance(p, str):
-            out.append("<p>%s</p>" % e(p))
+            t = e(p)
+            t = re.sub(r'(https?://[^\s<>"]+)',
+                       r'<a href="\1" target="_blank" rel="noopener">\1</a>', t)
+            out.append("<p>%s</p>" % t)
         elif isinstance(p, dict) and p.get("img"):
             out.append("<figure class=\"bfig\"><img src=\"%s\" alt=\"%s\" loading=\"lazy\">%s</figure>"
                        % (e(p["img"]), e(p.get("alt") or p.get("cap") or ""),
