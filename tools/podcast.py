@@ -100,6 +100,8 @@ def build():
         body += "<p>진행 %s · 한국농수산TV KAF뉴스</p>" % " · ".join(esc(h) for h in hosts)
         # itunes:episode 는 값이 있을 때만 (빈 태그는 Apple 검증 오류)
         ep_tag = ("<itunes:episode>%s</itunes:episode>" % esc(e["episode"])) if e.get("episode") not in (None, "") else ""
+        # 회차별 주제 썸네일(정사각 1400x1400 → img/podcast/) — 애플·스포티파이가 회차 그림으로 쓴다
+        img_tag = ('<itunes:image href="%s/img/podcast/%s"/>' % (SITE, esc(e["image"]))) if e.get("image") else ""
         items.append(
             "<item>"
             "<title>%s</title>"
@@ -111,13 +113,14 @@ def build():
             '<enclosure url="%s" length="%d" type="audio/mpeg"/>'
             "<itunes:duration>%s</itunes:duration>"
             "%s"
+            "%s"
             "<itunes:explicit>false</itunes:explicit>"
             "<itunes:summary><![CDATA[%s]]></itunes:summary>"
             "</item>\n"
             % (esc(e.get("title", "")), esc(e.get("title", "")), body, SITE,
                esc(guid), format_datetime(pub),
                esc(url), p.stat().st_size, mmss(e.get("seconds")),
-               ep_tag, esc(e.get("summary", ""))))
+               img_tag, ep_tag, esc(e.get("summary", ""))))
     now = datetime.datetime.now(KST)
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -177,6 +180,8 @@ def add(a):
         e["items"] = items
     if a.kind:
         e["kind"] = a.kind
+    if a.image:
+        e["image"] = a.image
     if a.script_file:
         e["script"] = [l.rstrip() for l in pathlib.Path(a.script_file).read_text(encoding="utf-8").splitlines()]
     if e.get("title") and e.get("id") not in [x.get("id") for x in eps]:
@@ -205,6 +210,7 @@ def main():
     p.add_argument("--duration", help="07:32")
     p.add_argument("--hosts", default="한지원,김도현")
     p.add_argument("--items", help='제목|/a/20261216-54.html;제목2|/a/...')
+    p.add_argument("--image", help="회차 주제 썸네일 파일명(img/podcast/ 아래, 1400x1400 정사각) 예: ep_20261217_mureung.jpg")
     a = ap.parse_args()
     if a.cmd == "add":
         add(a)
