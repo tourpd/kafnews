@@ -168,9 +168,10 @@ function podBind(root){
 function podHome(){
   const e=podLatest(); if(!e) return "";
   const items=(e.items||[]).slice(0,6);
+  const art=e.image?("img/"+e.image):"img/podcast_cover_600.jpg";
   return `<section class="pod" aria-label="KAF 농수산 라디오·팟캐스트">
     <div class="pod-grid">
-      <div class="pod-art"><img src="img/podcast_cover_600.jpg" alt="KAF 농수산 라디오 커버" width="132" height="132" loading="lazy"><span class="pod-onair"><i></i>ON AIR</span></div>
+      <div class="pod-art"><img src="${esc(art)}" alt="${esc(podTitle(e))}" width="132" height="132" loading="lazy"><span class="pod-onair"><i></i>ON AIR</span></div>
       <div class="pod-main">
         <div class="pod-h"><span class="pod-tag">🎙️ KAF 농수산 라디오 · 팟캐스트</span><a href="#podcast">지난 회차 ›</a></div>
         <h2 class="pod-t">${podKind(e)}<span>${esc(podTitle(e))}</span></h2>
