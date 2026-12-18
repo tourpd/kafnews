@@ -217,18 +217,41 @@ const rwon=n=>n==null?"":Number(n).toLocaleString("ko-KR")+"원";
 const nsLink=n=>"https://search.shopping.naver.com/search/all?query="+encodeURIComponent(n);
 const cpLink=n=>"https://www.coupang.com/np/search?q="+encodeURIComponent(n);
 const rkw=it=>it.keyword||it.name||"";
+const rlabel=it=>it.label||it.keyword||it.name||"";
 const rfield=it=>it.field||"";
 const rdrank=it=>it.datalabRank==null?null:`${it.field?it.field+" ":""}${it.datalabRank}위`;
-/* 항목별 수익 링크 버튼 — 자사몰(있을 때) · 쿠팡(제휴 있으면 '제휴') · 최저가(네이버 쇼핑) */
-const rlinks=it=>{
+/* 항목별 수익 링크 버튼 — 자사몰(대표 1개 + 추가 상품) · 쿠팡(제휴 있으면 '제휴') · 최저가(네이버 쇼핑) */
+const rOwns=it=>{
   const L=it.links||{},out=[];
-  if(L.own)out.push({k:"own",label:"자사몰",href:L.own,rel:"noopener"});
+  if(Array.isArray(L.owns))L.owns.forEach(o=>{if(o&&o.href)out.push(o)});
+  if(!out.length&&L.own)out.push({href:L.own});
+  return out;
+};
+const rlinks=it=>{
+  const L=it.links||{},out=[],owns=rOwns(it);
+  owns.forEach((o,i)=>{
+    const nm=(o.short||o.name||"").trim();
+    out.push({k:i===0?"own":"own more",label:nm?("자사몰 · "+nm):"자사몰",href:o.href,rel:"noopener",
+      title:((o.name||"").trim()+(o.price?" · "+rwon(o.price):""))||undefined});
+  });
   if(L.coupang)out.push({k:"coupang",label:"쿠팡 제휴",href:L.coupang,rel:"noopener sponsored"});
   else out.push({k:"coupang",label:"쿠팡",href:cpLink(rkw(it)),rel:"noopener"});
   out.push({k:"naver",label:"최저가",href:L.naver||nsLink(rkw(it)),rel:"noopener"});
   return out;
 };
-const rlBtns=(it,cls)=>rlinks(it).map(l=>`<a class="rlb ${cls||""} ${l.k}" href="${esc(l.href)}" target="_blank" rel="${l.rel}">${l.label}</a>`).join("");
+const rlBtns=(it,cls)=>{
+  let ls=rlinks(it);
+  if(cls==="sm"){ /* 사이드바·검색결과: 자사몰은 대표 상품 버튼 하나만 간단히 */
+    const own=ls.find(l=>l.k==="own"),rest=ls.filter(l=>l.k!=="own"&&l.k!=="own more");
+    ls=own?[{...own,label:"자사몰"},...rest]:rest;
+  }
+  return ls.map(l=>`<a class="rlb ${cls||""} ${l.k}" href="${esc(l.href)}" target="_blank" rel="${l.rel}"${l.title?` title="${esc(l.title)}"`:''}>${esc(l.label)}</a>`).join("");
+};
+/* 순위 행 아래에 자사몰 상품명·가격을 칩으로 보여 준다 */
+const rmall=it=>{
+  const os=rOwns(it);if(!os.length)return "";
+  return `<div class="rk-mall"><span class="rk-mall-h">자사몰</span>${os.map(o=>`<a href="${esc(o.href)}" target="_blank" rel="noopener">${esc(o.short||o.name||"상품")}${o.price?` <b>${rwon(o.price)}</b>`:""}</a>`).join("")}</div>`;
+};
 const rbadge=it=>it.prev==null||(RG&&RG.basisChanged)?""
   :it.prev>it.rank?`<span class="rbd up">▲${it.prev-it.rank}</span>`
   :it.prev<it.rank?`<span class="rbd down">▼${it.rank-it.prev}</span>`:`<span class="rbd same">–</span>`;
@@ -243,7 +266,7 @@ function rIndex(){
   if(rIndex.cache&&rIndex.cache.length===rcats().length)return rIndex.cache;
   const out=[];
   rcats().forEach(c=>(c.items||[]).forEach(it=>out.push({c,it,rel:false,
-    text:[rkw(it),c.name,c.field||"",(it.tags||[]).join(" "),it.note||""].join(" ").toLowerCase()})));
+    text:[rlabel(it),rkw(it),c.name,c.field||"",(it.tags||[]).join(" "),it.note||"",rOwns(it).map(o=>[o.name,o.short].join(" ")).join(" ")].join(" ").toLowerCase()})));
   /* 순위 밖 상시 품목(related)도 찾을 수 있게 — 순위는 매기지 않고 '순위 밖'으로 표시한다 */
   rcats().forEach(c=>(c.related||[]).forEach(k=>{
     const it={keyword:k,links:{}};
@@ -260,13 +283,13 @@ function rFind(q){
 }
 const rEmptySearch=q=>`<div class="rs-none"><b>‘${esc(q)}’</b> 는 이번 달 데이터랩 순위 안에 없습니다. 아래에서 바로 찾아보세요.
   <div class="rs-go"><a href="${esc(nsLink(q))}" target="_blank" rel="noopener">네이버 최저가</a><a href="${esc(cpLink(q))}" target="_blank" rel="noopener">쿠팡</a><a href="https://kaftv24.cafe24.com/product/search.html?banner_action=&keyword=${encodeURIComponent(q)}" target="_blank" rel="noopener">자사몰</a></div></div>`;
-const rFound=(q,rows,cls)=>rows.length?`<ol class="rw-list ${cls||""}">${rows.map((r,i)=>`<li><a class="rw-row" href="${esc(rlinks(r.it)[rlinks(r.it).length-1].href)}" target="_blank" rel="noopener"><b class="rw-n">${r.rel?"·":i+1}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rkw(r.it))}</span></span><span class="rw-nb">${esc(r.c.name)} · ${esc(r.rel?"순위 밖 상시 품목":rdrank(r.it)||"")}</span></span><span class="rw-bt">${rlBtns(r.it,"sm")}</span></a></li>`).join("")}</ol>`:rEmptySearch(q);
+const rFound=(q,rows,cls)=>rows.length?`<ol class="rw-list ${cls||""}">${rows.map((r,i)=>`<li><a class="rw-row" href="${esc(rlinks(r.it)[rlinks(r.it).length-1].href)}" target="_blank" rel="noopener"><b class="rw-n">${r.rel?"·":i+1}</b><span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rlabel(r.it))}</span></span><span class="rw-nb">${esc(r.c.name)} · ${esc(r.rel?"순위 밖 상시 품목":rdrank(r.it)||"")}</span></span><span class="rw-bt">${rlBtns(r.it,"sm")}</span></a></li>`).join("")}</ol>`:rEmptySearch(q);
 
 /* ── 홈 우측 사이드바 위젯: 옛 실검처럼 콤팩트하게 1~10위 ── */
 function rwList(c,n){
   return `<ol class="rw-list">${(c.items||[]).slice(0,n||10).map(it=>`<li>
     <div class="rw-row"><b class="rw-n">${it.rank}</b>
-      <span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rkw(it))}</span>${rbadge(it)}</span>
+      <span class="rw-b"><span class="rw-tl"><span class="rw-t">${esc(rlabel(it))}</span>${rbadge(it)}</span>
       <span class="rw-nb">${esc(rdrank(it)||(it.tags||[]).join(" · ")||(it.note||"").slice(0,36))}</span></span>
       <span class="rw-bt">${rlBtns(it,"sm")}</span>
     </div></li>`).join("")}</ol>`;
@@ -341,13 +364,25 @@ function rankMachinery(m){
   </section>`;
 }
 
+/* ── 🪴 베란다·텃밭 소포장 가든파머 (data/ranking.json · gardenFarmer) ── */
+function rankGarden(){
+  const g=RG&&RG.gardenFarmer;if(!g||!Array.isArray(g.items)||!g.items.length)return "";
+  return `<section class="rgarden" id="rk-garden" aria-labelledby="rg-t">
+    <div class="rg-h"><h2 id="rg-t">${esc(g.title||"🪴 베란다·텃밭 소포장 가든파머")}</h2>${g.categoryUrl?`<a class="rg-all" href="${esc(g.categoryUrl)}" target="_blank" rel="noopener">${esc(g.categoryLabel||"가든파머 전체 보기")}</a>`:""}</div>
+    <p class="rg-lead">${esc(g.lead||"")}</p>
+    <div class="rg-grid">${g.items.map(o=>`<a class="rg-c" href="${esc(o.url)}" target="_blank" rel="noopener sponsored">${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy" onerror="this.style.display='none'">`:""}<span class="rg-b"><span class="rg-n">${o.tag?`<span class="rg-tag">${esc(o.tag)}</span>`:""}${esc(o.name)}</span><span class="rg-cp">${esc(o.copy||"")}</span><span class="rg-p">${rwon(o.price)}</span></span></a>`).join("")}</div>
+    <p class="rg-note">자사몰 ${esc(g.checkedAt||"")} 확인 가격 · 배송비 별도 · 표시가는 변동될 수 있습니다.</p>
+  </section>`;
+}
+
 function rkList(c){
   const list=(c.items||[]).slice().sort((x,y)=>x.rank-y.rank);
   return `<div class="rk-head"><h2>${c.emoji} ${esc(c.name)} TOP ${list.length}</h2><span class="meta">데이터랩 ${esc(c.field||"")}</span></div>
   <ol class="rk">${list.map(it=>`<li>
     <b class="rk-n">${it.rank}</b>
-    <div class="rk-b"><div class="rk-name"><span class="t">${esc(rkw(it))}</span> ${rbadge(it)} ${rdrank(it)?`<span class="rk-dr">${esc(rdrank(it))}</span>`:""}</div>
+    <div class="rk-b"><div class="rk-name"><span class="t">${esc(rlabel(it))}</span> ${rbadge(it)} ${rdrank(it)?`<span class="rk-dr">${esc(rdrank(it))}</span>`:""}${it.label&&it.keyword?`<span class="rk-kw">네이버 검색어 ${esc(it.keyword)}</span>`:""}</div>
       <div class="rk-meta">${rmeta(it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+      ${rmall(it)}
       ${it.note?`<p class="rk-note">${esc(it.note)}</p>`:""}</div>
     <div class="rk-buy">${rlBtns(it)}</div></li>`).join("")}</ol>`;
 }
@@ -359,9 +394,10 @@ function rkRender(id){
   const box=document.getElementById("rk-res");if(!box)return;
   box.innerHTML=rkList(c);
   document.querySelectorAll(".rk-tab").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#ranking-"+c.id));
-  const mg=document.getElementById("rk-mach"),pg=document.getElementById("rk-guide");
+  const mg=document.getElementById("rk-mach"),pg=document.getElementById("rk-guide"),gw=document.getElementById("rk-garden-wrap");
   if(mg)mg.innerHTML=c.id==="machine"?rankMachinery(RG.machinery):"";
   if(pg)pg.innerHTML=c.id==="protect"?rankGuide(RG.pesticideGuide):"";
+  if(gw)gw.innerHTML=c.id==="fertilizer"?rankGarden():"";
 }
 document.addEventListener("input",e=>{
   if(e.target.id!=="rk-q")return;
@@ -369,7 +405,7 @@ document.addEventListener("input",e=>{
   if(!q){rkRender(rwCat);return}
   const rows=rFind(q);
   box.innerHTML=`<div class="rk-head"><h2>🔍 ‘${esc(q)}’ 검색 결과 ${rows.length}건</h2><span class="meta">데이터랩 순위에서 찾기</span></div>`+
-    (rows.length?`<ol class="rk">${rows.map((r,i)=>`<li><b class="rk-n">${r.rel?"·":i+1}</b><div class="rk-b"><div class="rk-name"><span class="t">${esc(rkw(r.it))}</span> <span class="rk-dr">${esc(r.c.name)}</span>${r.rel?`<span class="rk-dr">순위 밖 상시 품목</span>`:(rdrank(r.it)?`<span class="rk-dr">${esc(rdrank(r.it))}</span>`:"")}</div><div class="rk-meta">${rmeta(r.it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${r.it.note?`<p class="rk-note">${esc(r.it.note)}</p>`:""}</div><div class="rk-buy">${rlBtns(r.it)}</div></li>`).join("")}</ol>`
+    (rows.length?`<ol class="rk">${rows.map((r,i)=>`<li><b class="rk-n">${r.rel?"·":i+1}</b><div class="rk-b"><div class="rk-name"><span class="t">${esc(rlabel(r.it))}</span> <span class="rk-dr">${esc(r.c.name)}</span>${r.rel?`<span class="rk-dr">순위 밖 상시 품목</span>`:(rdrank(r.it)?`<span class="rk-dr">${esc(rdrank(r.it))}</span>`:"")}</div><div class="rk-meta">${rmeta(r.it).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${rmall(r.it)}${r.it.note?`<p class="rk-note">${esc(r.it.note)}</p>`:""}</div><div class="rk-buy">${rlBtns(r.it)}</div></li>`).join("")}</ol>`
     :rEmptySearch(q));
 });
 document.addEventListener("click",e=>{
@@ -389,10 +425,11 @@ function rankingPage(id){
     <div class="rk-tabs">${rcats().map(k=>`<a href="#ranking-${k.id}" class="rk-tab${k.id===c.id?" on":""}">${k.emoji} ${esc(k.name)}</a>`).join("")}</div>
     ${rkSearchBox()}
     <div id="rk-res">${rkList(c)}</div>
+    <div id="rk-garden-wrap">${c.id==="fertilizer"?rankGarden():""}</div>
     ${(c.related||[]).length?`<p class="rk-rel"><b>농가가 함께 찾는 말</b> <span class="rk-reln">데이터랩 1개월 순위 밖 · 순위 아님</span> ${c.related.map(k=>`<button type="button" class="rk-relc" data-rkfill="${esc(k)}">${esc(k)}</button>`).join("")}</p>`:""}
     <div id="rk-mach">${c.id==="machine"?rankMachinery(RG.machinery):""}</div>
     <div id="rk-guide">${c.id==="protect"?rankGuide(RG.pesticideGuide):""}</div>
-    <p class="rk-note2"><b>근거</b> ${esc(RG.method||"")}<br><b>추림 규칙</b> ${esc(RG.filterRule||"")}<br><b>출처</b> 네이버 데이터랩 쇼핑인사이트(분야별 인기검색어)·검색어트렌드 · 수집 ${esc(RG.collectedAt||"")}</p>
+    <p class="rk-note2"><b>근거</b> ${esc(RG.method||"")}<br><b>추림 규칙</b> ${esc(RG.filterRule||"")}<br><b>출처</b> 네이버 데이터랩 쇼핑인사이트(분야별 인기검색어)·검색어트렌드 · 수집 ${esc(RG.collectedAt||"")}${RG.mallCheckedAt?`<br><b>자사몰 상품·가격 확인</b> ${esc(RG.mallCheckedAt)} — ${esc(RG.mallNote||"")}`:""}</p>
     ${rankPickHtml()}
     <div class="rk-ad" id="coupang-carousel"></div>
     <p class="rk-disc"><b>대가성 고지</b> ${esc(RG.disclosure||"")}</p>
@@ -458,10 +495,11 @@ function mountCoupangBanner(){
   const box=document.getElementById("coupang-carousel");
   if(!box||box.dataset.mounted)return;
   box.dataset.mounted="1";
+  const w=Math.max(300,Math.min(680,Math.round(box.clientWidth||680)));
   const s=document.createElement("script");
   s.src="https://ads-partners.coupang.com/g.js";
   s.async=true;
-  s.onload=()=>{try{new window.PartnersCoupang.G({id:1065986,template:"carousel",trackingCode:"AF5886979",width:"680",height:"140",tsource:""})}catch(_){}};
+  s.onload=()=>{try{new window.PartnersCoupang.G({id:1065986,template:"carousel",trackingCode:"AF5886979",width:String(w),height:"140",tsource:""})}catch(_){}};
   document.body.appendChild(s);
 }
 

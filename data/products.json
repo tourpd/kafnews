@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-17",
- "checkedAt": "2026-12-17 01:40 KST",
+ "updated": "2026-12-18",
+ "checkedAt": "2026-12-18 17:10 KST",
  "disclosure": "이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.",
- "note": "가격은 확인 시점 자사몰·쿠팡 표시가입니다. 기사 주제와 맞는 상품만 띄우고, 맞는 것이 없으면 표시하지 않습니다.",
+ "note": "가격은 확인 시점 자사몰·쿠팡 표시가입니다. 기사 주제와 맞는 상품만 띄우고, 맞는 것이 없으면 표시하지 않습니다. 2026-12-18 가든파머 소포장(베란다·텃밭)과 S코트(에스코트)·켈팍 500ml·씨에스타 500ml·퍼스비컬·메소나를 추가했습니다.",
  "products": [
   {
    "id": "mega-cal-2kg",
@@ -244,6 +244,452 @@
     "결로",
     "비닐"
    ]
+  },
+  {
+   "id": "escort-20kg",
+   "brand": "도프 DOF",
+   "name": "에스코트 20kg (6개월 완효성)",
+   "copy": "1회 시비로 5~6개월 지속. 고추·과수·노지·시설 밑거름",
+   "price": "93,500원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202602/66ae3065676c1f0504faec88e34e1fad.png",
+   "url": "https://kaftv24.cafe24.com/product/에스코트-20kg-6개월-완효성-비료/132/category/1/display/2/",
+   "where": "자사몰",
+   "kw": [
+    "오스모코트",
+    "완효성",
+    "6개월",
+    "밑거름",
+    "고추",
+    "과수",
+    "노지",
+    "시설",
+    "두둑"
+   ]
+  },
+  {
+   "id": "cstar-500",
+   "brand": "씨에스타",
+   "name": "씨에스타 500ml (해조추출물 50%)",
+   "copy": "해조추출물 50% 이상. 소용량 스트레스 회복",
+   "price": "33,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202603/69c2e6c27df682845d34691f49c8f037.png",
+   "url": "https://kaftv24.cafe24.com/product/씨에스타-500ml-해조추출물-50-고함량-국내-추출기술/144/category/66/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "해조",
+    "해조추출물",
+    "스트레스",
+    "회복",
+    "저온",
+    "한파"
+   ]
+  },
+  {
+   "id": "kelpak-500",
+   "brand": "켈팍",
+   "name": "켈팍 500ml (뿌리발근·활착)",
+   "copy": "남아공 해조 추출물. 모종 활착·발근 촉진",
+   "price": "28,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202402/e355507716a055fc180475f3706f1083.png",
+   "url": "https://kaftv24.cafe24.com/product/모종-활착·뿌리발근-촉진용-해조추출물-켈팍-500ml-정식-직후/85/category/64/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "켈팍",
+    "발근",
+    "활착",
+    "모종",
+    "정식",
+    "이식",
+    "삽목"
+   ]
+  },
+  {
+   "id": "pusbicool",
+   "brand": "퍼스비컬",
+   "name": "퍼스비컬 (고농축 미생물제)",
+   "copy": "스페인 직수입 미생물제. 토양 선충·연작 장해·토양 활성",
+   "price": "25,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202304/a74f2341230579772af254fa3cbf6609.png",
+   "url": "https://kaftv24.cafe24.com/product/퍼스비컬/17/category/1/display/4/",
+   "where": "자사몰",
+   "kw": [
+    "토양활성제",
+    "미생물",
+    "토양",
+    "선충",
+    "연작",
+    "장해",
+    "토양개량"
+   ]
+  },
+  {
+   "id": "mesona",
+   "brand": "메소나",
+   "name": "메소나 (균제)",
+   "copy": "고온·저온 스트레스 수세 회복·면역력 증진",
+   "price": "26,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202305/68c402470e77f8a1bd57143a776a1693.png",
+   "url": "https://kaftv24.cafe24.com/product/메소나/20/category/81/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "토양활성제",
+    "미생물",
+    "균제",
+    "면역",
+    "수세",
+    "스트레스"
+   ]
+  },
+  {
+   "id": "landcon-js",
+   "brand": "랜드콘JS",
+   "name": "랜드콘JS 2L (뿌리 발근·비대촉진)",
+   "copy": "뿌리 발근제·비대촉진제. 구근·관주 액비",
+   "price": "26,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202304/1f3a85305e3b0949020fd9c6993e49ac.png",
+   "url": "https://kaftv24.cafe24.com/product/랜드콘js/22/category/1/display/4/",
+   "where": "자사몰",
+   "kw": [
+    "발근",
+    "뿌리",
+    "비대",
+    "구근",
+    "관주",
+    "마늘",
+    "양파",
+    "감자"
+   ]
+  },
+  {
+   "id": "lumento-500",
+   "brand": "루멘토",
+   "name": "루멘토 500ml (뿌리발근)",
+   "copy": "미세근 발근촉진. 질소·아미노산·마그네슘·붕소",
+   "price": "12,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202306/df1bcc48af62efba8d1c12bfa8919154.png",
+   "url": "https://kaftv24.cafe24.com/product/루멘토-500ml-뿌리발근-미세근-발근촉진-뿌리활착-질소-아미노산-마그네슘-붕소-영양제/50/category/64/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "발근",
+    "뿌리",
+    "미세근",
+    "아미노산",
+    "활착"
+   ]
+  },
+  {
+   "id": "yukmyo-1kg",
+   "brand": "육묘짱",
+   "name": "육묘짱 1kg (육묘 관주비료)",
+   "copy": "20-10-20+MgO+TE. 육묘 초기 생육 균형",
+   "price": "11,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202602/88b4b150f1cbcb35cf8a5de30d858b5f.png",
+   "url": "https://kaftv24.cafe24.com/product/육묘짱-1kg-20-10-20mgote-조성으로-육묘-단계-초기-생육-균형을-빠르게-구축/142/category/66/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "육묘",
+    "모종",
+    "관주",
+    "수경",
+    "하이포넥스",
+    "상토"
+   ]
+  },
+  {
+   "id": "garden-balcony-kit",
+   "brand": "가든파머",
+   "name": "베란다 화분 시작 키트 (3종)",
+   "copy": "알비료+뿌리잘나와+잎커요. 심기·분갈이 한 번에",
+   "price": "15,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/efff1a701b1d0f6314e3767f42bd489a.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-베란다-화분-시작-키트-알비료뿌리잘나와잎커요-화분-비료-세트/175/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "베란다",
+    "화분",
+    "분갈이",
+    "가드닝",
+    "원예"
+   ]
+  },
+  {
+   "id": "garden-weekend-kit",
+   "brand": "가든파머",
+   "name": "주말농장 5~10평 키트 (3종)",
+   "copy": "한방에끝+추비원샷+과커요. 밑거름·웃거름·열매",
+   "price": "16,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/75e567e683ae6f07e5e13fac4a85fb26.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-주말농장-510평-키트-한방에끝추비원샷과커요-텃밭-비료-세트/176/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "주말농장",
+    "텃밭",
+    "밑거름",
+    "웃거름",
+    "10평"
+   ]
+  },
+  {
+   "id": "garden-albi-250",
+   "brand": "가든파머",
+   "name": "알비료 250g (화분 완효성)",
+   "copy": "화분에 20~30알, 120일 이상 완효성 알갱이",
+   "price": "6,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/88aa019eac6d2fdb1d5267ad1382c1d5.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-알비료-250g-화분-완효성-알갱이-비료-베란다-텃밭-분갈이/174/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "알비료",
+    "화분",
+    "완효성",
+    "분갈이",
+    "베란다"
+   ]
+  },
+  {
+   "id": "garden-ppuri",
+   "brand": "가든파머",
+   "name": "뿌리잘나와 100ml",
+   "copy": "잔뿌리 발달·분갈이·몸살 회복",
+   "price": "5,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/ba382cdb945abf2453042d2905f5330c.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-뿌리잘나와-100ml-뿌리-활력-액상-비료-모종-분갈이-몸살/183/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "뿌리",
+    "발근",
+    "분갈이",
+    "몸살",
+    "모종",
+    "베란다"
+   ]
+  },
+  {
+   "id": "garden-ip",
+   "brand": "가든파머",
+   "name": "잎커요 100ml",
+   "copy": "잎에 빠르게 스며드는 엽면 영양제",
+   "price": "5,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/19ab781ab5f1ae59bc3738c7bc56d0e0.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-잎커요-100ml-잎에-주는-액상-비료-상추-쌈채소-엽면시비/184/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "상추",
+    "쌈채소",
+    "잎채소",
+    "엽면시비",
+    "잎",
+    "베란다"
+   ]
+  },
+  {
+   "id": "garden-gwa",
+   "brand": "가든파머",
+   "name": "과커요 100ml",
+   "copy": "열매 크기·품질 향상. 방울토마토·고추·딸기",
+   "price": "5,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/0f41bdfb3f81be553dae7f12258b3a7b.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-과커요-100ml-열매-크기-품질-액상-비료-방울토마토-고추-딸기/185/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "방울토마토",
+    "토마토",
+    "고추",
+    "딸기",
+    "열매",
+    "착과",
+    "베란다"
+   ]
+  },
+  {
+   "id": "garden-cstar-500",
+   "brand": "가든파머",
+   "name": "씨에스타 500ml (해조추출물)",
+   "copy": "해조추출물 50% 이상. 텃밭·화분용 몸살 회복",
+   "price": "7,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/59ca29d7eb10c02fbef540d04f88fbc8.png",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-씨에스타-500ml-해조추출물-액상-비료-텃밭-화분-몸살-회복/189/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "해조",
+    "해조추출물",
+    "몸살",
+    "화분",
+    "베란다",
+    "텃밭"
+   ]
+  },
+  {
+   "id": "garden-ami65-500",
+   "brand": "가든파머",
+   "name": "아미65 500ml (아미노산)",
+   "copy": "총 아미노산 65% 고농도, 텃밭용 소포장",
+   "price": "8,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/0256e5bec8ba47774814f284a21ade50.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-아미65-500ml-고농도-아미노산-액상-비료-텃밭-화분/188/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "아미노산",
+    "영양제",
+    "화분",
+    "베란다",
+    "텃밭"
+   ]
+  },
+  {
+   "id": "garden-noran-cal",
+   "brand": "가든파머",
+   "name": "노란칼슘 1kg (입상 칼슘)",
+   "copy": "빠른 흡수 입상 칼슘 웃거름. 토마토·고추",
+   "price": "8,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/072871cae88334515dbc9e05e5c3b6a1.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-노란칼슘-1kg-입상-칼슘-웃거름-토마토-고추-텃밭/180/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "칼슘",
+    "웃거름",
+    "토마토",
+    "고추",
+    "텃밭"
+   ]
+  },
+  {
+   "id": "garden-flower",
+   "brand": "가든파머",
+   "name": "플라워나라 500ml",
+   "copy": "꽃떨이 예방·수정·착과 스프레이. 토마토·고추·딸기",
+   "price": "8,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/8a61a504583645f47b6621abd3f90af8.png",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-플라워나라-500ml-꽃-개화-착과-영양제-스프레이-토마토-고추-딸기-화분/190/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "꽃",
+    "개화",
+    "착과",
+    "방울토마토",
+    "딸기",
+    "화분"
+   ]
+  },
+  {
+   "id": "garden-hanbang",
+   "brand": "가든파머",
+   "name": "한방에끝 1kg (텃밭 유기질)",
+   "copy": "주말농장·텃밭 유기질 밑거름",
+   "price": "6,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/1cf0c0b00219d1aa6ce1b15d7cd99669.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-한방에끝-1kg-텃밭-유기질-비료-주말농장-밑거름/177/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "유박",
+    "유기질",
+    "텃밭",
+    "주말농장",
+    "밑거름"
+   ]
+  },
+  {
+   "id": "garden-gibi",
+   "brand": "가든파머",
+   "name": "기비원샷 1kg (완효성 밑거름)",
+   "copy": "올코팅 완효성 밑거름. 화분·텃밭",
+   "price": "7,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/604de598d3bc6365bb9cf5cd341b77b3.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-기비원샷-1kg-올코팅-완효성-밑거름-비료-텃밭-화분/178/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "밑거름",
+    "완효성",
+    "텃밭",
+    "화분",
+    "복합비료"
+   ]
+  },
+  {
+   "id": "garden-chubi",
+   "brand": "가든파머",
+   "name": "추비원샷 1kg (수용성 웃거름)",
+   "copy": "100% 수용성, 칼슘·마그네슘 함유 웃거름",
+   "price": "6,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/7bf7080da1756782bfec0e5e42a93274.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-추비원샷-1kg-수용성-웃거름-칼슘-마그네슘-텃밭-비료/179/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "웃거름",
+    "수용성",
+    "복합비료",
+    "칼슘",
+    "마그네슘",
+    "텃밭"
+   ]
+  },
+  {
+   "id": "garden-hwang",
+   "brand": "가든파머",
+   "name": "황코팅요소 1kg (완효성 질소)",
+   "copy": "천천히 녹는 완효성 질소. 잎채소·텃밭",
+   "price": "7,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/d46f01d2bf15ab3db87250f5c4cd5dc7.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-황코팅요소-1kg-완효성-질소-비료-잎채소-텃밭/181/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "질소",
+    "요소",
+    "잎채소",
+    "텃밭",
+    "완효성"
+   ]
+  },
+  {
+   "id": "garden-best",
+   "brand": "가든파머",
+   "name": "베스트유기 1kg (입상 유기질)",
+   "copy": "속효성+완효성 입상 유기질 밑거름",
+   "price": "5,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/c3c66b36e739a7858294e50d2f6f030f.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-베스트유기-1kg-입상-유기질-비료-텃밭-화분-밑거름/182/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "유기질",
+    "유박",
+    "밑거름",
+    "텃밭",
+    "화분"
+   ]
+  },
+  {
+   "id": "garden-champion",
+   "brand": "가든파머",
+   "name": "아미참피언 100ml (종합 활력)",
+   "copy": "아미노산 식물 종합 활력제",
+   "price": "5,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/106e56e726eac51c8ee213357c45285e.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-아미참피언-100ml-아미노산-식물-종합-활력제/186/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "아미노산",
+    "활력",
+    "화분",
+    "베란다",
+    "텃밭"
+   ]
+  },
+  {
+   "id": "garden-carmapung",
+   "brand": "가든파머",
+   "name": "아미칼마붕 100ml (칼슘·마그네슘·붕소)",
+   "copy": "아미노산·칼슘·마그네슘·붕소를 한 번에",
+   "price": "5,000원",
+   "img": "https://kaftv24.cafe24.com/web/product/big/202612/16cda7cec94ca53bd9750284063923d7.jpg",
+   "url": "https://kaftv24.cafe24.com/product/가든파머-아미칼마붕-100ml-아미노산-칼슘-마그네슘-붕소-액상-비료/187/category/90/display/1/",
+   "where": "자사몰",
+   "kw": [
+    "칼슘",
+    "마그네슘",
+    "붕소",
+    "화분",
+    "베란다"
+   ]
   }
  ],
  "rules": [
@@ -366,6 +812,100 @@
    "pick": [
     "hicao-4l",
     "kplus-2kg"
+   ]
+  },
+  {
+   "when": "텃밭·베란다·화분·주말농장",
+   "kw": [
+    "텃밭",
+    "베란다",
+    "화분",
+    "주말농장",
+    "분갈이",
+    "가드닝"
+   ],
+   "pick": [
+    "garden-balcony-kit",
+    "garden-weekend-kit",
+    "garden-albi-250"
+   ]
+  },
+  {
+   "when": "모종 심기·분갈이·활착",
+   "kw": [
+    "모종",
+    "분갈이",
+    "활착",
+    "발근"
+   ],
+   "pick": [
+    "garden-ppuri",
+    "kelpak-1l",
+    "garden-balcony-kit"
+   ]
+  },
+  {
+   "when": "상추·쌈채소·잎채소",
+   "kw": [
+    "상추",
+    "쌈채소",
+    "잎채소",
+    "시금치",
+    "청경채"
+   ],
+   "pick": [
+    "garden-ip",
+    "garden-ami65-500",
+    "garden-chubi"
+   ]
+  },
+  {
+   "when": "방울토마토·열매채소",
+   "kw": [
+    "방울토마토"
+   ],
+   "pick": [
+    "garden-gwa",
+    "garden-flower",
+    "garden-noran-cal"
+   ]
+  },
+  {
+   "when": "완효성·밑거름",
+   "kw": [
+    "완효성",
+    "오스모코트",
+    "밑거름"
+   ],
+   "pick": [
+    "escort-20kg",
+    "garden-gibi",
+    "garden-albi-250"
+   ]
+  },
+  {
+   "when": "해조추출물·저온 회복",
+   "kw": [
+    "해조추출물",
+    "해조 추출물"
+   ],
+   "pick": [
+    "cstar-1l",
+    "cstar-500",
+    "kelpak-1l"
+   ]
+  },
+  {
+   "when": "토양활성제·미생물",
+   "kw": [
+    "토양활성제",
+    "미생물제",
+    "선충",
+    "연작"
+   ],
+   "pick": [
+    "pusbicool",
+    "mesona"
    ]
   }
  ]

@@ -19,8 +19,40 @@ if _MALL.exists():
     _L = _j.loads(_MALL.read_text(encoding="utf-8"))
 
 
+# 2026-12-18 대표 지시로 자사몰에서 실제 확인한 상품(가격·재고 포함 확인)
+_MALL_NEW = {
+    "132": "https://kaftv24.cafe24.com/product/에스코트-20kg-6개월-완효성-비료/132/category/1/display/2/",
+    "144": "https://kaftv24.cafe24.com/product/씨에스타-500ml-해조추출물-50-고함량-국내-추출기술/144/category/66/display/1/",
+    "85": "https://kaftv24.cafe24.com/product/모종-활착·뿌리발근-촉진용-해조추출물-켈팍-500ml-정식-직후/85/category/64/display/1/",
+    "17": "https://kaftv24.cafe24.com/product/퍼스비컬/17/category/1/display/4/",
+    "20": "https://kaftv24.cafe24.com/product/메소나/20/category/81/display/1/",
+    "22": "https://kaftv24.cafe24.com/product/랜드콘js/22/category/1/display/4/",
+    "50": "https://kaftv24.cafe24.com/product/루멘토-500ml-뿌리발근-미세근-발근촉진-뿌리활착-질소-아미노산-마그네슘-붕소-영양제/50/category/64/display/1/",
+    "142": "https://kaftv24.cafe24.com/product/육묘짱-1kg-20-10-20mgote-조성으로-육묘-단계-초기-생육-균형을-빠르게-구축/142/category/66/display/1/",
+    "174": "https://kaftv24.cafe24.com/product/가든파머-알비료-250g-화분-완효성-알갱이-비료-베란다-텃밭-분갈이/174/category/90/display/1/",
+    "175": "https://kaftv24.cafe24.com/product/가든파머-베란다-화분-시작-키트-알비료뿌리잘나와잎커요-화분-비료-세트/175/category/90/display/1/",
+    "176": "https://kaftv24.cafe24.com/product/가든파머-주말농장-510평-키트-한방에끝추비원샷과커요-텃밭-비료-세트/176/category/90/display/1/",
+    "177": "https://kaftv24.cafe24.com/product/가든파머-한방에끝-1kg-텃밭-유기질-비료-주말농장-밑거름/177/category/90/display/1/",
+    "178": "https://kaftv24.cafe24.com/product/가든파머-기비원샷-1kg-올코팅-완효성-밑거름-비료-텃밭-화분/178/category/90/display/1/",
+    "179": "https://kaftv24.cafe24.com/product/가든파머-추비원샷-1kg-수용성-웃거름-칼슘-마그네슘-텃밭-비료/179/category/90/display/1/",
+    "180": "https://kaftv24.cafe24.com/product/가든파머-노란칼슘-1kg-입상-칼슘-웃거름-토마토-고추-텃밭/180/category/90/display/1/",
+    "181": "https://kaftv24.cafe24.com/product/가든파머-황코팅요소-1kg-완효성-질소-비료-잎채소-텃밭/181/category/90/display/1/",
+    "182": "https://kaftv24.cafe24.com/product/가든파머-베스트유기-1kg-입상-유기질-비료-텃밭-화분-밑거름/182/category/90/display/1/",
+    "183": "https://kaftv24.cafe24.com/product/가든파머-뿌리잘나와-100ml-뿌리-활력-액상-비료-모종-분갈이-몸살/183/category/90/display/1/",
+    "184": "https://kaftv24.cafe24.com/product/가든파머-잎커요-100ml-잎에-주는-액상-비료-상추-쌈채소-엽면시비/184/category/90/display/1/",
+    "185": "https://kaftv24.cafe24.com/product/가든파머-과커요-100ml-열매-크기-품질-액상-비료-방울토마토-고추-딸기/185/category/90/display/1/",
+    "186": "https://kaftv24.cafe24.com/product/가든파머-아미참피언-100ml-아미노산-식물-종합-활력제/186/category/90/display/1/",
+    "187": "https://kaftv24.cafe24.com/product/가든파머-아미칼마붕-100ml-아미노산-칼슘-마그네슘-붕소-액상-비료/187/category/90/display/1/",
+    "188": "https://kaftv24.cafe24.com/product/가든파머-아미65-500ml-고농도-아미노산-액상-비료-텃밭-화분/188/category/90/display/1/",
+    "189": "https://kaftv24.cafe24.com/product/가든파머-씨에스타-500ml-해조추출물-액상-비료-텃밭-화분-몸살-회복/189/category/90/display/1/",
+    "190": "https://kaftv24.cafe24.com/product/가든파머-플라워나라-500ml-꽃-개화-착과-영양제-스프레이-토마토-고추-딸기-화분/190/category/90/display/1/",
+}
+
+
 def _own(no):
     """자사몰 상품 링크 — 추적 파라미터(icid)만 떼고 그대로 쓴다."""
+    if str(no) in _MALL_NEW:
+        return _MALL_NEW[str(no)]
     return _L[no].split("?")[0]
 
 
@@ -29,27 +61,50 @@ P = {
     "ami65_1l": OWN % "%EC%95%84%EB%AF%B865-1%EB%A6%AC%ED%84%B0-%EA%B3%A0%EB%86%8D%EB%8F%84-%EC%95%84%EB%AF%B8%EB%85%B8%EC%82%B0-%EB%B6%95%EC%86%8C-%EB%AF%B8%EB%9F%89%EC%9A%94%EC%86%8C-%EB%B3%B5%ED%95%A9%EB%B9%84%EB%A3%8C/128/category/64/display/1/",
     "multifeed25": _own("84"),
     "kelpak": _own("82"),
+    "kelpak500": _own("85"),
     "gwanggaeto": _own("94"),
     "hicao": _own("138"),
     "multicoat": _own("83"),
     "cstar1l": _own("139"),
+    "cstar500": _own("144"),
+    "escort": _own("132"),
+    "pusbicool": _own("17"),
+    "mesona": _own("20"),
+    "landcon": _own("22"),
+    "lumento500": _own("50"),
+    "yukmyo": _own("142"),
     "azmo": _own("27"),
     "myeolgyuni": _own("127"),
     "whitepowder": _own("13"),
     "seeder": _own("12"),
     "transplanter": _own("16"),
+    "g174": _own("174"), "g175": _own("175"), "g176": _own("176"), "g177": _own("177"),
+    "g178": _own("178"), "g179": _own("179"), "g180": _own("180"), "g181": _own("181"),
+    "g182": _own("182"), "g183": _own("183"), "g184": _own("184"), "g185": _own("185"),
+    "g186": _own("186"), "g187": _own("187"), "g188": _own("188"), "g189": _own("189"),
+    "g190": _own("190"),
 }
+
+
+def ow(name, short, price, href):
+    """자사몰 상품 하나 — 이름·짧은 버튼명·가격(원)·링크."""
+    return {"name": name, "short": short, "price": price, "href": href}
 NARION = CP % "jsFu0VBLQO"      # 나리온 21V 전동 전지가위 풀세트
 CAS = CP % "juGPazMHOS"         # 카스 디지털 온습도계 T023
 
 
-def it(rank, kw, dr, field, note, own=None, coupang=None, tags=None, index=None):
+def it(rank, kw, dr, field, note, own=None, coupang=None, tags=None, index=None, owns=None, label=None):
     links = {"naver": NS + kw.replace(" ", "%20")}
+    if owns:
+        links["owns"] = owns
+        own = own or owns[0]["href"]
     if own:
         links["own"] = own
     if coupang:
         links["coupang"] = coupang
     d = {"rank": rank, "keyword": kw, "datalabRank": dr, "field": field, "note": note, "links": links}
+    if label:
+        d["label"] = label
     if tags:
         d["tags"] = tags
     if index is not None:
@@ -64,16 +119,53 @@ TOOL = "원예공구"
 MOW = "예초기"
 
 fertilizer = [
-    it(1, "식물영양제", 1, FERT, "이번 달 이 분야에서 가장 많이 클릭된 말. 텃밭·화분·과수 모두 같은 말로 찾는다.", P["ami65_500"], tags=["아미노산·미량요소"]),
-    it(2, "복합비료", 4, FERT, "NPK를 한 포에 담은 비료. 웃거름·추비용 수용성 제품이 상위에 붙는다.", P["multifeed25"], tags=["수용성 NPK"]),
-    it(3, "뿌리발근제", 5, FERT, "정식·이식 직후 활착을 노리는 검색. 모종 철(2~4월)보다 겨울 삽목·과수 이식에서 먼저 오른다.", P["kelpak"], tags=["활착·발근"]),
-    it(4, "유박비료", 6, FERT, "유기질(유박) 비료. 냄새·발효 정도를 후기로 확인하는 축이라 상품명보다 '유박'으로 검색된다.", P["gwanggaeto"], tags=["유기농업자재"]),
-    it(5, "석회고토", 8, FERT, "산성토양 개량용 고토석회. 논·밭갈이 전 살포 수요가 12월에 먼저 움직인다.", P["hicao"], tags=["칼슘 23%"]),
-    it(6, "질산칼슘", 10, FERT, "칼슘 결핍(배꼽썩음·열과) 대응 질산칼슘. 엽면시비·관비용 소포장이 많다.", P["hicao"], tags=["칼슘 결핍"]),
-    it(7, "오스모코트", 11, FERT, "수지피복 완효성 비료의 대표 상품명. 화분·육묘 상토에 섞는 소량 수요가 꾸준하다.", P["multicoat"], tags=["6개월 완효성"]),
-    it(8, "토양활성제", 12, FERT, "미생물·효소로 토양을 살리는 제품군. 상품명이 제각각이라 '토양활성제'로 뭉쳐 검색된다."),
-    it(9, "하이포넥스", 13, FERT, "수경·관비용 고농도 수용성 비료의 대표 상품명. 시설재배 농가가 상품명으로 바로 찾는다.", P["multifeed25"], tags=["관비·수경"]),
-    it(10, "해조추출물", 14, FERT, "해조 추출물 액비. 저온·한파 뒤 생육 회복 목적으로 겨울에 검색이 는다.", P["cstar1l"], tags=["해조 50%"]),
+    it(1, "식물영양제", 1, FERT, "이번 달 이 분야에서 가장 많이 클릭된 말. 텃밭·화분·과수 모두 같은 말로 찾는다.",
+       owns=[ow("아미65 500ml", "아미65 500ml", 22000, P["ami65_500"]),
+             ow("가든파머 아미65 500ml", "가든파머 아미65", 8000, P["g188"]),
+             ow("가든파머 아미참피언 100ml", "가든파머 아미참피언", 5000, P["g186"])],
+       tags=["아미노산·미량요소", "가든파머 소포장"]),
+    it(2, "복합비료", 4, FERT, "NPK를 한 포에 담은 비료. 웃거름·추비용 수용성 제품이 상위에 붙는다.",
+       owns=[ow("하이파 멀티피드 25kg", "하이파 멀티피드 25kg", 154000, P["multifeed25"]),
+             ow("가든파머 추비원샷 1kg", "가든파머 추비원샷", 6000, P["g179"]),
+             ow("가든파머 기비원샷 1kg", "가든파머 기비원샷", 7000, P["g178"])],
+       tags=["수용성 NPK", "가든파머 소포장"]),
+    it(3, "뿌리발근제", 5, FERT, "정식·이식 직후 활착을 노리는 검색. 모종 철(2~4월)보다 겨울 삽목·과수 이식에서 먼저 오른다.",
+       owns=[ow("켈팍 1L", "켈팍 1L", 49500, P["kelpak"]),
+             ow("켈팍 500ml", "켈팍 500ml", 28000, P["kelpak500"]),
+             ow("가든파머 뿌리잘나와 100ml", "가든파머 뿌리잘나와", 5000, P["g183"]),
+             ow("루멘토 500ml", "루멘토 500ml", 12000, P["lumento500"])],
+       tags=["활착·발근", "가든파머 뿌리잘나와"]),
+    it(4, "유박비료", 6, FERT, "유기질(유박) 비료. 냄새·발효 정도를 후기로 확인하는 축이라 상품명보다 '유박'으로 검색된다.",
+       owns=[ow("슈퍼 광개토 15kg", "슈퍼 광개토 15kg", 27000, P["gwanggaeto"]),
+             ow("가든파머 한방에끝 1kg", "가든파머 한방에끝", 6000, P["g177"]),
+             ow("가든파머 베스트유기 1kg", "가든파머 베스트유기", 5000, P["g182"])],
+       tags=["유기농업자재", "가든파머 텃밭"]),
+    it(5, "석회고토", 8, FERT, "산성토양 개량용 고토석회. 논·밭갈이 전 살포 수요가 12월에 먼저 움직인다.",
+       owns=[ow("하이CaO 23 4L", "하이CaO 23 4L", 33000, P["hicao"])],
+       tags=["칼슘 23%"]),
+    it(6, "질산칼슘", 10, FERT, "칼슘 결핍(배꼽썩음·열과) 대응 질산칼슘. 엽면시비·관비용 소포장이 많다.",
+       owns=[ow("하이CaO 23 4L", "하이CaO 23 4L", 33000, P["hicao"]),
+             ow("가든파머 노란칼슘 1kg", "가든파머 노란칼슘", 8000, P["g180"])],
+       tags=["칼슘 결핍", "가든파머 노란칼슘"]),
+    it(7, "오스모코트", 11, FERT, "수지피복 완효성 비료의 대표 검색어. 화분·육묘 상토부터 고추 두둑까지 같은 수요다. 자사몰은 도프의 6개월 완효성 비료 S코트(에스코트) 20kg로, 화분용은 가든파머 알비료로 연결합니다.",
+       owns=[ow("에스코트 20kg 6개월 완효성 비료", "S코트 20kg", 93500, P["escort"]),
+             ow("가든파머 알비료 250g", "가든파머 알비료", 6000, P["g174"])],
+       tags=["6개월 완효성", "S코트(에스코트)"], label="S코트(에스코트)"),
+    it(8, "토양활성제", 12, FERT, "미생물·효소로 토양을 살리는 제품군. 상품명이 제각각이라 '토양활성제'로 뭉쳐 검색된다. 자사몰은 고농축 미생물제 퍼스비컬과 균제 메소나로 연결합니다.",
+       owns=[ow("퍼스비컬 (고농축 미생물제)", "퍼스비컬", 25000, P["pusbicool"]),
+             ow("메소나 (균제)", "메소나", 26000, P["mesona"])],
+       tags=["미생물·균제"]),
+    it(9, "하이포넥스", 13, FERT, "수경·관비용 고농도 수용성 비료의 대표 상품명. 시설재배 농가가 상품명으로 바로 찾는다.",
+       owns=[ow("하이파 멀티피드 25kg", "하이파 멀티피드 25kg", 154000, P["multifeed25"]),
+             ow("육묘짱 1kg", "육묘짱 1kg", 11000, P["yukmyo"]),
+             ow("가든파머 추비원샷 1kg", "가든파머 추비원샷", 6000, P["g179"])],
+       tags=["관비·수경", "육묘짱"]),
+    it(10, "해조추출물", 14, FERT, "해조 추출물 액비. 저온·한파 뒤 생육 회복 목적으로 겨울에 검색이 는다. 자사몰은 씨에스타 1L·500ml, 켈팍 1L, 가든파머 씨에스타 500ml로 연결합니다.",
+       owns=[ow("씨에스타 1L (해조추출물 50%)", "씨에스타 1L", 49500, P["cstar1l"]),
+             ow("켈팍 1L (뿌리발근·활착)", "켈팍 1L", 49500, P["kelpak"]),
+             ow("씨에스타 500ml", "씨에스타 500ml", 33000, P["cstar500"]),
+             ow("가든파머 씨에스타 500ml", "가든파머 씨에스타", 7000, P["g189"])],
+       tags=["해조 50%", "켈팍·씨에스타"]),
 ]
 
 seed = [
@@ -166,6 +258,8 @@ doc = {
     },
     "method": "순위는 판매 실적이 아니라 **네이버 데이터랩 쇼핑인사이트의 최근 1개월 인기검색어 클릭 순위**다. 데이터랩 화면의 '1개월' 프리셋은 조회일 전날까지(2026.11.16~12.16)를 잡는다. 카테고리별 분야가 하나로 정해지지 않는 경우(농기계는 '원예공구'와 '예초기', 농약은 검색어트렌드)는 각 항목에 어느 분야·몇 위인지 함께 적었다. 지난 회차는 네이버 쇼핑 '인기순' 상품 목록을 기준으로 삼았기 때문에 이번 회차에는 전주 대비 ▲▼ 변동을 표시하지 않는다.",
     "collectedAt": "2026-12-17 02:05~02:45 (KST)",
+    "mallCheckedAt": "2026-12-18 17:10 KST",
+    "mallNote": "자사몰 상품명·가격은 2026-12-18 자사몰(kaftv24.cafe24.com) 상품 페이지에서 직접 확인했습니다. 표시가는 변동될 수 있습니다.",
     "filterRule": "판매처·브랜드 이름만 검색되는 말(태민농자재)과 다른 분야 품목(톱신페스트·석회유황합제·토양살충제·제초제=농약)은 해당 분야로 옮겼다. 묘종·종자 분야는 상위 40위 중 농가가 실제 재배하는 채소·작목 모종만 추렸다(관상 화훼·구근·제라늄류 제외). 각 항목의 '데이터랩 N위'가 실제 분야 순위다.",
     "disclosure": "이 페이지의 쿠팡 링크 중 '제휴'로 표시한 것은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받는다. 제휴 표시가 없는 쿠팡·네이버 링크는 수수료와 무관한 검색 이동이며, 자사몰 링크는 한국농수산TV가 직접 판매하는 상품이다. 순위는 광고비와 무관하며, 돈을 받고 순위를 올려 드리지 않는다.",
     "basisChanged": True,
@@ -177,6 +271,32 @@ doc = {
         {"id": "feed", "name": "사료", "emoji": "🐄", "field": "검색어트렌드 · 축산 사료 분야 없음", "fieldCid": None, "query": "사료", "basis": "데이터랩 검색어트렌드 최근 1개월 상대 검색량(닭사료=100)", "items": feed, "related": RELATED["feed"]},
         {"id": "protect", "name": "농약·방제", "emoji": "🛡️", "field": "검색어트렌드 · 농약 분야 없음", "fieldCid": None, "query": "농약·방제", "basis": "데이터랩 검색어트렌드 최근 1개월 상대 검색량 + 쇼핑인사이트 화분영양제/비료 내 농약 품목 순위", "items": protect, "related": RELATED["prot"]},
     ],
+    "gardenFarmer": {
+        "title": "🪴 베란다·텃밭 소포장 가든파머",
+        "lead": "화분·베란다·주말농장처럼 적은 양만 쓸 때 고르는 가든파머입니다. 100ml~1kg 소포장, 5,000~16,000원대라 처음 텃밭·베란다를 시작해도 부담이 적습니다.",
+        "categoryUrl": "https://kaftv24.cafe24.com/category/%EA%B0%80%EB%93%A0%ED%8C%8C%EB%A8%B8-%ED%85%83%EB%B0%AD%C2%B7%EB%B2%A0%EB%9E%80%EB%8B%A4/90/",
+        "categoryLabel": "가든파머 17종 전체 보기 ›",
+        "checkedAt": "2026-12-18",
+        "items": [
+            {"no": 175, "tag": "베란다", "name": "베란다 화분 시작 키트", "copy": "알비료+뿌리잘나와+잎커요 3종", "price": 15000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/efff1a701b1d0f6314e3767f42bd489a.jpg", "url": P["g175"]},
+            {"no": 176, "tag": "텃밭", "name": "주말농장 5~10평 키트", "copy": "한방에끝+추비원샷+과커요 3종", "price": 16000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/75e567e683ae6f07e5e13fac4a85fb26.jpg", "url": P["g176"]},
+            {"no": 174, "tag": "화분", "name": "알비료 250g", "copy": "화분에 20~30알, 120일 이상 완효성", "price": 6000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/88aa019eac6d2fdb1d5267ad1382c1d5.jpg", "url": P["g174"]},
+            {"no": 183, "tag": "뿌리", "name": "뿌리잘나와 100ml", "copy": "잔뿌리 발달·분갈이·몸살", "price": 5000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/ba382cdb945abf2453042d2905f5330c.jpg", "url": P["g183"]},
+            {"no": 184, "tag": "잎채소", "name": "잎커요 100ml", "copy": "잎에 빠르게 스며드는 엽면 영양제", "price": 5000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/19ab781ab5f1ae59bc3738c7bc56d0e0.jpg", "url": P["g184"]},
+            {"no": 185, "tag": "열매", "name": "과커요 100ml", "copy": "열매 크기·품질, 방울토마토·고추", "price": 5000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/0f41bdfb3f81be553dae7f12258b3a7b.jpg", "url": P["g185"]},
+            {"no": 189, "tag": "해조", "name": "씨에스타 500ml", "copy": "해조추출물 50% 이상, 몸살 회복", "price": 7000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/59ca29d7eb10c02fbef540d04f88fbc8.png", "url": P["g189"]},
+            {"no": 188, "tag": "아미노산", "name": "아미65 500ml", "copy": "총 아미노산 65% 고농도, 텃밭용", "price": 8000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/0256e5bec8ba47774814f284a21ade50.jpg", "url": P["g188"]},
+            {"no": 180, "tag": "칼슘", "name": "노란칼슘 1kg", "copy": "빠른 흡수 입상 칼슘, 토마토·고추", "price": 8000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/072871cae88334515dbc9e05e5c3b6a1.jpg", "url": P["g180"]},
+            {"no": 190, "tag": "꽃·착과", "name": "플라워나라 500ml", "copy": "꽃떨이 예방·수정·착과 스프레이", "price": 8000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/8a61a504583645f47b6621abd3f90af8.png", "url": P["g190"]},
+            {"no": 177, "tag": "텃밭", "name": "한방에끝 1kg", "copy": "텃밭 유기질 밑거름, 주말농장용", "price": 6000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/1cf0c0b00219d1aa6ce1b15d7cd99669.jpg", "url": P["g177"]},
+            {"no": 178, "tag": "밑거름", "name": "기비원샷 1kg", "copy": "올코팅 완효성 밑거름, 화분·텃밭", "price": 7000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/604de598d3bc6365bb9cf5cd341b77b3.jpg", "url": P["g178"]},
+            {"no": 179, "tag": "웃거름", "name": "추비원샷 1kg", "copy": "100% 수용성, 칼슘·마그네슘 웃거름", "price": 6000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/7bf7080da1756782bfec0e5e42a93274.jpg", "url": P["g179"]},
+            {"no": 181, "tag": "질소", "name": "황코팅요소 1kg", "copy": "천천히 녹는 완효성 질소, 잎채소", "price": 7000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/d46f01d2bf15ab3db87250f5c4cd5dc7.jpg", "url": P["g181"]},
+            {"no": 182, "tag": "유기질", "name": "베스트유기 1kg", "copy": "속효성+완효성 입상 유기질 밑거름", "price": 5000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/c3c66b36e739a7858294e50d2f6f030f.jpg", "url": P["g182"]},
+            {"no": 186, "tag": "활력", "name": "아미참피언 100ml", "copy": "아미노산 식물 종합 활력제", "price": 5000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/106e56e726eac51c8ee213357c45285e.jpg", "url": P["g186"]},
+            {"no": 187, "tag": "칼슘", "name": "아미칼마붕 100ml", "copy": "아미노산·칼슘·마그네슘·붕소 한 번에", "price": 5000, "img": "https://kaftv24.cafe24.com/web/product/big/202612/16cda7cec94ca53bd9750284063923d7.jpg", "url": P["g187"]},
+        ],
+    },
     "editorPicks": [
         {"cat": "machine", "name": "나리온 21V 전동 전지가위 풀세트(배터리 2개+하드케이스)", "price": 208000,
          "note": "12월 전정철 1순위 검색어 '전지가위'. 상품평 900건대, 국내 A/S.", "link": NARION, "linkKind": "coupang"},

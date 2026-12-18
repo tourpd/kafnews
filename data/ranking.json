@@ -16,6 +16,8 @@
  },
  "method": "순위는 판매 실적이 아니라 **네이버 데이터랩 쇼핑인사이트의 최근 1개월 인기검색어 클릭 순위**다. 데이터랩 화면의 '1개월' 프리셋은 조회일 전날까지(2026.11.16~12.16)를 잡는다. 카테고리별 분야가 하나로 정해지지 않는 경우(농기계는 '원예공구'와 '예초기', 농약은 검색어트렌드)는 각 항목에 어느 분야·몇 위인지 함께 적었다. 지난 회차는 네이버 쇼핑 '인기순' 상품 목록을 기준으로 삼았기 때문에 이번 회차에는 전주 대비 ▲▼ 변동을 표시하지 않는다.",
  "collectedAt": "2026-12-17 02:05~02:45 (KST)",
+ "mallCheckedAt": "2026-12-18 17:10 KST",
+ "mallNote": "자사몰 상품명·가격은 2026-12-18 자사몰(kaftv24.cafe24.com) 상품 페이지에서 직접 확인했습니다. 표시가는 변동될 수 있습니다.",
  "filterRule": "판매처·브랜드 이름만 검색되는 말(태민농자재)과 다른 분야 품목(톱신페스트·석회유황합제·토양살충제·제초제=농약)은 해당 분야로 옮겼다. 묘종·종자 분야는 상위 40위 중 농가가 실제 재배하는 채소·작목 모종만 추렸다(관상 화훼·구근·제라늄류 제외). 각 항목의 '데이터랩 N위'가 실제 분야 순위다.",
  "disclosure": "이 페이지의 쿠팡 링크 중 '제휴'로 표시한 것은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받는다. 제휴 표시가 없는 쿠팡·네이버 링크는 수수료와 무관한 검색 이동이며, 자사몰 링크는 한국농수산TV가 직접 판매하는 상품이다. 순위는 광고비와 무관하며, 돈을 받고 순위를 올려 드리지 않는다.",
  "basisChanged": true,
@@ -37,10 +39,31 @@
      "note": "이번 달 이 분야에서 가장 많이 클릭된 말. 텃밭·화분·과수 모두 같은 말로 찾는다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=식물영양제",
+      "owns": [
+       {
+        "name": "아미65 500ml",
+        "short": "아미65 500ml",
+        "price": 22000,
+        "href": "https://kaftv24.cafe24.com/product/아미65-500ml-고농도-아미노산-붕소-미량요소-복합비료/126/category/1/display/3/"
+       },
+       {
+        "name": "가든파머 아미65 500ml",
+        "short": "가든파머 아미65",
+        "price": 8000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-아미65-500ml-고농도-아미노산-액상-비료-텃밭-화분/188/category/90/display/1/"
+       },
+       {
+        "name": "가든파머 아미참피언 100ml",
+        "short": "가든파머 아미참피언",
+        "price": 5000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-아미참피언-100ml-아미노산-식물-종합-활력제/186/category/90/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/아미65-500ml-고농도-아미노산-붕소-미량요소-복합비료/126/category/1/display/3/"
      },
      "tags": [
-      "아미노산·미량요소"
+      "아미노산·미량요소",
+      "가든파머 소포장"
      ]
     },
     {
@@ -51,10 +74,31 @@
      "note": "NPK를 한 포에 담은 비료. 웃거름·추비용 수용성 제품이 상위에 붙는다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=복합비료",
+      "owns": [
+       {
+        "name": "하이파 멀티피드 25kg",
+        "short": "하이파 멀티피드 25kg",
+        "price": 154000,
+        "href": "https://kaftv24.cafe24.com/product/하이파-멀티피드-25kg-다목적-수용성-npk-복합비료/84/category/1/display/4/"
+       },
+       {
+        "name": "가든파머 추비원샷 1kg",
+        "short": "가든파머 추비원샷",
+        "price": 6000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-추비원샷-1kg-수용성-웃거름-칼슘-마그네슘-텃밭-비료/179/category/90/display/1/"
+       },
+       {
+        "name": "가든파머 기비원샷 1kg",
+        "short": "가든파머 기비원샷",
+        "price": 7000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-기비원샷-1kg-올코팅-완효성-밑거름-비료-텃밭-화분/178/category/90/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/하이파-멀티피드-25kg-다목적-수용성-npk-복합비료/84/category/1/display/4/"
      },
      "tags": [
-      "수용성 NPK"
+      "수용성 NPK",
+      "가든파머 소포장"
      ]
     },
     {
@@ -65,10 +109,37 @@
      "note": "정식·이식 직후 활착을 노리는 검색. 모종 철(2~4월)보다 겨울 삽목·과수 이식에서 먼저 오른다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=뿌리발근제",
+      "owns": [
+       {
+        "name": "켈팍 1L",
+        "short": "켈팍 1L",
+        "price": 49500,
+        "href": "https://kaftv24.cafe24.com/product/모종-활착·뿌리발근-촉진용-해조추출물-켈팍-1리터l-정식-직후/82/category/1/display/2/"
+       },
+       {
+        "name": "켈팍 500ml",
+        "short": "켈팍 500ml",
+        "price": 28000,
+        "href": "https://kaftv24.cafe24.com/product/모종-활착·뿌리발근-촉진용-해조추출물-켈팍-500ml-정식-직후/85/category/64/display/1/"
+       },
+       {
+        "name": "가든파머 뿌리잘나와 100ml",
+        "short": "가든파머 뿌리잘나와",
+        "price": 5000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-뿌리잘나와-100ml-뿌리-활력-액상-비료-모종-분갈이-몸살/183/category/90/display/1/"
+       },
+       {
+        "name": "루멘토 500ml",
+        "short": "루멘토 500ml",
+        "price": 12000,
+        "href": "https://kaftv24.cafe24.com/product/루멘토-500ml-뿌리발근-미세근-발근촉진-뿌리활착-질소-아미노산-마그네슘-붕소-영양제/50/category/64/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/모종-활착·뿌리발근-촉진용-해조추출물-켈팍-1리터l-정식-직후/82/category/1/display/2/"
      },
      "tags": [
-      "활착·발근"
+      "활착·발근",
+      "가든파머 뿌리잘나와"
      ]
     },
     {
@@ -79,10 +150,31 @@
      "note": "유기질(유박) 비료. 냄새·발효 정도를 후기로 확인하는 축이라 상품명보다 '유박'으로 검색된다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=유박비료",
+      "owns": [
+       {
+        "name": "슈퍼 광개토 15kg",
+        "short": "슈퍼 광개토 15kg",
+        "price": 27000,
+        "href": "https://kaftv24.cafe24.com/product/슈퍼-광개토-15kg-유기농업자재-기비-추비-고농축-아미노산-작물-영양제-토양개량/94/category/1/display/4/"
+       },
+       {
+        "name": "가든파머 한방에끝 1kg",
+        "short": "가든파머 한방에끝",
+        "price": 6000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-한방에끝-1kg-텃밭-유기질-비료-주말농장-밑거름/177/category/90/display/1/"
+       },
+       {
+        "name": "가든파머 베스트유기 1kg",
+        "short": "가든파머 베스트유기",
+        "price": 5000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-베스트유기-1kg-입상-유기질-비료-텃밭-화분-밑거름/182/category/90/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/슈퍼-광개토-15kg-유기농업자재-기비-추비-고농축-아미노산-작물-영양제-토양개량/94/category/1/display/4/"
      },
      "tags": [
-      "유기농업자재"
+      "유기농업자재",
+      "가든파머 텃밭"
      ]
     },
     {
@@ -93,6 +185,14 @@
      "note": "산성토양 개량용 고토석회. 논·밭갈이 전 살포 수요가 12월에 먼저 움직인다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=석회고토",
+      "owns": [
+       {
+        "name": "하이CaO 23 4L",
+        "short": "하이CaO 23 4L",
+        "price": 33000,
+        "href": "https://kaftv24.cafe24.com/product/하이cao-23-4리터-칼슘-23-이상과-아미노산·미량요소를-결합한-고함량-칼슘-솔루션을-제공/138/category/1/display/3/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/하이cao-23-4리터-칼슘-23-이상과-아미노산·미량요소를-결합한-고함량-칼슘-솔루션을-제공/138/category/1/display/3/"
      },
      "tags": [
@@ -107,10 +207,25 @@
      "note": "칼슘 결핍(배꼽썩음·열과) 대응 질산칼슘. 엽면시비·관비용 소포장이 많다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=질산칼슘",
+      "owns": [
+       {
+        "name": "하이CaO 23 4L",
+        "short": "하이CaO 23 4L",
+        "price": 33000,
+        "href": "https://kaftv24.cafe24.com/product/하이cao-23-4리터-칼슘-23-이상과-아미노산·미량요소를-결합한-고함량-칼슘-솔루션을-제공/138/category/1/display/3/"
+       },
+       {
+        "name": "가든파머 노란칼슘 1kg",
+        "short": "가든파머 노란칼슘",
+        "price": 8000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-노란칼슘-1kg-입상-칼슘-웃거름-토마토-고추-텃밭/180/category/90/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/하이cao-23-4리터-칼슘-23-이상과-아미노산·미량요소를-결합한-고함량-칼슘-솔루션을-제공/138/category/1/display/3/"
      },
      "tags": [
-      "칼슘 결핍"
+      "칼슘 결핍",
+      "가든파머 노란칼슘"
      ]
     },
     {
@@ -118,13 +233,29 @@
      "keyword": "오스모코트",
      "datalabRank": 11,
      "field": "화분영양제/비료",
-     "note": "수지피복 완효성 비료의 대표 상품명. 화분·육묘 상토에 섞는 소량 수요가 꾸준하다.",
+     "note": "수지피복 완효성 비료의 대표 검색어. 화분·육묘 상토부터 고추 두둑까지 같은 수요다. 자사몰은 도프의 6개월 완효성 비료 S코트(에스코트) 20kg로, 화분용은 가든파머 알비료로 연결합니다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=오스모코트",
-      "own": "https://kaftv24.cafe24.com/product/멀티코트-6개월-완효성-비료-25kg/83/category/1/display/4/"
+      "owns": [
+       {
+        "name": "에스코트 20kg 6개월 완효성 비료",
+        "short": "S코트 20kg",
+        "price": 93500,
+        "href": "https://kaftv24.cafe24.com/product/에스코트-20kg-6개월-완효성-비료/132/category/1/display/2/"
+       },
+       {
+        "name": "가든파머 알비료 250g",
+        "short": "가든파머 알비료",
+        "price": 6000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-알비료-250g-화분-완효성-알갱이-비료-베란다-텃밭-분갈이/174/category/90/display/1/"
+       }
+      ],
+      "own": "https://kaftv24.cafe24.com/product/에스코트-20kg-6개월-완효성-비료/132/category/1/display/2/"
      },
+     "label": "S코트(에스코트)",
      "tags": [
-      "6개월 완효성"
+      "6개월 완효성",
+      "S코트(에스코트)"
      ]
     },
     {
@@ -132,10 +263,28 @@
      "keyword": "토양활성제",
      "datalabRank": 12,
      "field": "화분영양제/비료",
-     "note": "미생물·효소로 토양을 살리는 제품군. 상품명이 제각각이라 '토양활성제'로 뭉쳐 검색된다.",
+     "note": "미생물·효소로 토양을 살리는 제품군. 상품명이 제각각이라 '토양활성제'로 뭉쳐 검색된다. 자사몰은 고농축 미생물제 퍼스비컬과 균제 메소나로 연결합니다.",
      "links": {
-      "naver": "https://search.shopping.naver.com/search/all?query=토양활성제"
-     }
+      "naver": "https://search.shopping.naver.com/search/all?query=토양활성제",
+      "owns": [
+       {
+        "name": "퍼스비컬 (고농축 미생물제)",
+        "short": "퍼스비컬",
+        "price": 25000,
+        "href": "https://kaftv24.cafe24.com/product/퍼스비컬/17/category/1/display/4/"
+       },
+       {
+        "name": "메소나 (균제)",
+        "short": "메소나",
+        "price": 26000,
+        "href": "https://kaftv24.cafe24.com/product/메소나/20/category/81/display/1/"
+       }
+      ],
+      "own": "https://kaftv24.cafe24.com/product/퍼스비컬/17/category/1/display/4/"
+     },
+     "tags": [
+      "미생물·균제"
+     ]
     },
     {
      "rank": 9,
@@ -145,10 +294,31 @@
      "note": "수경·관비용 고농도 수용성 비료의 대표 상품명. 시설재배 농가가 상품명으로 바로 찾는다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=하이포넥스",
+      "owns": [
+       {
+        "name": "하이파 멀티피드 25kg",
+        "short": "하이파 멀티피드 25kg",
+        "price": 154000,
+        "href": "https://kaftv24.cafe24.com/product/하이파-멀티피드-25kg-다목적-수용성-npk-복합비료/84/category/1/display/4/"
+       },
+       {
+        "name": "육묘짱 1kg",
+        "short": "육묘짱 1kg",
+        "price": 11000,
+        "href": "https://kaftv24.cafe24.com/product/육묘짱-1kg-20-10-20mgote-조성으로-육묘-단계-초기-생육-균형을-빠르게-구축/142/category/66/display/1/"
+       },
+       {
+        "name": "가든파머 추비원샷 1kg",
+        "short": "가든파머 추비원샷",
+        "price": 6000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-추비원샷-1kg-수용성-웃거름-칼슘-마그네슘-텃밭-비료/179/category/90/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/하이파-멀티피드-25kg-다목적-수용성-npk-복합비료/84/category/1/display/4/"
      },
      "tags": [
-      "관비·수경"
+      "관비·수경",
+      "육묘짱"
      ]
     },
     {
@@ -156,13 +326,40 @@
      "keyword": "해조추출물",
      "datalabRank": 14,
      "field": "화분영양제/비료",
-     "note": "해조 추출물 액비. 저온·한파 뒤 생육 회복 목적으로 겨울에 검색이 는다.",
+     "note": "해조 추출물 액비. 저온·한파 뒤 생육 회복 목적으로 겨울에 검색이 는다. 자사몰은 씨에스타 1L·500ml, 켈팍 1L, 가든파머 씨에스타 500ml로 연결합니다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=해조추출물",
+      "owns": [
+       {
+        "name": "씨에스타 1L (해조추출물 50%)",
+        "short": "씨에스타 1L",
+        "price": 49500,
+        "href": "https://kaftv24.cafe24.com/product/씨에스타-1l-해조추출물-50-이상-함유-스트레스-회복-및-생육-탄력을-빠르게-끌어올린다/139/category/1/display/5/"
+       },
+       {
+        "name": "켈팍 1L (뿌리발근·활착)",
+        "short": "켈팍 1L",
+        "price": 49500,
+        "href": "https://kaftv24.cafe24.com/product/모종-활착·뿌리발근-촉진용-해조추출물-켈팍-1리터l-정식-직후/82/category/1/display/2/"
+       },
+       {
+        "name": "씨에스타 500ml",
+        "short": "씨에스타 500ml",
+        "price": 33000,
+        "href": "https://kaftv24.cafe24.com/product/씨에스타-500ml-해조추출물-50-고함량-국내-추출기술/144/category/66/display/1/"
+       },
+       {
+        "name": "가든파머 씨에스타 500ml",
+        "short": "가든파머 씨에스타",
+        "price": 7000,
+        "href": "https://kaftv24.cafe24.com/product/가든파머-씨에스타-500ml-해조추출물-액상-비료-텃밭-화분-몸살-회복/189/category/90/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/씨에스타-1l-해조추출물-50-이상-함유-스트레스-회복-및-생육-탄력을-빠르게-끌어올린다/139/category/1/display/5/"
      },
      "tags": [
-      "해조 50%"
+      "해조 50%",
+      "켈팍·씨에스타"
      ]
     }
    ],
@@ -809,6 +1006,168 @@
    ]
   }
  ],
+ "gardenFarmer": {
+  "title": "🪴 베란다·텃밭 소포장 가든파머",
+  "lead": "화분·베란다·주말농장처럼 적은 양만 쓸 때 고르는 가든파머입니다. 100ml~1kg 소포장, 5,000~16,000원대라 처음 텃밭·베란다를 시작해도 부담이 적습니다.",
+  "categoryUrl": "https://kaftv24.cafe24.com/category/%EA%B0%80%EB%93%A0%ED%8C%8C%EB%A8%B8-%ED%85%83%EB%B0%AD%C2%B7%EB%B2%A0%EB%9E%80%EB%8B%A4/90/",
+  "categoryLabel": "가든파머 17종 전체 보기 ›",
+  "checkedAt": "2026-12-18",
+  "items": [
+   {
+    "no": 175,
+    "tag": "베란다",
+    "name": "베란다 화분 시작 키트",
+    "copy": "알비료+뿌리잘나와+잎커요 3종",
+    "price": 15000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/efff1a701b1d0f6314e3767f42bd489a.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-베란다-화분-시작-키트-알비료뿌리잘나와잎커요-화분-비료-세트/175/category/90/display/1/"
+   },
+   {
+    "no": 176,
+    "tag": "텃밭",
+    "name": "주말농장 5~10평 키트",
+    "copy": "한방에끝+추비원샷+과커요 3종",
+    "price": 16000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/75e567e683ae6f07e5e13fac4a85fb26.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-주말농장-510평-키트-한방에끝추비원샷과커요-텃밭-비료-세트/176/category/90/display/1/"
+   },
+   {
+    "no": 174,
+    "tag": "화분",
+    "name": "알비료 250g",
+    "copy": "화분에 20~30알, 120일 이상 완효성",
+    "price": 6000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/88aa019eac6d2fdb1d5267ad1382c1d5.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-알비료-250g-화분-완효성-알갱이-비료-베란다-텃밭-분갈이/174/category/90/display/1/"
+   },
+   {
+    "no": 183,
+    "tag": "뿌리",
+    "name": "뿌리잘나와 100ml",
+    "copy": "잔뿌리 발달·분갈이·몸살",
+    "price": 5000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/ba382cdb945abf2453042d2905f5330c.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-뿌리잘나와-100ml-뿌리-활력-액상-비료-모종-분갈이-몸살/183/category/90/display/1/"
+   },
+   {
+    "no": 184,
+    "tag": "잎채소",
+    "name": "잎커요 100ml",
+    "copy": "잎에 빠르게 스며드는 엽면 영양제",
+    "price": 5000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/19ab781ab5f1ae59bc3738c7bc56d0e0.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-잎커요-100ml-잎에-주는-액상-비료-상추-쌈채소-엽면시비/184/category/90/display/1/"
+   },
+   {
+    "no": 185,
+    "tag": "열매",
+    "name": "과커요 100ml",
+    "copy": "열매 크기·품질, 방울토마토·고추",
+    "price": 5000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/0f41bdfb3f81be553dae7f12258b3a7b.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-과커요-100ml-열매-크기-품질-액상-비료-방울토마토-고추-딸기/185/category/90/display/1/"
+   },
+   {
+    "no": 189,
+    "tag": "해조",
+    "name": "씨에스타 500ml",
+    "copy": "해조추출물 50% 이상, 몸살 회복",
+    "price": 7000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/59ca29d7eb10c02fbef540d04f88fbc8.png",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-씨에스타-500ml-해조추출물-액상-비료-텃밭-화분-몸살-회복/189/category/90/display/1/"
+   },
+   {
+    "no": 188,
+    "tag": "아미노산",
+    "name": "아미65 500ml",
+    "copy": "총 아미노산 65% 고농도, 텃밭용",
+    "price": 8000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/0256e5bec8ba47774814f284a21ade50.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-아미65-500ml-고농도-아미노산-액상-비료-텃밭-화분/188/category/90/display/1/"
+   },
+   {
+    "no": 180,
+    "tag": "칼슘",
+    "name": "노란칼슘 1kg",
+    "copy": "빠른 흡수 입상 칼슘, 토마토·고추",
+    "price": 8000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/072871cae88334515dbc9e05e5c3b6a1.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-노란칼슘-1kg-입상-칼슘-웃거름-토마토-고추-텃밭/180/category/90/display/1/"
+   },
+   {
+    "no": 190,
+    "tag": "꽃·착과",
+    "name": "플라워나라 500ml",
+    "copy": "꽃떨이 예방·수정·착과 스프레이",
+    "price": 8000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/8a61a504583645f47b6621abd3f90af8.png",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-플라워나라-500ml-꽃-개화-착과-영양제-스프레이-토마토-고추-딸기-화분/190/category/90/display/1/"
+   },
+   {
+    "no": 177,
+    "tag": "텃밭",
+    "name": "한방에끝 1kg",
+    "copy": "텃밭 유기질 밑거름, 주말농장용",
+    "price": 6000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/1cf0c0b00219d1aa6ce1b15d7cd99669.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-한방에끝-1kg-텃밭-유기질-비료-주말농장-밑거름/177/category/90/display/1/"
+   },
+   {
+    "no": 178,
+    "tag": "밑거름",
+    "name": "기비원샷 1kg",
+    "copy": "올코팅 완효성 밑거름, 화분·텃밭",
+    "price": 7000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/604de598d3bc6365bb9cf5cd341b77b3.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-기비원샷-1kg-올코팅-완효성-밑거름-비료-텃밭-화분/178/category/90/display/1/"
+   },
+   {
+    "no": 179,
+    "tag": "웃거름",
+    "name": "추비원샷 1kg",
+    "copy": "100% 수용성, 칼슘·마그네슘 웃거름",
+    "price": 6000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/7bf7080da1756782bfec0e5e42a93274.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-추비원샷-1kg-수용성-웃거름-칼슘-마그네슘-텃밭-비료/179/category/90/display/1/"
+   },
+   {
+    "no": 181,
+    "tag": "질소",
+    "name": "황코팅요소 1kg",
+    "copy": "천천히 녹는 완효성 질소, 잎채소",
+    "price": 7000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/d46f01d2bf15ab3db87250f5c4cd5dc7.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-황코팅요소-1kg-완효성-질소-비료-잎채소-텃밭/181/category/90/display/1/"
+   },
+   {
+    "no": 182,
+    "tag": "유기질",
+    "name": "베스트유기 1kg",
+    "copy": "속효성+완효성 입상 유기질 밑거름",
+    "price": 5000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/c3c66b36e739a7858294e50d2f6f030f.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-베스트유기-1kg-입상-유기질-비료-텃밭-화분-밑거름/182/category/90/display/1/"
+   },
+   {
+    "no": 186,
+    "tag": "활력",
+    "name": "아미참피언 100ml",
+    "copy": "아미노산 식물 종합 활력제",
+    "price": 5000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/106e56e726eac51c8ee213357c45285e.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-아미참피언-100ml-아미노산-식물-종합-활력제/186/category/90/display/1/"
+   },
+   {
+    "no": 187,
+    "tag": "칼슘",
+    "name": "아미칼마붕 100ml",
+    "copy": "아미노산·칼슘·마그네슘·붕소 한 번에",
+    "price": 5000,
+    "img": "https://kaftv24.cafe24.com/web/product/big/202612/16cda7cec94ca53bd9750284063923d7.jpg",
+    "url": "https://kaftv24.cafe24.com/product/가든파머-아미칼마붕-100ml-아미노산-칼슘-마그네슘-붕소-액상-비료/187/category/90/display/1/"
+   }
+  ]
+ },
  "editorPicks": [
   {
    "cat": "machine",
