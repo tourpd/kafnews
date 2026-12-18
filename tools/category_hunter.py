@@ -59,30 +59,21 @@ CATEGORIES = {
                "종합대책", "기본계획", "예산", "장관", "차관", "농식품부", "농림축산식품부", "해수부", "해양수산부",
                "산림청", "농촌진흥청", "기상청", "지자체", "조례", "물가", "유통", "도매시장", "공공급식", "농지",
                "임대", "계절근로자", "외국인근로자", "귀농", "청년농", "농어업회의소", "농협", "농정기구"],
-        "queries": [
-            "농업 정책 농식품부 발표 when:2d",
-            "농정 제도 개정 시행 when:2d",
-        ],
+        "queries": ["(농업 정책 OR 농식품부 OR 농정) when:2d"],
     },
     "support": {
         "name": "지원사업", "icon": "💰",
         "kw": ["지원사업", "보조사업", "보조금", "지원금", "직불금", "직불제", "신청", "접수", "마감", "공모", "선정",
                "융자", "저리", "무이자", "환급", "감면", "특별지원", "긴급지원", "시범사업", "사업비", "국비", "도비",
                "지원 대상", "지원대상", "신청자격", "신청 자격", "지원내용", "지원 내용", "공모전", "접수기간"],
-        "queries": [
-            "농가 지원사업 신청 접수 when:3d",
-            "농업 보조금 지원금 마감 when:3d",
-        ],
+        "queries": ["(농가 지원사업 OR 농업 보조금 OR 농업 지원금 OR 직불금) (신청 OR 접수 OR 마감 OR 공모) when:3d"],
     },
     "weather": {
         "name": "날씨·재해", "icon": "🌦️",
         "kw": ["특보", "경보", "주의보", "대설", "폭설", "한파", "태풍", "호우", "폭우", "장마", "가뭄", "폭염", "우박",
                "냉해", "서리", "저온", "강풍", "풍랑", "기상", "예보", "적설", "강수", "동상해", "습해", "일조", "한랭",
                "눈", "비", "재해", "피해", "대비", "대피", "산불", "산사태"],
-        "queries": [
-            "기상특보 대설 한파 농작물 when:2d",
-            "농업 재해 호우 태풍 가뭄 피해 when:2d",
-        ],
+        "queries": ["(기상특보 OR 대설 OR 한파 OR 태풍 OR 가뭄) 농업 when:2d"],
     },
     "livestock": {
         "name": "축산", "icon": "🐄",
@@ -90,10 +81,7 @@ CATEGORIES = {
                "양봉", "꿀벌", "구제역", "조류인플루엔자", "고병원성", "아프리카돼지열병", "ASF", "럼피스킨", "방역",
                "살처분", "사료", "사료값", "축협", "축산물", "소고기", "돼지고기", "계란", "우유", "육우", "번식",
                "인공수정", "축사", "도축", "가금", "브루셀라", "결핵병", "사육", "축산농가", "축산업"],
-        "queries": [
-            "축산 한우 양돈 가축 when:2d",
-            "구제역 조류인플루엔자 아프리카돼지열병 when:2d",
-        ],
+        "queries": ["(축산 OR 한우 OR 양돈 OR 구제역 OR 조류인플루엔자) when:2d"],
     },
     "fishery": {
         "name": "수산·어촌", "icon": "🐟",
@@ -101,20 +89,14 @@ CATEGORIES = {
                "수협", "어장", "양식장", "전복", "굴", "김 양식", "광어", "넙치", "오징어", "명태", "참치", "원양",
                "연근해", "해수부", "해양수산부", "해양", "조업", "금어기", "어구", "수산자원", "패류독소", "양식수산물",
                "수산업", "어업인", "수면", "양식업"],
-        "queries": [
-            "수산 어업 어민 양식 when:2d",
-            "적조 고수온 수산물 가격 when:2d",
-        ],
+        "queries": ["(수산 OR 어업 OR 어민 OR 양식 OR 적조) when:2d"],
     },
     "forest": {
         "name": "산림", "icon": "🌲",
         "kw": ["산림", "임업", "임산물", "산불", "산사태", "산림청", "지방산림청", "국유림", "사유림", "조림", "숲",
                "목재", "원목", "펄프", "산약초", "더덕", "표고버섯", "송이", "소나무재선충병", "재선충", "참나무시들음병",
                "산림병해충", "임도", "산지", "산촌", "임업인", "임업직불금", "밤", "잣", "산림자원", "수목원"],
-        "queries": [
-            "산림 임업 산림청 when:2d",
-            "산불 산사태 소나무재선충병 when:2d",
-        ],
+        "queries": ["(산림 OR 임업 OR 산불 OR 산사태 OR 소나무재선충병) when:2d"],
     },
     "tech": {
         "name": "재배기술", "icon": "🌱",
@@ -123,10 +105,7 @@ CATEGORIES = {
                "온실", "하우스", "스마트팜", "양액", "토양", "비배관리", "관리법", "키우기", "겨울나기", "월동",
                "연작장해", "염류집적", "농촌진흥청", "농사로", "농업기술", "기술지원", "연구", "시범재배", "품질",
                "당도", "생산성", "수확량"],
-        "queries": [
-            "농촌진흥청 재배기술 영농기술 when:2d",
-            "병해충 방제 작물 관리 when:2d",
-        ],
+        "queries": ["(농촌진흥청 OR 재배기술 OR 영농기술 OR 병해충 방제) when:2d"],
     },
     "machine": {
         "name": "농자재·농기계", "icon": "🚜",
@@ -134,10 +113,7 @@ CATEGORIES = {
                "드론", "무인기", "부품", "정비", "보조금", "비료", "농약", "상토", "자재", "비닐", "난방기", "커튼",
                "스크린", "대동", "KIOTI", "얀마", "이세키", "구보다", "존디어", "장비", "기계", "로봇", "자율주행",
                "농기구", "윙바디", "파이프", "하우스자재", "농기계업체", "A/S", "AS"],
-        "queries": [
-            "농기계 트랙터 콤바인 when:2d",
-            "농자재 비료 농약 보조금 when:3d",
-        ],
+        "queries": ["(농기계 OR 트랙터 OR 농자재 OR 비료 OR 농약) when:2d"],
     },
     "global": {
         "name": "해외농업", "icon": "🌏",
@@ -145,10 +121,7 @@ CATEGORIES = {
                "우즈베키스탄", "카자흐스탄", "몽골", "EU", "유럽", "브라질", "아르헨티나", "호주", "뉴질랜드",
                "아프리카", "USDA", "FAO", "OECD", "국제", "곡물", "밀", "옥수수", "대두", "수출", "수입", "관세",
                "검역", "할당관세", "국제가격", "시카고", "WASDE", "농무부", "농림수산성", "기후변화", "페루"],
-        "queries": [
-            "해외농업 미국 일본 중국 농업 when:2d",
-            "USDA FAO 국제 곡물 가격 수입 when:2d",
-        ],
+        "queries": ["(해외농업 OR USDA OR FAO OR 국제 곡물) when:2d"],
     },
 }
 
@@ -191,6 +164,8 @@ PILLAR_PATTERNS = [
 ]
 
 URGENT_RX = re.compile(r"특보|경보|긴급|속보|대피|살처분|확진|회생|부도|파산|마감임박|마감 임박|폭락|급락")
+FOREIGN_RX = re.compile(r"페루|미국|일본|중국|베트남|태국|인도네시아|필리핀|우즈베키스탄|카자흐스탄|몽골|유럽|EU|브라질|아르헨티나|호주|뉴질랜드|아프리카|캐나다|멕시코|칠레|독일|프랑스|영국|스페인|이탈리아|터키|이집트|사우디|대통령")
+AGRI_TITLE_OK = re.compile(r"농업|농가|농민|농산물|농기계|트랙터|가축|축산|수산|어업|어민|산림|임업|농촌|수출|수입|검역|관세|곡물|사료|비료|농약|작물|재배|품종|종자|원예|과수|축사|양식")
 
 # ───────────────────────── 원천 ─────────────────────────
 AG_RSS = [
@@ -226,9 +201,16 @@ def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
-def http_get(url, timeout=25):
+def http_get(url, timeout=25, retries=2):
     req = urllib.request.Request(url, headers=UA)
-    return urllib.request.urlopen(req, timeout=timeout).read()
+    for attempt in range(retries + 1):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout).read()
+        except urllib.error.HTTPError as ex:
+            if ex.code == 429 and attempt < retries:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise
 
 
 def parse_dt(s):
@@ -288,7 +270,7 @@ def fetch_google_news(query, cat, now, max_age_hours):
         desc = clean(it.findtext("description") or "")
         out.append({
             "title": title, "lead": desc[:240], "url": link,
-            "source": src_name or "Google News", "source_type": "news",
+            "source": src_name or "Google News", "source_type": "news", "rank": 3,
             "published": pub.isoformat() if pub else None,
             "hint": cat, "views": None,
         })
@@ -315,7 +297,7 @@ def fetch_rss(feed, max_age_hours, now):
         desc = clean(it.findtext("description") or "")[:300]
         out.append({
             "title": title, "lead": desc, "url": link,
-            "source": feed["name"], "source_type": "news",
+            "source": feed["name"], "source_type": "news", "rank": 1,
             "published": pub.isoformat() if pub else None,
             "hint": None, "views": None,
         })
@@ -361,7 +343,7 @@ def fetch_youtube(ch, now, max_age_hours):
             continue
         out.append({
             "title": title, "lead": desc, "url": link,
-            "source": ch["name"] + " (YouTube)", "source_type": "youtube",
+            "source": ch["name"] + " (YouTube)", "source_type": "youtube", "rank": 2,
             "published": pub.isoformat() if pub else None,
             "hint": None, "views": views, "video_id": vid,
         })
@@ -386,7 +368,7 @@ def parse_koreakr(page):
             "id": nid, "title": title, "lead": lead[:300],
             "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=" + nid,
             "source": "정책브리핑" + ((" · " + dept) if dept else ""),
-            "source_type": "official", "published": parse_dt(date).isoformat() if date else None,
+            "source_type": "official", "rank": 0, "published": parse_dt(date).isoformat() if date else None,
             "date": date, "hint": None,
         })
     return out
@@ -526,7 +508,7 @@ STOPTOK = {"국내", "최대", "기준", "관련", "위해", "대한", "통해",
            "신청", "접수", "마감", "지원", "사업", "발생", "대책", "확대", "추진",
            "농촌진흥청", "농식품부", "농림축산식품부", "산림청", "해양수산부", "해수부", "농협", "수협", "정부"}
 SUFFIXES = ("에서는", "으로는", "에서", "부터", "까지", "에게", "이라", "라고", "하고", "한다", "했다", "된다",
-            "되는", "이다", "은", "는", "이", "가", "을", "를", "의", "에", "과", "와", "도", "로", "만")
+            "되는", "이다", "은", "는", "이", "가", "을", "를", "의", "에", "과", "와", "도", "로", "만", "서")
 # 복합어 꼬리(회생절차→회생, 지원사업→지원 등)를 떼어 공통 어간을 잡는다
 COMPOUND_TAILS = ("절차", "사업", "발생", "확산", "지원", "발표", "대책", "피해", "가격", "시세", "전망", "현황",
                   "문제", "논란", "위기", "경고", "우려", "추진", "검토", "확인", "강화", "마감", "접수", "선정",
@@ -550,7 +532,8 @@ def norm_title(s):
     return s.lower()
 
 
-SYNONYMS = {"보조사업": "지원사업", "보조금": "지원금", "보조": "지원금", "직불": "직불금", "보조사업자": "지원사업"}
+SYNONYMS = {"보조사업": "지원사업", "보조": "지원사업", "보조금": "지원금", "직불": "직불금", "보조사업자": "지원사업",
+            "법정관리": "회생", "회생절차": "회생"}
 
 
 def tokens(s):
@@ -569,9 +552,12 @@ def tokens(s):
                 stem = w[: -len(tail)]
                 if stem not in STOPTOK:
                     out.add(stem)
-    for a, b in SYNONYMS.items():
-        if a in out:
-            out.add(b)
+    # 같은 말을 하나로 바꿔(보조사업→지원사업) '보조'+'보조사업'+'지원사업' 중복 카운트를 막는다
+    out = {SYNONYMS.get(t, t) for t in out}
+    # '기업회생'처럼 붙어 있는 사건 키워드도 따로 잡는다(회생, 재선충 등)
+    for kw in HIGH_SIGNAL:
+        if len(kw) >= 2 and kw not in out and any(kw in t for t in out):
+            out.add(kw)
     return out
 
 
@@ -649,9 +635,13 @@ class DedupeIndex:
                     shared.discard(x)
             if len(shared) < 2:
                 continue
+            # 숫자만 있는 토큰(연도·금액)은 겹침 개수에서 제외 — 같은 숫자만으로 같은 기사가 되면 안 된다
+            meaningful = {t for t in shared if not re.fullmatch(r"\d+(?:\.\d+)?", t)}
             ratio = len(shared) / max(1, min(len(nt), len(et)))
             ev = shared_all & EVENT_SIGNAL
             off = shared_all & OFFER_SIGNAL
+            if len(meaningful) < 2:
+                continue
             if ev:
                 return ("같은 사건(사건키워드 %s)" % ", ".join(sorted(ev))), raw
             if off and len(shared) >= 3 and ratio >= 0.4:
@@ -787,7 +777,7 @@ def main(argv=None):
                 got = fetch_google_news(q, cat, now, args.max_age_hours)
                 items.extend(got)
                 log("  · Google News [%s] %r → %d건" % (CATEGORIES[cat]["name"], q, len(got)))
-                time.sleep(0.35)
+                time.sleep(1.2)
     for feed in AG_RSS:
         got = fetch_rss(feed, args.max_age_hours, now)
         items.extend(got)
@@ -801,6 +791,8 @@ def main(argv=None):
     items.extend(off)
     log("  · korea.kr 공식 보도자료 → 농수산 %d건" % len(off))
     log("  → 원천 수집 합계 %d건" % len(items))
+    # 같은 기사가 여러 원천에 있으면 공식 발표 → 언론 원문 RSS → 유튜브 → Google News 순으로 대표를 선점한다
+    items.sort(key=lambda x: x.get("rank", 9))
 
     # 2) 분류·점수
     dedupe = DedupeIndex(articles, old_pending)
@@ -809,6 +801,7 @@ def main(argv=None):
     per_cat_new = {c: 0 for c in CAT_ORDER}
     duplicate_samples = []
     seen_in_run = set()
+    processed_ids = []          # 중복으로 걸러진 것까지 seen에 남겨 다음 회차에 다시 올라오지 않게 한다
     candidates = []
     url_once = set()
 
@@ -823,17 +816,23 @@ def main(argv=None):
             continue
         url_once.add(cu)
 
+        # 해외 단독 사건(정상 외교·해외 산사태 애도 등)은 해외농업 칼럼이 아니면 거른다
+        if FOREIGN_RX.search(title) and not AGRI_TITLE_OK.search(title):
+            continue
+
         cat, cscores = classify(title, (it.get("lead") or ""), it.get("hint"))
         if cat is None:
             continue
-        # 방송사 유튜브가 아니면 카테고리 신호가 아예 없을 때 제외(노이즈 차단)
-        if cat is None or cscores.get(cat, 0) <= 0:
+        if cscores.get(cat, 0) <= 0:
             continue
         per_cat_all[cat] += 1
 
         sc = score_item(it, cat, now, cscores)
         if sc["score"] <= 0:
             continue
+
+        item_id = "h_" + hashlib.sha1((norm_title(title) or url).encode("utf-8")).hexdigest()[:10]
+        processed_ids.append(item_id)
 
         # 중복 검사 (기존 기사·대기열·이번 회차)
         dup_reason, dup_of = dedupe.check(title, url)
@@ -843,7 +842,6 @@ def main(argv=None):
                 duplicate_samples.append((cat, title, dup_reason, dup_of))
             continue
 
-        item_id = "h_" + hashlib.sha1((norm_title(title) or url).encode("utf-8")).hexdigest()[:10]
         if item_id in old_seen or item_id in seen_in_run:
             per_cat_dup[cat] += 1
             continue
@@ -925,9 +923,15 @@ def main(argv=None):
                 continue
             keep_old.append(p)
 
-        # 이슈 등록 대상: 신규 후보 중 점수 기준 이상, 카테고리당 최대 2건, 전체 issue_max건
+        # 이슈 등록 대상: 이번 신규 + 기존 대기열 중 미등록(queued/issue_failed), 점수 기준 이상,
+        # 카테고리당 최대 2건, 전체 issue_max건
         if args.create_issues:
-            eligible = [c for c in candidates if c["score"] >= args.issue_min_score]
+            pool = {c["id"]: c for c in candidates}
+            for p in keep_old:
+                if isinstance(p, dict) and p.get("state") in ("queued", "issue_failed") \
+                        and (p.get("score") or 0) >= args.issue_min_score:
+                    pool.setdefault(p["id"], p)
+            eligible = sorted(pool.values(), key=lambda x: -(x.get("score") or 0))
             per_cat_issued = {}
             for c in eligible:
                 if len(issued_now) >= args.issue_max:
@@ -960,19 +964,22 @@ def main(argv=None):
         pending_new = keep_old + [c for c in saved_pending if c["id"] not in old_ids]
         pending_new.sort(key=lambda x: (-(x.get("score") or 0), x.get("found_at", "")))
 
-        seen_list = list(old_seen) + [c["id"] for c in candidates]
-        # 순서 보존 중복 제거 후 최근 3000개
-        seen_list = list(dict.fromkeys(seen_list))[-3000:]
+        seen_list = list(old_seen) + processed_ids + [c["id"] for c in candidates]
+        # 순서 보존 중복 제거 후 최근 8000개
+        seen_list = list(dict.fromkeys(seen_list))[-8000:]
 
         categories_summary = {}
         for cat in CAT_ORDER:
+            plist = sorted([p for p in pending_new if p.get("category") == cat],
+                           key=lambda x: -(x.get("score") or 0))[: args.per_category]
             categories_summary[cat] = {
                 "name": CATEGORIES[cat]["name"],
                 "collected": per_cat_all[cat],
                 "duplicates": per_cat_dup[cat],
                 "new": per_cat_new[cat],
                 "top": [{"id": c["id"], "title": c["title"], "score": c["score"], "source": c["source"],
-                         "url": c["url"], "published": c["published"]} for c in top_by_cat[cat]],
+                         "url": c["url"], "published": c.get("published"), "state": c.get("state")}
+                        for c in plist],
             }
 
         out = {
