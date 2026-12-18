@@ -76,9 +76,32 @@ def ready(e):
     return bool(f) and (ROOT / f).exists()
 
 
+def home_cover(name):
+    """홈 ON AIR 배너가 쓰는 600x600 img/<name> — img/podcast 원본에서 없거나 낡았을 때만 만든다."""
+    if not name:
+        return
+    src = ROOT / "img/podcast" / name
+    dst = ROOT / "img" / name
+    if not src.exists():
+        print("회차 표지 원본이 없습니다: img/podcast/%s" % name, file=sys.stderr)
+        return
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+        return
+    try:
+        from PIL import Image
+        im = Image.open(src).convert("RGB").resize((600, 600), Image.LANCZOS)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        im.save(dst, "JPEG", quality=90, optimize=True)
+        print("홈 표지 600x600 생성: img/%s" % name)
+    except Exception as exc:
+        print("홈 표지 만들기 실패: %s (%s)" % (name, exc), file=sys.stderr)
+
+
 def build():
     eps = [e for e in load() if ready(e)]
     eps.sort(key=lambda e: e.get("date", ""), reverse=True)
+    for e in eps:
+        home_cover(e.get("image"))
     items = []
     for e in eps:
         p = ROOT / e["file"]
