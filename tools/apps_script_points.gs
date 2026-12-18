@@ -1669,3 +1669,19 @@ function kafQuizAnswer_(d) {
     return res;
   });
 }
+
+/* Drive 권한 확인·승인용 — Apps Script 편집기에서 kafDriveCheck 를 한 번 실행하면
+   현장 제보 사진 폴더(KAF뉴스_현장제보_사진)를 만들고 Drive 권한을 승인합니다.
+   (웹앱 배포본은 '나'로 실행되므로 이 승인이 있으면 현장 제보 사진이 Drive에 저장됩니다.) */
+function kafDriveCheck() {
+  try {
+    var it = DriveApp.getFoldersByName('KAF뉴스_현장제보_사진');
+    var folder = it.hasNext() ? it.next() : DriveApp.createFolder('KAF뉴스_현장제보_사진');
+    var bytes = Utilities.base64Decode('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=');
+    var file = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', 'kaf-drive-check-' + Date.now() + '.jpg'));
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    return 'OK ' + file.getUrl();
+  } catch (err) {
+    return 'ERR ' + (err && err.stack || err);
+  }
+}
