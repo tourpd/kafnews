@@ -1,0 +1,65 @@
+name: 🏹 KAF 카테고리 정보 헌터
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "수집·점수·중복제거 검증만 (저장·이슈 없음)"
+        required: false
+        default: "false"
+  schedule:
+    - cron: "15 */2 * * *"   # 매 2시간 15분 — KAF뉴스 9개 카테고리 자동 헌트
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: hunter
+  cancel-in-progress: false
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 🏷️ hunter 라벨 준비
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create hunter --repo "$GITHUB_REPOSITORY" --color "b8860b" \
+            --description "🏹 카테고리 정보 헌터 후보" --force || true
+
+      - name: 🏹 카테고리 정보 헌터 실행
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -o pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            python3 tools/category_hunter.py --dry-run | tee /tmp/hunter.out
+          else
+            python3 tools/category_hunter.py --create-issues --issue-min-score 10 --issue-max 6 | tee /tmp/hunter.out
+          fi
+          {
+            echo "### 🏹 카테고리 정보 헌터 실행 결과"
+            echo '```'
+            cat /tmp/hunter.out
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 💾 hunter_queue.json 커밋·푸시
+        if: ${{ inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "KAF News"
+          git config user.email "tourpd@naver.com"
+          git add data/hunter_queue.json
+          if git diff --cached --quiet; then
+            echo "대기열 변경 없음"
+            exit 0
+          fi
+          git commit -m "🏹 카테고리 헌터 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin main && break
+            sleep 5
+          done
