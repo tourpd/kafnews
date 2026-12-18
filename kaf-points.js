@@ -217,10 +217,12 @@
     save(); updateUI();
   }
   function updateUI() {
-    var b = $('#kptTopBal'); if (b) b.textContent = S.member ? num(S.balance) + 'P' : '';
+    // 바뀔 때만 글자를 고쳐 씁니다(#view 안의 DOM 이 바뀌면 다시 그리는 고리를 막기 위해)
+    var b = $('#kptTopBal');
+    if (b) { var bt = S.member ? num(S.balance) + 'P' : ''; if (b.textContent !== bt) b.textContent = bt; }
     var qs = document.querySelectorAll('[data-kpt-quickbal]');
-    for (var i = 0; i < qs.length; i++) qs[i].textContent = S.member ? num(S.balance) + 'P' : '+P';
-    if (modalOpen) renderModal();
+    var qt = S.member ? num(S.balance) + 'P' : '+P';
+    for (var i = 0; i < qs.length; i++) { if (qs[i].textContent !== qt) qs[i].textContent = qt; }
   }
   function syncState() {
     if (!S.phone) return;
@@ -512,7 +514,7 @@
     if (voted) {
       extra += '<p class="kpt-pollmeta">참여 ' + num(p.total) + '명 · 1인 1표 · 매일 새 투표' + (p.myComment ? ' · <b style="color:#0b4d2c">내 의견 남김</b>' : '') + '</p>';
       if (!p.myComment) {
-        extra += '<div class="kpt-opin"><input id="kptOpinion" type="text" maxlength="80" placeholder="한 줄 의견을 남기면 +50P (예: 비닐값이 너무 올랐어요)"><button type="button" data-kpt-opinion="1">의견 남기기</button></div>';
+        extra += '<div class="kpt-opin"><input id="kptOpinion" type="text" maxlength="80" placeholder="한 줄 의견 (+50P)"><button type="button" data-kpt-opinion="1">의견 남기기</button></div>';
       } else {
         extra += '<p class="kpt-done-txt">✅ 오늘 한 줄 의견을 남겼습니다. 내일 또 새 투표로 +30P!</p>';
       }
