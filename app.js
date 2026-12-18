@@ -413,9 +413,8 @@ function marketWidget(){
   const its=MK.items.slice(0,7);
   return `<section class="mk" id="mk">
     <div class="mk-h"><h2>📈 도매시세 <small>${esc(mkDay(MK.tradeDate))} 기준</small></h2><a href="#market">자세히 ›</a></div>
-    ${MK.incomplete?`<p class="mk-warn">${esc(mkDay(MK.latestDate))} 경락 자료가 아직 다 올라오지 않아 직전 거래일 기준입니다.</p>`:""}
-    <table class="mk-t"><thead><tr><th scope="col">품목</th><th scope="col">원/kg</th><th scope="col">상자</th><th scope="col">전일비</th></tr></thead><tbody>
-    ${its.map(it=>`<tr><th scope="row">${esc(it.name)}${it.thin?` <small>표본 ${it.rows}건</small>`:""}</th><td class="mk-p">${mkw(it.price)}</td><td class="mk-b">${it.boxPrice?mkw(it.boxPrice):"–"}</td><td>${mkChg(it.changePct)}</td></tr>`).join("")}
+    <table class="mk-t"><thead><tr><th scope="col">품목</th><th scope="col">원/kg</th><th scope="col">전일비</th></tr></thead><tbody>
+    ${its.map(it=>`<tr><th scope="row">${esc(it.name)}${it.thin?` <small>표본 ${it.rows}건</small>`:""}</th><td class="mk-p">${mkw(it.price)}</td><td>${mkChg(it.changePct)}</td></tr>`).join("")}
     </tbody></table>
     <p class="mk-n">전국 공영도매시장(가락·엄궁 등) 경매 실거래 물량가중 평균 · 자료 ${esc(MK.source)} · 참고용(계약·증빙 불가)</p></section>`;
 }
