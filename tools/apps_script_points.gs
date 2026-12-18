@@ -1680,8 +1680,12 @@ function kafDriveCheck() {
     var bytes = Utilities.base64Decode('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=');
     var file = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', 'kaf-drive-check-' + Date.now() + '.jpg'));
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-    return 'OK ' + file.getUrl();
+    var okMsg = 'OK ' + file.getUrl();
+    Logger.log(okMsg);
+    return okMsg;
   } catch (err) {
-    return 'ERR ' + (err && err.stack || err);
+    var errMsg = 'ERR ' + (err && err.stack || err);
+    Logger.log(errMsg);
+    return errMsg;
   }
 }
