@@ -149,6 +149,10 @@ def main():
             print("⚠️ 같은 사진 기사 %d건: %s" % (len(ids), ", ".join(ids)))
     path.write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in arts) + "\n]\n", encoding="utf-8")
     keep = {a["id"] + ".jpg" for a in arts}
+    for a in arts:  # 본문 그림(인포그래픽·삽화)은 대표 사진 정리에서 지우지 않는다(2026-12-19)
+        for p in a.get("body", []):
+            if isinstance(p, dict) and p.get("img"):
+                keep.add(pathlib.Path(p["img"]).name)
     for x in OUT.glob("*.jpg"):
         if x.name not in keep:
             x.unlink()
