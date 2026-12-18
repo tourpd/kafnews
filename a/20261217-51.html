@@ -281,10 +281,11 @@ main{padding:28px 0 56px}
 .rs-go a{border:1px solid #cfe1d5;background:#fff;color:#14452f;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:700}
 /* 지면 검색창 */
 .rk-search{display:flex;gap:8px;margin:16px 0 4px}
-.rk-search input{flex:1;border:2px solid var(--brand);background:#fff;border-radius:8px;padding:11px 14px;font:inherit;font-size:15px;color:#132a20}
+.rk-search input{flex:1;min-width:0;border:2px solid var(--brand);background:#fff;border-radius:8px;padding:11px 14px;font:inherit;font-size:15px;color:#132a20}
 .rk-search input:focus{outline:none;box-shadow:0 0 0 3px rgba(20,69,47,.14)}
 .rk-qx{border:1px solid var(--line);background:var(--wash);color:var(--sub);border-radius:8px;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer}
 .rk-dr{display:inline-block;font-size:11px;font-weight:800;color:#14452f;background:#e8f4ec;border:1px solid #c4dccd;border-radius:4px;padding:1px 6px;vertical-align:1px}
+.rk-kw{display:inline-block;font-size:11px;font-weight:600;color:#6a7c72;background:#f1f5f2;border:1px solid #d5e2da;border-radius:4px;padding:0 5px;vertical-align:1px;margin-left:3px}
 .rk-buy{display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:flex-start;align-items:flex-start;gap:6px;min-width:112px}
 .rk-buy .rlb{justify-content:center;padding:6px 11px;font-size:12.5px}
 /* 농기계 제조사 표 */
@@ -356,8 +357,46 @@ main{padding:28px 0 56px}
 .rg-kw{margin-top:14px;font-size:13px}
 .rg-kw b{margin-right:6px}
 .rg-kw a{display:inline-block;border:1px solid #ecd9a4;background:#fff;border-radius:999px;padding:3px 10px;margin:4px 5px 0 0;font-size:12px;color:#6b5210}
-.rk-ad{margin:26px 0 8px}
+.rk-ad{margin:26px 0 8px;max-width:100%;overflow:hidden}
+.rk-ad iframe{max-width:100%!important}
+body > ins{display:block;max-width:100%;overflow:hidden}
+body > ins iframe{max-width:100%!important}
 .rk-disc{font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+/* ── 2026-12-18 자사몰 다중 연결(S코트·켈팍·씨에스타·가든파머) ── */
+.rlb.own.more{background:#e8f5ed;border-color:#b9dcc6;color:#14452f;font-weight:800}
+.rlb.own.more:hover{background:#d9eee1;color:#0f3524}
+.rk-mall{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:7px;line-height:1.4}
+.rk-mall-h{font-size:10.5px;font-weight:800;color:#fff;background:#14452f;border-radius:4px;padding:1px 5px;letter-spacing:.01em}
+.rk-mall a{display:inline-flex;align-items:baseline;gap:4px;border:1px solid #c9dfd0;background:#f4faf6;color:#1d4a37;border-radius:6px;padding:2px 7px;font-size:12.5px;font-weight:700}
+.rk-mall a:hover{border-color:#14452f;background:#eaf5ee}
+.rk-mall a b{color:#b4441a;font-weight:800;font-variant-numeric:tabular-nums}
+.rgarden{margin:24px 0 8px;border:1px solid #cfe3d3;background:#f6fbf7;border-radius:12px;padding:16px 16px 12px}
+.rg-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid #14452f;padding-bottom:8px}
+.rg-h h2{font-size:20px;font-weight:900;color:#123;line-height:1.3}
+.rg-all{font-size:12.5px;font-weight:800;color:#14452f;white-space:nowrap;border-bottom:1px solid #9cc4aa;padding-bottom:1px}
+.rg-lead{font-size:13.5px;color:#33423b;line-height:1.7;margin:9px 0 12px}
+.rg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.rg-c{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #d5e5d9;border-radius:8px;padding:8px;min-width:0}
+.rg-c:hover{border-color:#14452f;box-shadow:0 4px 12px -8px rgba(20,69,47,.7)}
+.rg-c img{width:50px;height:50px;object-fit:cover;border-radius:6px;flex:none;background:#eef5ef}
+.rg-b{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rg-n{font-size:12.5px;font-weight:800;color:#143326;line-height:1.35;word-break:keep-all}
+.rg-tag{display:inline-block;margin-right:4px;padding:0 4px;border-radius:3px;background:#e2f2e7;color:#14452f;font-size:10px;font-weight:800;vertical-align:1px;line-height:1.5}
+.rg-cp{font-size:11px;color:#5a7165;line-height:1.4}
+.rg-p{font-size:12.5px;font-weight:900;color:#b4441a;font-variant-numeric:tabular-nums;margin-top:auto}
+.rg-note{font-size:11px;color:#5d7a6b;line-height:1.5;margin:9px 0 0}
+@media(max-width:1020px){.rg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+  .rgarden{padding:13px 12px 10px;margin:18px 0 6px}
+  .rg-h h2{font-size:17px}
+  .rg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .rg-c{padding:7px;gap:7px}
+  .rg-c img{width:42px;height:42px}
+  .rg-n{font-size:11.5px}
+  .rg-cp{font-size:10.5px}
+  .rg-p{font-size:12px}
+  .rk-mall a{font-size:12px;padding:2px 6px}
+}
 .gnb a.gnb-rk{background:rgba(255,217,160,.16);color:#ffd9a0;font-weight:700}
 .gnb a.gnb-rk.on{background:rgba(255,217,160,.26);color:#fff}
 
@@ -432,7 +471,7 @@ footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
   .logo{font-size:40px}
   .top,.side,.secs,.op,.hero .subs{grid-template-columns:minmax(0,1fr)}
   .top-main,.top-row{display:contents}
-  .rw{order:4;margin-top:22px;flex:none;border-radius:12px}
+  .rw{order:5;margin-top:22px;flex:none;border-radius:12px}
   .rw-h{padding:11px 13px 12px;align-items:flex-start}
   .rw-h h2{font-size:17px;gap:5px}
   .rw-fire{font-size:15px}
@@ -546,6 +585,7 @@ main{padding-bottom:0}
   .dl2-go{display:none}
   .sec-latest{display:none}
   .heads{order:3;margin-top:22px;border-top:2px solid var(--ink)}
+  .mk{order:4;margin-top:22px}
   .heads a,.heads a:first-child{padding:14px 0}
   .heads h3{font-size:18px}
   .tip{order:9;margin:26px 0 0;border:1px solid var(--line);padding:0 14px 16px}
@@ -887,6 +927,7 @@ main{padding-bottom:0}
 @media(max-width:720px){
   .mk-t.wide{font-size:12px}
   .mk-t.wide .mk-mks{display:none}
+  .mk-t.wide thead th:last-child{display:none}
   .pb-g{grid-template-columns:1fr}
 }
 
@@ -1017,7 +1058,7 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=41"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
 <script src="/kaf-comments.js?v=1" defer></script>

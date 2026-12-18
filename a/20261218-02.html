@@ -281,10 +281,11 @@ main{padding:28px 0 56px}
 .rs-go a{border:1px solid #cfe1d5;background:#fff;color:#14452f;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:700}
 /* 지면 검색창 */
 .rk-search{display:flex;gap:8px;margin:16px 0 4px}
-.rk-search input{flex:1;border:2px solid var(--brand);background:#fff;border-radius:8px;padding:11px 14px;font:inherit;font-size:15px;color:#132a20}
+.rk-search input{flex:1;min-width:0;border:2px solid var(--brand);background:#fff;border-radius:8px;padding:11px 14px;font:inherit;font-size:15px;color:#132a20}
 .rk-search input:focus{outline:none;box-shadow:0 0 0 3px rgba(20,69,47,.14)}
 .rk-qx{border:1px solid var(--line);background:var(--wash);color:var(--sub);border-radius:8px;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer}
 .rk-dr{display:inline-block;font-size:11px;font-weight:800;color:#14452f;background:#e8f4ec;border:1px solid #c4dccd;border-radius:4px;padding:1px 6px;vertical-align:1px}
+.rk-kw{display:inline-block;font-size:11px;font-weight:600;color:#6a7c72;background:#f1f5f2;border:1px solid #d5e2da;border-radius:4px;padding:0 5px;vertical-align:1px;margin-left:3px}
 .rk-buy{display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:flex-start;align-items:flex-start;gap:6px;min-width:112px}
 .rk-buy .rlb{justify-content:center;padding:6px 11px;font-size:12.5px}
 /* 농기계 제조사 표 */
@@ -356,8 +357,46 @@ main{padding:28px 0 56px}
 .rg-kw{margin-top:14px;font-size:13px}
 .rg-kw b{margin-right:6px}
 .rg-kw a{display:inline-block;border:1px solid #ecd9a4;background:#fff;border-radius:999px;padding:3px 10px;margin:4px 5px 0 0;font-size:12px;color:#6b5210}
-.rk-ad{margin:26px 0 8px}
+.rk-ad{margin:26px 0 8px;max-width:100%;overflow:hidden}
+.rk-ad iframe{max-width:100%!important}
+body > ins{display:block;max-width:100%;overflow:hidden}
+body > ins iframe{max-width:100%!important}
 .rk-disc{font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+/* ── 2026-12-18 자사몰 다중 연결(S코트·켈팍·씨에스타·가든파머) ── */
+.rlb.own.more{background:#e8f5ed;border-color:#b9dcc6;color:#14452f;font-weight:800}
+.rlb.own.more:hover{background:#d9eee1;color:#0f3524}
+.rk-mall{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:7px;line-height:1.4}
+.rk-mall-h{font-size:10.5px;font-weight:800;color:#fff;background:#14452f;border-radius:4px;padding:1px 5px;letter-spacing:.01em}
+.rk-mall a{display:inline-flex;align-items:baseline;gap:4px;border:1px solid #c9dfd0;background:#f4faf6;color:#1d4a37;border-radius:6px;padding:2px 7px;font-size:12.5px;font-weight:700}
+.rk-mall a:hover{border-color:#14452f;background:#eaf5ee}
+.rk-mall a b{color:#b4441a;font-weight:800;font-variant-numeric:tabular-nums}
+.rgarden{margin:24px 0 8px;border:1px solid #cfe3d3;background:#f6fbf7;border-radius:12px;padding:16px 16px 12px}
+.rg-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid #14452f;padding-bottom:8px}
+.rg-h h2{font-size:20px;font-weight:900;color:#123;line-height:1.3}
+.rg-all{font-size:12.5px;font-weight:800;color:#14452f;white-space:nowrap;border-bottom:1px solid #9cc4aa;padding-bottom:1px}
+.rg-lead{font-size:13.5px;color:#33423b;line-height:1.7;margin:9px 0 12px}
+.rg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.rg-c{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #d5e5d9;border-radius:8px;padding:8px;min-width:0}
+.rg-c:hover{border-color:#14452f;box-shadow:0 4px 12px -8px rgba(20,69,47,.7)}
+.rg-c img{width:50px;height:50px;object-fit:cover;border-radius:6px;flex:none;background:#eef5ef}
+.rg-b{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rg-n{font-size:12.5px;font-weight:800;color:#143326;line-height:1.35;word-break:keep-all}
+.rg-tag{display:inline-block;margin-right:4px;padding:0 4px;border-radius:3px;background:#e2f2e7;color:#14452f;font-size:10px;font-weight:800;vertical-align:1px;line-height:1.5}
+.rg-cp{font-size:11px;color:#5a7165;line-height:1.4}
+.rg-p{font-size:12.5px;font-weight:900;color:#b4441a;font-variant-numeric:tabular-nums;margin-top:auto}
+.rg-note{font-size:11px;color:#5d7a6b;line-height:1.5;margin:9px 0 0}
+@media(max-width:1020px){.rg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+  .rgarden{padding:13px 12px 10px;margin:18px 0 6px}
+  .rg-h h2{font-size:17px}
+  .rg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .rg-c{padding:7px;gap:7px}
+  .rg-c img{width:42px;height:42px}
+  .rg-n{font-size:11.5px}
+  .rg-cp{font-size:10.5px}
+  .rg-p{font-size:12px}
+  .rk-mall a{font-size:12px;padding:2px 6px}
+}
 .gnb a.gnb-rk{background:rgba(255,217,160,.16);color:#ffd9a0;font-weight:700}
 .gnb a.gnb-rk.on{background:rgba(255,217,160,.26);color:#fff}
 
@@ -432,7 +471,7 @@ footer .cp{color:#7f9289;font-size:13px;max-width:70ch}
   .logo{font-size:40px}
   .top,.side,.secs,.op,.hero .subs{grid-template-columns:minmax(0,1fr)}
   .top-main,.top-row{display:contents}
-  .rw{order:4;margin-top:22px;flex:none;border-radius:12px}
+  .rw{order:5;margin-top:22px;flex:none;border-radius:12px}
   .rw-h{padding:11px 13px 12px;align-items:flex-start}
   .rw-h h2{font-size:17px;gap:5px}
   .rw-fire{font-size:15px}
@@ -546,6 +585,7 @@ main{padding-bottom:0}
   .dl2-go{display:none}
   .sec-latest{display:none}
   .heads{order:3;margin-top:22px;border-top:2px solid var(--ink)}
+  .mk{order:4;margin-top:22px}
   .heads a,.heads a:first-child{padding:14px 0}
   .heads h3{font-size:18px}
   .tip{order:9;margin:26px 0 0;border:1px solid var(--line);padding:0 14px 16px}
@@ -887,6 +927,7 @@ main{padding-bottom:0}
 @media(max-width:720px){
   .mk-t.wide{font-size:12px}
   .mk-t.wide .mk-mks{display:none}
+  .mk-t.wide thead th:last-child{display:none}
   .pb-g{grid-template-columns:1fr}
 }
 
@@ -943,7 +984,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">지원사업</p><h1>오늘 18시에 닫힙니다…평창 반값 농자재 195억부터 고흥 25종까지 마지막 날</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-18</span></div><div class="txt"><p class="sub">12월 18일 금요일, 읍면 사무소 창구가 18시에 닫습니다. 강원 평창군 반값 농자재(총사업비 195억 원, 5,506농가)를 비롯해 전남 고흥군 식량분야 9종과 원예특작 25종, 경남 거창군 유기농업자재, 하동군 청년창업농, 경북 예천군 축산악취개선 3차까지 오늘 접수가 끝납니다. 대부분 방문 접수여서 오늘 안에 서류를 들고 읍면을 찾지 않으면 내년 사업에서 빠집니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261218-02.jpg" alt="오늘 18시에 닫힙니다…평창 반값 농자재 195억부터 고흥 25종까지 마지막 날"><figcaption>사진 iTurtle / Wikimedia Commons (CC BY-SA 3.0)</figcaption></figure><p>오늘 마감 가운데 규모가 가장 큰 것은 평창군 반값 농자재입니다. 평창군 시행지침을 보면 2027년 사업량은 5,506농가, 사업비는 195억 원입니다. 재원은 도비 7억 2,000만 원, 군비 90억 3,000만 원, 농가 자부담 97억 5,000만 원입니다. 강원특별자치도 기준에 군 예산을 더해 구매가격의 절반을 지원하는 구조입니다.</p><p>접수는 12월 1일부터 18일까지 주소지 읍면 사무소에서만 받습니다. 대상은 강원도에서 2년 이상 살면서 신청일 현재 평창군에 주민등록을 두고 실제 거주하는 농업인 중 농업경영체를 2년 이상 유지하고 1,000제곱미터 이상 경작하는 경영주입니다. 올해부터 농업 외 종합소득 기준이 3,700만 원에서 4,700만 원으로 올라 지난해 탈락한 농가도 다시 문을 두드릴 수 있습니다.</p><p>지원금은 경지면적으로 갈립니다. 논은 구간별 사업비 40만 원에서 200만 원, 보조금 20만 원에서 100만 원입니다. 밭은 사업비 100만 원에서 580만 원, 보조금 50만 원에서 290만 원으로 논보다 후합니다. 2헥타르 이상은 면적당 단가(논 제곱미터당 200원, 밭 300원)로 계산하고 사업비 상한은 3,000만 원, 보조금 상한은 1,500만 원입니다.</p><p>농민 통장에 얼마 남는지 계산해 봤습니다. 밭 0.5헥타르를 경작하는 농가가 4구간에 들어가면 사업비 260만 원, 보조금 130만 원입니다. 같은 농가가 신청서에 적은 업체에서 비료와 농약, 상토, 관수자재, 보온덮개를 사면 130만 원은 군이 업체에 주고 130만 원만 자기 돈으로 내면 됩니다. 논 0.5헥타르는 사업비 100만 원, 보조금 50만 원입니다.</p><figure class="bfig"><img src="img/p/20261218-02_a.png" alt="오늘 12월 18일 18시에 마감되는 지자체 지원사업과 마감일을 정리한 카드" loading="lazy"><figcaption>오늘 18시에 문을 닫는 사업과 22일까지 남은 사업을 갈라 두었습니다. 대부분 읍면 방문 접수입니다.</figcaption></figure><p>놓치기 쉬운 조건이 셋 있습니다. 첫째, 농자재는 내년 2월 1일부터 10월 31일 사이에 사야 지원됩니다. 그 전에 사거나 그 뒤에 사면 대상에서 빠집니다. 둘째, 신청서에 적은 희망업체 세 곳에서만 살 수 있습니다. 셋째, 확정된 위탁금을 넘겨 사면 초과분은 전액 자기 부담입니다. 문의는 평창군 농산물유통과 농산지원팀(033-330-1350, 1342)입니다.</p><p>전남 고흥군은 오늘 18시까지 두 갈래를 받습니다. 식량분야 9종은 개량 물꼬, 농업용수로 개폐시설, 생산비 절감 자재 등이고, 원예특작분야는 과수 7종, 시설원예 9종, 노지채소 9종을 합쳐 25종입니다. 원예특작은 12월 1일 09시부터 18일 18시까지, 사업대상지 읍면사무소 산업팀에 직접 가서 접수합니다. 농업 외 종합소득 4,700만 원 미만, 재배면적 1,000제곱미터 이상, 국세·지방세 체납이 없어야 합니다.</p><p>경남 거창군 유기농업자재 지원도 오늘 끝납니다. 2027년 사업으로 유기농업자재와 녹비종자 구입비를 보조 50%, 자부담 50%로 지원하고 일반농가는 헥타르당 100만 원이 한도입니다. 토양검정 결과를 내야 하고, 올해 친환경인증 농가는 내년 1월에 따로 열리는 친환경농산물 생산자재 지원(보조 70~80%)으로 가는 편이 유리합니다. 접수는 농지 소재지 읍면 경제산업담당, 문의는 055-940-8203입니다.</p><p>축산 쪽은 경북 예천군 축산악취개선사업 3차가 12월 17일부터 18일까지만 접수합니다. 사업비 5,000만 원 규모로 보조 40%, 융자 50%, 자부담 10%입니다. 가축분뇨 처리와 악취저감 장비, 경축순환농업 시설이 대상이고 축산업 허가·등록 농가만 신청할 수 있습니다. 이 사업은 12월 22일까지 사업을 완료해야 하므로 오늘 신청하면서 시공 일정까지 함께 확인해야 합니다. 문의는 예천군 축산과 친환경축산팀(054-650-6281)입니다.</p><figure class="bfig"><img src="img/p/20261218-02_b.png" alt="평창군 반값 농자재 구간별 보조금과 사업 일정을 정리한 카드" loading="lazy"><figcaption>평창은 논보다 밭 단가가 높습니다. 0.5헥타르 밭이면 보조금 130만 원, 논이면 50만 원입니다. 자료: 평창군 2027년 반값 농자재 지원사업 시행지침(안)</figcaption></figure><p>청년농 사업은 오늘과 22일로 갈립니다. 경남 하동군 청년창업농 맞춤형 지원은 18세에서 49세 청년농업인과 농업법인을 대상으로 오늘까지 접수합니다. 밀양시는 22일까지, 남해군도 22일 18시까지입니다. 시설농업은 개소당 6억 원, 노지농업과 체험·가공은 3억 원, 기타는 2억 원 한도로 절반을 지원합니다. 남해는 남해군농업기술센터 농축산과 인력육성팀(055-860-3928)에서 방문 접수만 받습니다.</p><p>오늘 못 넣으면 끝이 아니라 다음 주가 시작입니다. 2027년 사업 공고가 내년 1월에 몰려 있고, 12월 하순에도 마감이 남아 있습니다. 지금 할 일은 두 가지입니다. 기업마당과 농업e지에서 우리 지역 공고를 알림으로 걸어 두고, 읍면 담당자에게 내 농지 면적과 품목을 한 번 정리해 전화로 알려 두는 것입니다. 담당자가 다음 공고를 열 때 우리 농가를 먼저 떠올리게 하는 것이 가장 싼 준비입니다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFl2efjvU" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>카스</b><span class="pb-n">디지털 온습도계 T023</span><span class="pb-cp">하우스·축사 온습도 확인용. 로켓배송·평점 4.7</span><span class="pb-f"><span class="pb-p">9,870원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128361">기업마당 [강원] 평창군 2027년 반값 농자재 지원사업 신청 공고 (공고 원문·시행지침)</a></li><li><a href="https://www.beaconoi.io/programs/%EC%9E%90%EA%B8%88-%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-2027%EB%85%84-%EC%9B%90%EC%98%88%ED%8A%B9%EC%9E%91%EB%B6%84%EC%95%BC-%EC%82%AC%EC%97%85%EC%8B%A0%EC%B2%AD%E3%86%8D%EC%A0%91%EC%88%98-%EA%B3%B5%EA%B3%A0-a05aa54e">기업마당 [전남광주] 고흥군 2027년 원예특작분야 사업신청·접수 공고</a></li><li><a href="https://www.beaconoi.io/programs/%EC%9E%90%EA%B8%88-%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EA%B3%A0%ED%9D%A5%EA%B5%B0-2027%EB%85%84-%EC%8B%9D%EB%9F%89%EB%B6%84%EC%95%BC-%EC%A7%80%EC%9B%90-%EC%82%AC%EC%97%85-%EC%8B%A0%EC%B2%AD%E3%86%8D%EC%A0%91%EC%88%98-%EA%B3%B5%EA%B3%A0-9b1f5020">기업마당 [전남광주] 고흥군 2027년 식량분야 지원 사업 신청·접수 공고</a></li><li><a href="https://jagm.kr/notices/6f0c63fd-da50-41d3-8a79-32242dc02a90">자금24 [경남] 거창군 2027년 유기농업자재 지원사업 신청 공고</a></li><li><a href="https://ycg.kr/open.content/ko/administrative/news/announcement/?dn=&amp;id=32360">예천군 고시공고 제2026-1625호 2026년 축산악취개선사업 3차 공고 (2026-12-17)</a></li><li><a href="https://kokjiwon.com/notice/biz-PBLN_000000000128184/">콕지원 [경남] 하동군 2027년 청년창업농 맞춤형 지원사업 신청 공고</a></li><li><a href="https://richway-biz.com/insights/namhae-youth-farm-startup-2027">리치웨이 [경남] 남해군 2027년 청년농업인 창농 시설·장비 지원 (12-22 18시 마감)</a></li><li><a href="https://www.beaconoi.io/programs/%EC%B0%BD%EC%97%85-%EA%B2%BD%EB%82%A8-%EB%B0%80%EC%96%91%EC%8B%9C-2027%EB%85%84-%EC%B2%AD%EB%85%84%EC%B0%BD%EC%97%85%EB%86%8D-%EB%A7%9E%EC%B6%A4%ED%98%95%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85-%EC%8B%A0%EC%B2%AD-%EA%B3%B5%EA%B3%A0-5665dc35">비코노이 [경남] 밀양시 2027년 청년창업농 맞춤형지원사업 신청 공고</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">지원사업</p><h1>오늘 18시에 닫힙니다…평창 반값 농자재 195억부터 고흥 25종까지 마지막 날</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-18</span></div><div class="txt"><p class="sub">12월 18일 금요일, 읍면 사무소 창구가 18시에 닫습니다. 강원 평창군 반값 농자재(총사업비 195억 원, 5,506농가)를 비롯해 전남 고흥군 식량분야 9종과 원예특작 25종, 경남 거창군 유기농업자재, 하동군 청년창업농, 경북 예천군 축산악취개선 3차까지 오늘 접수가 끝납니다. 대부분 방문 접수여서 오늘 안에 서류를 들고 읍면을 찾지 않으면 내년 사업에서 빠집니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261218-02.jpg" alt="오늘 18시에 닫힙니다…평창 반값 농자재 195억부터 고흥 25종까지 마지막 날"><figcaption>사진 iTurtle / Wikimedia Commons (CC BY-SA 3.0)</figcaption></figure><p>오늘 마감 가운데 규모가 가장 큰 것은 평창군 반값 농자재입니다. 평창군 시행지침을 보면 2027년 사업량은 5,506농가, 사업비는 195억 원입니다. 재원은 도비 7억 2,000만 원, 군비 90억 3,000만 원, 농가 자부담 97억 5,000만 원입니다. 강원특별자치도 기준에 군 예산을 더해 구매가격의 절반을 지원하는 구조입니다.</p><p>접수는 12월 1일부터 18일까지 주소지 읍면 사무소에서만 받습니다. 대상은 강원도에서 2년 이상 살면서 신청일 현재 평창군에 주민등록을 두고 실제 거주하는 농업인 중 농업경영체를 2년 이상 유지하고 1,000제곱미터 이상 경작하는 경영주입니다. 올해부터 농업 외 종합소득 기준이 3,700만 원에서 4,700만 원으로 올라 지난해 탈락한 농가도 다시 문을 두드릴 수 있습니다.</p><p>지원금은 경지면적으로 갈립니다. 논은 구간별 사업비 40만 원에서 200만 원, 보조금 20만 원에서 100만 원입니다. 밭은 사업비 100만 원에서 580만 원, 보조금 50만 원에서 290만 원으로 논보다 후합니다. 2헥타르 이상은 면적당 단가(논 제곱미터당 200원, 밭 300원)로 계산하고 사업비 상한은 3,000만 원, 보조금 상한은 1,500만 원입니다.</p><p>농민 통장에 얼마 남는지 계산해 봤습니다. 밭 0.5헥타르를 경작하는 농가가 4구간에 들어가면 사업비 260만 원, 보조금 130만 원입니다. 같은 농가가 신청서에 적은 업체에서 비료와 농약, 상토, 관수자재, 보온덮개를 사면 130만 원은 군이 업체에 주고 130만 원만 자기 돈으로 내면 됩니다. 논 0.5헥타르는 사업비 100만 원, 보조금 50만 원입니다.</p><figure class="bfig"><img src="img/p/20261218-02_a.png" alt="오늘 12월 18일 18시에 마감되는 지자체 지원사업과 마감일을 정리한 카드" loading="lazy"><figcaption>오늘 18시에 문을 닫는 사업과 22일까지 남은 사업을 갈라 두었습니다. 대부분 읍면 방문 접수입니다.</figcaption></figure><p>놓치기 쉬운 조건이 셋 있습니다. 첫째, 농자재는 내년 2월 1일부터 10월 31일 사이에 사야 지원됩니다. 그 전에 사거나 그 뒤에 사면 대상에서 빠집니다. 둘째, 신청서에 적은 희망업체 세 곳에서만 살 수 있습니다. 셋째, 확정된 위탁금을 넘겨 사면 초과분은 전액 자기 부담입니다. 문의는 평창군 농산물유통과 농산지원팀(033-330-1350, 1342)입니다.</p><p>전남 고흥군은 오늘 18시까지 두 갈래를 받습니다. 식량분야 9종은 개량 물꼬, 농업용수로 개폐시설, 생산비 절감 자재 등이고, 원예특작분야는 과수 7종, 시설원예 9종, 노지채소 9종을 합쳐 25종입니다. 원예특작은 12월 1일 09시부터 18일 18시까지, 사업대상지 읍면사무소 산업팀에 직접 가서 접수합니다. 농업 외 종합소득 4,700만 원 미만, 재배면적 1,000제곱미터 이상, 국세·지방세 체납이 없어야 합니다.</p><p>경남 거창군 유기농업자재 지원도 오늘 끝납니다. 2027년 사업으로 유기농업자재와 녹비종자 구입비를 보조 50%, 자부담 50%로 지원하고 일반농가는 헥타르당 100만 원이 한도입니다. 토양검정 결과를 내야 하고, 올해 친환경인증 농가는 내년 1월에 따로 열리는 친환경농산물 생산자재 지원(보조 70~80%)으로 가는 편이 유리합니다. 접수는 농지 소재지 읍면 경제산업담당, 문의는 055-940-8203입니다.</p><p>축산 쪽은 경북 예천군 축산악취개선사업 3차가 12월 17일부터 18일까지만 접수합니다. 사업비 5,000만 원 규모로 보조 40%, 융자 50%, 자부담 10%입니다. 가축분뇨 처리와 악취저감 장비, 경축순환농업 시설이 대상이고 축산업 허가·등록 농가만 신청할 수 있습니다. 이 사업은 12월 22일까지 사업을 완료해야 하므로 오늘 신청하면서 시공 일정까지 함께 확인해야 합니다. 문의는 예천군 축산과 친환경축산팀(054-650-6281)입니다.</p><figure class="bfig"><img src="img/p/20261218-02_b.png" alt="평창군 반값 농자재 구간별 보조금과 사업 일정을 정리한 카드" loading="lazy"><figcaption>평창은 논보다 밭 단가가 높습니다. 0.5헥타르 밭이면 보조금 130만 원, 논이면 50만 원입니다. 자료: 평창군 2027년 반값 농자재 지원사업 시행지침(안)</figcaption></figure><p>청년농 사업은 오늘과 22일로 갈립니다. 경남 하동군 청년창업농 맞춤형 지원은 18세에서 49세 청년농업인과 농업법인을 대상으로 오늘까지 접수합니다. 밀양시는 22일까지, 남해군도 22일 18시까지입니다. 시설농업은 개소당 6억 원, 노지농업과 체험·가공은 3억 원, 기타는 2억 원 한도로 절반을 지원합니다. 남해는 남해군농업기술센터 농축산과 인력육성팀(055-860-3928)에서 방문 접수만 받습니다.</p><p>오늘 못 넣으면 끝이 아니라 다음 주가 시작입니다. 2027년 사업 공고가 내년 1월에 몰려 있고, 12월 하순에도 마감이 남아 있습니다. 지금 할 일은 두 가지입니다. 기업마당과 농업e지에서 우리 지역 공고를 알림으로 걸어 두고, 읍면 담당자에게 내 농지 면적과 품목을 한 번 정리해 전화로 알려 두는 것입니다. 담당자가 다음 공고를 열 때 우리 농가를 먼저 떠올리게 하는 것이 가장 싼 준비입니다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFl2efjvU" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>카스</b><span class="pb-n">디지털 온습도계 T023</span><span class="pb-cp">하우스·축사 온습도 확인용. 로켓배송·평점 4.7</span><span class="pb-f"><span class="pb-p">9,870원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a><a class="pb-c" href="https://kaftv24.cafe24.com/product/에스코트-20kg-6개월-완효성-비료/132/category/1/display/2/" target="_blank" rel="noopener sponsored"><img src="https://kaftv24.cafe24.com/web/product/big/202602/66ae3065676c1f0504faec88e34e1fad.png" alt="에스코트 20kg (6개월 완효성)" loading="lazy"><span class="pb-b"><b>도프 DOF</b><span class="pb-n">에스코트 20kg (6개월 완효성)</span><span class="pb-cp">1회 시비로 5~6개월 지속. 고추·과수·노지·시설 밑거름</span><span class="pb-f"><span class="pb-p">93,500원</span><span class="pb-go">자사몰 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128361">기업마당 [강원] 평창군 2027년 반값 농자재 지원사업 신청 공고 (공고 원문·시행지침)</a></li><li><a href="https://www.beaconoi.io/programs/%EC%9E%90%EA%B8%88-%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-2027%EB%85%84-%EC%9B%90%EC%98%88%ED%8A%B9%EC%9E%91%EB%B6%84%EC%95%BC-%EC%82%AC%EC%97%85%EC%8B%A0%EC%B2%AD%E3%86%8D%EC%A0%91%EC%88%98-%EA%B3%B5%EA%B3%A0-a05aa54e">기업마당 [전남광주] 고흥군 2027년 원예특작분야 사업신청·접수 공고</a></li><li><a href="https://www.beaconoi.io/programs/%EC%9E%90%EA%B8%88-%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EA%B3%A0%ED%9D%A5%EA%B5%B0-2027%EB%85%84-%EC%8B%9D%EB%9F%89%EB%B6%84%EC%95%BC-%EC%A7%80%EC%9B%90-%EC%82%AC%EC%97%85-%EC%8B%A0%EC%B2%AD%E3%86%8D%EC%A0%91%EC%88%98-%EA%B3%B5%EA%B3%A0-9b1f5020">기업마당 [전남광주] 고흥군 2027년 식량분야 지원 사업 신청·접수 공고</a></li><li><a href="https://jagm.kr/notices/6f0c63fd-da50-41d3-8a79-32242dc02a90">자금24 [경남] 거창군 2027년 유기농업자재 지원사업 신청 공고</a></li><li><a href="https://ycg.kr/open.content/ko/administrative/news/announcement/?dn=&amp;id=32360">예천군 고시공고 제2026-1625호 2026년 축산악취개선사업 3차 공고 (2026-12-17)</a></li><li><a href="https://kokjiwon.com/notice/biz-PBLN_000000000128184/">콕지원 [경남] 하동군 2027년 청년창업농 맞춤형 지원사업 신청 공고</a></li><li><a href="https://richway-biz.com/insights/namhae-youth-farm-startup-2027">리치웨이 [경남] 남해군 2027년 청년농업인 창농 시설·장비 지원 (12-22 18시 마감)</a></li><li><a href="https://www.beaconoi.io/programs/%EC%B0%BD%EC%97%85-%EA%B2%BD%EB%82%A8-%EB%B0%80%EC%96%91%EC%8B%9C-2027%EB%85%84-%EC%B2%AD%EB%85%84%EC%B0%BD%EC%97%85%EB%86%8D-%EB%A7%9E%EC%B6%A4%ED%98%95%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85-%EC%8B%A0%EC%B2%AD-%EA%B3%B5%EA%B3%A0-5665dc35">비코노이 [경남] 밀양시 2027년 청년창업농 맞춤형지원사업 신청 공고</a></li></ul></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1017,7 +1058,7 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=41"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
