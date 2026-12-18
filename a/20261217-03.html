@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>내년 시행 농산물가격안정제, 6개 권역 2차 설명회…16일 전라권부터</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">농림축산식품부가 내년부터 시행하는 농산물가격안정제의 현장 정착을 위해 12월 16일 전라권을 시작으로 전국 6개 권역에서 2차 설명회를 엽니다. 지방정부 담당자와 생산자단체가 대상입니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-03.jpg" alt="내년 시행 농산물가격안정제, 6개 권역 2차 설명회…16일 전라권부터"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>농림축산식품부는 농산물가격안정제를 차질 없이 시행하기 위한 제2차 권역별 설명회를 12월 16일 전라권부터 전국 6개 권역에서 연다고 밝혔습니다. 지난 10월 1차 설명회에 이은 자리로, 지방정부 담당자와 생산자단체가 참석 대상입니다.</p><p>설명회에서는 가격안정제의 세부 운영방안과 사업 추진 절차, 농산물 안정 생산·공급지원사업의 운영방안, 2027년 사업 시행 지침에서 바뀌는 주요 내용을 다룹니다. 농식품부는 적정 재배면적 관리 같은 선제적 수급관리를 지방정부·생산자단체와 함께 하겠다는 방침입니다.</p><p>제도를 받칠 재정과 인력도 바뀝니다. 내년부터 농지관리기금, 농산물가격안정기금, 자유무역협정이행지원기금이 농업발전기금으로 합쳐져 운용되고, 농업 비중이 높은 105개 지방정부에는 전담 인력이 보강됐습니다.</p><p>대상 품목과 가입 절차, 신청 기간은 이번 발표에 나오지 않았습니다. 내년 참여를 생각하는 농가는 소속 생산자단체나 시·군 농정 부서에 설명회 내용과 2027년 시행 지침을 문의해 두는 것이 좋습니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mafra.go.kr">농림축산식품부 보도자료 (2026-12-16, 농산물가격안정제 제2차 권역별 설명회)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>내년 시행 농산물가격안정제, 6개 권역 2차 설명회…16일 전라권부터</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">농림축산식품부가 내년부터 시행하는 농산물가격안정제의 현장 정착을 위해 12월 16일 전라권을 시작으로 전국 6개 권역에서 2차 설명회를 엽니다. 지방정부 담당자와 생산자단체가 대상입니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-03.jpg" alt="내년 시행 농산물가격안정제, 6개 권역 2차 설명회…16일 전라권부터"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>농림축산식품부는 농산물가격안정제를 차질 없이 시행하기 위한 제2차 권역별 설명회를 12월 16일 전라권부터 전국 6개 권역에서 연다고 밝혔습니다. 지난 10월 1차 설명회에 이은 자리로, 지방정부 담당자와 생산자단체가 참석 대상입니다.</p><p>설명회에서는 가격안정제의 세부 운영방안과 사업 추진 절차, 농산물 안정 생산·공급지원사업의 운영방안, 2027년 사업 시행 지침에서 바뀌는 주요 내용을 다룹니다. 농식품부는 적정 재배면적 관리 같은 선제적 수급관리를 지방정부·생산자단체와 함께 하겠다는 방침입니다.</p><p>제도를 받칠 재정과 인력도 바뀝니다. 내년부터 농지관리기금, 농산물가격안정기금, 자유무역협정이행지원기금이 농업발전기금으로 합쳐져 운용되고, 농업 비중이 높은 105개 지방정부에는 전담 인력이 보강됐습니다.</p><p>대상 품목과 가입 절차, 신청 기간은 이번 발표에 나오지 않았습니다. 내년 참여를 생각하는 농가는 소속 생산자단체나 시·군 농정 부서에 설명회 내용과 2027년 시행 지침을 문의해 두는 것이 좋습니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mafra.go.kr">농림축산식품부 보도자료 (2026-12-16, 농산물가격안정제 제2차 권역별 설명회)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261217-03"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

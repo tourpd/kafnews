@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>내년 계절근로자 11만7064명 배정…어업은 김 등 15개 품목서 전반으로</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-18</span></div><div class="txt"><p class="sub">농림축산식품부·법무부·해양수산부가 12월 17일 2027년 외국인 계절근로자 11만 7,064명을 배정했습니다. 이 가운데 9만 5,764명이 146개 지방정부의 농가와 어가로 가고, 어업 허용 품목은 계절성 수산물 전반으로 넓어집니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261218-06.jpg" alt="내년 계절근로자 11만7064명 배정…어업은 김 등 15개 품목서 전반으로"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>세 부처는 제3차 계절근로 정책협의회를 열어 2027년 외국인 계절근로자 배정 규모를 11만 7,064명으로 정했다고 12월 17일 밝혔습니다. 올해 배정 11만 7,113명과 거의 같은 수준입니다. 농가·어가에 직접 배정되는 인원은 9만 5,764명으로, 농업 8만 6,914명과 어업 8,850명입니다.</p><p>나머지 2만 1,300명은 공공형 계절근로 7,300명, 농작업 위탁형 1,500명, 긴급 인력 수요 대응 1만 2,500명으로 나뉩니다. 공공형 계절근로에 참여하는 농협은 올해 142곳에서 내년 200곳으로 늘어납니다. 하루 단위로 일손을 빌려 쓰는 소농에게는 공공형이 넓어지는 것이 가장 직접적인 변화입니다.</p><p>배정은 지방정부가 신청한 인력 수요와 도입·운영 실적, 관리 역량을 따져 정했습니다. 운영률이 높고 중대 위반이 없는 시군은 신청 인원을 폭넓게 반영받았고, 운영률이 낮은 시군은 올해 실제 운영 인원을 기준으로 받았습니다. 2028년부터는 시군의 계절근로 전담 인력 규모에 따라 배정 상한이 정해집니다.</p><p>어업 분야는 지금까지 김 등 15개 품목에서만 쓸 수 있었으나 앞으로 계절성 수산물 전반으로 넓히고, 육상·해상 작업 범위도 현장 수요에 맞춰 확대할 예정입니다. 내년 계절근로자를 쓰려는 농가와 어가는 주소지 시군 계절근로 담당 부서나 지역 농협에 배정 인원과 신청 시기를 먼저 확인해 두는 것이 좋습니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mafra.go.kr/bbs/home/792/582640/artclView.do">농림축산식품부 보도자료 (2026-12-17)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>내년 계절근로자 11만7064명 배정…어업은 김 등 15개 품목서 전반으로</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-18</span></div><div class="txt"><p class="sub">농림축산식품부·법무부·해양수산부가 12월 17일 2027년 외국인 계절근로자 11만 7,064명을 배정했습니다. 이 가운데 9만 5,764명이 146개 지방정부의 농가와 어가로 가고, 어업 허용 품목은 계절성 수산물 전반으로 넓어집니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261218-06.jpg" alt="내년 계절근로자 11만7064명 배정…어업은 김 등 15개 품목서 전반으로"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>세 부처는 제3차 계절근로 정책협의회를 열어 2027년 외국인 계절근로자 배정 규모를 11만 7,064명으로 정했다고 12월 17일 밝혔습니다. 올해 배정 11만 7,113명과 거의 같은 수준입니다. 농가·어가에 직접 배정되는 인원은 9만 5,764명으로, 농업 8만 6,914명과 어업 8,850명입니다.</p><p>나머지 2만 1,300명은 공공형 계절근로 7,300명, 농작업 위탁형 1,500명, 긴급 인력 수요 대응 1만 2,500명으로 나뉩니다. 공공형 계절근로에 참여하는 농협은 올해 142곳에서 내년 200곳으로 늘어납니다. 하루 단위로 일손을 빌려 쓰는 소농에게는 공공형이 넓어지는 것이 가장 직접적인 변화입니다.</p><p>배정은 지방정부가 신청한 인력 수요와 도입·운영 실적, 관리 역량을 따져 정했습니다. 운영률이 높고 중대 위반이 없는 시군은 신청 인원을 폭넓게 반영받았고, 운영률이 낮은 시군은 올해 실제 운영 인원을 기준으로 받았습니다. 2028년부터는 시군의 계절근로 전담 인력 규모에 따라 배정 상한이 정해집니다.</p><p>어업 분야는 지금까지 김 등 15개 품목에서만 쓸 수 있었으나 앞으로 계절성 수산물 전반으로 넓히고, 육상·해상 작업 범위도 현장 수요에 맞춰 확대할 예정입니다. 내년 계절근로자를 쓰려는 농가와 어가는 주소지 시군 계절근로 담당 부서나 지역 농협에 배정 인원과 신청 시기를 먼저 확인해 두는 것이 좋습니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mafra.go.kr/bbs/home/792/582640/artclView.do">농림축산식품부 보도자료 (2026-12-17)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261218-06"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

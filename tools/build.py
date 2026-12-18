@@ -174,10 +174,15 @@ def main():
                       for s in a.get("src", []))
         body = ("<article class=\"art\"><p class=\"crumb\">%s</p><h1>%s</h1>"
                 "<div class=\"by meta\"><span>%s</span><span>입력 %s</span></div>"
-                "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"><figcaption>%s</figcaption></figure>%s%s%s</div></article>"
+                "<div class=\"txt\"><p class=\"sub\">%s</p><figure class=\"afig\"><img src=\"%s\" alt=\"%s\"><figcaption>%s</figcaption></figure>%s%s%s%s</div></article>"
                 % (e(CATS.get(a["cat"], "")), e(a["title"]), NAME, e(a["date"]), e(a["lead"]), e(img), e(a["title"]), e(cap),
                    body_html(a), prod_html(a, PR),
-                   ("<div class=\"srcbox\"><b>근거 자료</b><ul>%s</ul></div>" % src) if src else ""))
+                   ("<div class=\"srcbox\"><b>근거 자료</b><ul>%s</ul></div>" % src) if src else "",
+                   # 기사 완독 도장(+30P) · 오늘의 농사 O/X 퀴즈(+50P) — kaf-points.js 가 동작을 맡는다
+                   ("<div class=\"kpt-read\" data-kpt-read=\"%s\"><div class=\"kpt-read-t\"><b>📖 이 기사 다 읽고 +30P 받기</b>"
+                    "<span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div>"
+                    "<button type=\"button\" class=\"kpt-read-btn\" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div>"
+                    "<div id=\"kptQuizMount\" class=\"kpt-mount\"></div>" % e(a["id"]))))
         page = region(tpl, "HEAD", head("%s - %s" % (a["title"], NAME), a["lead"], url, img, extra))
         page = region(page, "VIEW", body)
         (out / (a["id"] + ".html")).write_text(page, encoding="utf-8")

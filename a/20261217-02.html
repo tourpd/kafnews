@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>양식 히트펌프·산소공급기 등 수산기자재 151종…신기술은 최장 6년 자금 지원</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">해양수산부가 수산기자재산업법 시행령·시행규칙 제정안을 12월 17일부터 내년 1월 26일까지 입법예고합니다. 양식용 히트펌프와 산소공급기 등 151종이 지원 대상 기자재로 정해지고, 신기술 기자재는 생산·구입 자금을 최장 6년까지 지원받을 수 있게 됩니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-02.jpg" alt="양식 히트펌프·산소공급기 등 수산기자재 151종…신기술은 최장 6년 자금 지원"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>해양수산부는 12월 16일 수산기자재산업 육성 및 스마트화 촉진에 관한 법률의 시행령과 시행규칙 제정안을 발표했습니다. 이 법은 2026년 3월 31일 공포돼 2027년 4월 1일부터 시행되며, 이번 제정안은 시행에 필요한 세부 기준을 정하는 후속 조치입니다. 입법예고 기간은 12월 17일부터 2027년 1월 26일까지입니다.</p><p>제정안은 지원 대상이 되는 수산기자재를 151종으로 정했습니다. 어선어업에서는 양망기, 집어장치, 어획물 자동탈락기가, 양식에서는 사료공급기, 양식용 히트펌프, 산소공급기가 들어갑니다. 수산물 절단기와 건조기 같은 가공 장비, 포장기와 라벨부착기 같은 유통 장비도 포함됩니다.</p><p>국내에서 처음 개발했거나 해외 기술을 크게 개량한 기자재는 신기술 수산기자재로 지정받을 수 있고, 이를 생산하거나 구입하는 사람에게 최장 6년간 자금을 지원할 수 있도록 했습니다. 기자재 임대사업 기준도 담겼는데, 여성 수산인, 65세 이상 고령 수산인, 장애인, 기초생활수급자, 차상위계층에게 우선 임대할 수 있습니다. 품질인증과 사후관리, 안전교육, 수산기자재 클러스터 지정 절차도 함께 정해졌습니다.</p><p>지원 금액과 임대료 기준 같은 세부 수치는 이번 발표에 나오지 않았습니다. 장비 구입이나 임대를 계획하는 어가와 양식장은 해수부 누리집에서 제정안 전문을 확인하고, 의견이 있으면 2027년 1월 26일까지 해수부 소득복지과나 국민참여입법센터 누리집에 내면 됩니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mof.go.kr">해양수산부 보도자료 (2026-12-16, 수산기자재산업법 시행령·시행규칙 제정안 입법예고)</a></li><li><a href="https://opinion.lawmaking.go.kr">국민참여입법센터</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>양식 히트펌프·산소공급기 등 수산기자재 151종…신기술은 최장 6년 자금 지원</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">해양수산부가 수산기자재산업법 시행령·시행규칙 제정안을 12월 17일부터 내년 1월 26일까지 입법예고합니다. 양식용 히트펌프와 산소공급기 등 151종이 지원 대상 기자재로 정해지고, 신기술 기자재는 생산·구입 자금을 최장 6년까지 지원받을 수 있게 됩니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-02.jpg" alt="양식 히트펌프·산소공급기 등 수산기자재 151종…신기술은 최장 6년 자금 지원"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>해양수산부는 12월 16일 수산기자재산업 육성 및 스마트화 촉진에 관한 법률의 시행령과 시행규칙 제정안을 발표했습니다. 이 법은 2026년 3월 31일 공포돼 2027년 4월 1일부터 시행되며, 이번 제정안은 시행에 필요한 세부 기준을 정하는 후속 조치입니다. 입법예고 기간은 12월 17일부터 2027년 1월 26일까지입니다.</p><p>제정안은 지원 대상이 되는 수산기자재를 151종으로 정했습니다. 어선어업에서는 양망기, 집어장치, 어획물 자동탈락기가, 양식에서는 사료공급기, 양식용 히트펌프, 산소공급기가 들어갑니다. 수산물 절단기와 건조기 같은 가공 장비, 포장기와 라벨부착기 같은 유통 장비도 포함됩니다.</p><p>국내에서 처음 개발했거나 해외 기술을 크게 개량한 기자재는 신기술 수산기자재로 지정받을 수 있고, 이를 생산하거나 구입하는 사람에게 최장 6년간 자금을 지원할 수 있도록 했습니다. 기자재 임대사업 기준도 담겼는데, 여성 수산인, 65세 이상 고령 수산인, 장애인, 기초생활수급자, 차상위계층에게 우선 임대할 수 있습니다. 품질인증과 사후관리, 안전교육, 수산기자재 클러스터 지정 절차도 함께 정해졌습니다.</p><p>지원 금액과 임대료 기준 같은 세부 수치는 이번 발표에 나오지 않았습니다. 장비 구입이나 임대를 계획하는 어가와 양식장은 해수부 누리집에서 제정안 전문을 확인하고, 의견이 있으면 2027년 1월 26일까지 해수부 소득복지과나 국민참여입법센터 누리집에 내면 됩니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mof.go.kr">해양수산부 보도자료 (2026-12-16, 수산기자재산업법 시행령·시행규칙 제정안 입법예고)</a></li><li><a href="https://opinion.lawmaking.go.kr">국민참여입법센터</a></li></ul></div><div class="kpt-read" data-kpt-read="20261217-02"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

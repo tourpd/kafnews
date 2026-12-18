@@ -621,6 +621,33 @@ function mountTopCarousel(root){
   vp.addEventListener("pointerup",endDrag);
   vp.addEventListener("pointercancel",endDrag);
 }
+/* ── 🎁 KAF뉴스 포인트 참여 (kaf-points.js 가 그립니다) — 빠른 참여 줄 · 홈 참여 구역 · 기사 완독 도장 ── */
+function kptQuickBar(){
+  return `<div class="kpt-quick" role="navigation" aria-label="포인트 참여">
+    <button type="button" class="kpt-qb" data-kpt-open="report"><span>📸</span>현장 제보 <b>+200P</b></button>
+    <button type="button" class="kpt-qb" data-kpt-scroll="kptPollMount"><span>🗳️</span>오늘의 투표 <b>+30P</b></button>
+    <button type="button" class="kpt-qb" data-kpt-scroll="kptQuizMount"><span>✅</span>농사 O/X 퀴즈 <b>+50P</b></button>
+    <button type="button" class="kpt-qb" data-kpt-open="wallet"><span>🎁</span>내 포인트 <b data-kpt-quickbal>+P</b></button>
+  </div>`;
+}
+function kptHomeZone(){
+  return `<section class="kpt-zone" aria-label="오늘의 참여">
+    <div class="kpt-report">
+      <div><p class="kpt-kicker">📸 현장 제보 · 농사 사진</p><h2>밭에서 겪은 일, 사진 한 장으로 알려 주세요</h2><p>제보를 보내면 <b>+200P</b>, 기사에 채택되면 <b>+1,000P</b>를 더 드립니다.</p></div>
+      <button type="button" class="kpt-btn" data-kpt-open="report">제보하고 +200P 받기</button>
+    </div>
+    <div class="kpt-grid">
+      <div id="kptPollMount" class="kpt-mount"></div>
+      <div id="kptQuizMount" class="kpt-mount"></div>
+    </div>
+  </section>`;
+}
+function kptReadBlock(a){
+  return `<div class="kpt-read" data-kpt-read="${esc(a.id)}">
+    <div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div>
+    <button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button>
+  </div>`;
+}
 function home(){
   const L=A.filter(live);
   if(!L.length)return `<p class="empty">기사를 준비하고 있습니다.</p>`;
@@ -637,7 +664,7 @@ function home(){
       <a class="lead" href="#a-${l[0].id}">${aph(l[0])}<h3 class="t">${esc(l[0].title)}</h3><p class="meta">${esc(l[0].lead)}</p></a>
       ${l.length>1?`<ul>${l.slice(1,4).map(a=>`<li><a class="t" href="#a-${a.id}">${esc(a.title)}</a></li>`).join("")}</ul>`:""}</section>`}).join("");
   const voice=vsec("voice"),news=vsec("news"),shorts=vsec("shorts");
-  return `<div class="top">
+  return `${kptQuickBar()}<div class="top">
     <div class="top-main">
     <div class="top-row">
     <article class="hero">${car?topCarousel(slides):`<a href="#a-${h.id}">${aph(h)}<h2 class="t">${esc(h.title)}</h2><p>${esc(h.lead)}</p></a>`}
@@ -649,6 +676,7 @@ function home(){
     </div>
     ${side()}
   </div>
+  ${kptHomeZone()}
   ${podHome()}
   ${adsOf("band").slice(0,1).map(adBand).join("")}
   <div class="secs">${secs}</div>
@@ -684,6 +712,8 @@ function art(a){
       ${a.sponsored?"":adsOf("article").slice(0,1).map(adBand).join("")}
       ${src?`<div class="srcbox"><b>근거 자료</b><ul>${src}</ul></div>`:""}
       <div class="share"><button class="k" data-share="${a.id}">이 기사 보내기</button><button data-copy="${a.id}">주소 복사</button></div>
+      ${kptReadBlock(a)}
+      <div id="kptQuizMount" class="kpt-mount"></div>
     </div></article>${side()}</div>`;
 }
 /* 댓글 여론 — 농수축산·임업 분야에서 그날 댓글이 가장 많이 몰린 유튜브 영상과 댓글 흐름. 데이터는 data/comments.json */
@@ -1169,6 +1199,7 @@ function route(){
   view.innerHTML=html;
   podBind(view);
   mountTopCarousel(view);
+  if(window.KAF_POINTS&&window.KAF_POINTS.onRoute)window.KAF_POINTS.onRoute();
   if(on==="ranking")mountCoupangBanner();
   document.title=a?a.title+" - KAF뉴스":(on==="fit"?"⭐ 내 맞춤 뉴스 - KAF뉴스":on==="market"?"📈 도매시세 - KAF뉴스":on==="ranking"?"🔥 실시간 농어민 검색순위 - KAF뉴스":on==="archive"?"📅 날짜별 신문 - KAF뉴스":"KAF뉴스");
   const ffit=fitLoad(),fcnt=fitList(ffit).length,fact=fitActive(ffit);

@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">축산</p><h1>진천 오리농장 AI 방역대 33일 만에 해제…올겨울 전국 12건, 고비는 1월 말까지</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">충북도가 진천군 고병원성 조류인플루엔자(AI) 발생 농장 주변 10㎞ 방역대의 이동제한을 15일 모두 풀었습니다. 다만 전국 위기 단계는 &#x27;심각&#x27;이 유지되고 있어 가금농가의 차단방역은 계속돼야 합니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-01.jpg" alt="진천 오리농장 AI 방역대 33일 만에 해제…올겨울 전국 12건, 고비는 1월 말까지"><figcaption>사진 Basile Morin / Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure><p>충북도는 지난 11월 12일 AI가 확인된 진천군 종오리 농장 반경 10㎞ 방역대에 걸었던 이동제한을 15일자로 해제했습니다. 발생 33일 만입니다. 살처분과 청소·소독을 마친 뒤 28일이 지났고, 방역대 안 가금농장 45곳을 임상·정밀 검사한 결과 이상이 없었습니다.</p><p>충북에서는 올겨울 이 농장 외에 추가 발생이 없었습니다. 그러나 전국으로는 5개 시·도에서 12건이 나왔습니다. 오리 5건, 닭 4건, 메추리 2건, 거위 1건이며 정부의 AI 위기 경보는 가장 높은 &#x27;심각&#x27; 단계입니다.</p><p>AI는 해마다 12월 중순부터 1월 하순 사이에 가장 많이 나옵니다. 야생조류와 가금농장 발생이 이어지고 있어 철새가 북쪽으로 돌아갈 때까지 바이러스가 더 퍼질 수 있습니다. 충북도는 특별방역 기간을 내년 2월 말까지 이어가고, 10만 마리 이상 산란계 농장에는 전담관을 두어 매주 방역 상태를 점검합니다.</p><p>가금농가는 농장 입구에서 반드시 장화를 갈아 신고, 축산차량은 멈춘 뒤 1분 소독과 2단계 소독을 거쳐야 합니다. 오리·닭의 폐사가 늘거나 산란율이 갑자기 떨어지면 바로 시·군 방역부서나 가축질병 신고전화 1588-9060으로 알려야 합니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.chungbuk.go.kr">충청북도 누리집 (2026-12-15 진천 AI 방역대 이동제한 해제)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">축산</p><h1>진천 오리농장 AI 방역대 33일 만에 해제…올겨울 전국 12건, 고비는 1월 말까지</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">충북도가 진천군 고병원성 조류인플루엔자(AI) 발생 농장 주변 10㎞ 방역대의 이동제한을 15일 모두 풀었습니다. 다만 전국 위기 단계는 &#x27;심각&#x27;이 유지되고 있어 가금농가의 차단방역은 계속돼야 합니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-01.jpg" alt="진천 오리농장 AI 방역대 33일 만에 해제…올겨울 전국 12건, 고비는 1월 말까지"><figcaption>사진 Basile Morin / Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure><p>충북도는 지난 11월 12일 AI가 확인된 진천군 종오리 농장 반경 10㎞ 방역대에 걸었던 이동제한을 15일자로 해제했습니다. 발생 33일 만입니다. 살처분과 청소·소독을 마친 뒤 28일이 지났고, 방역대 안 가금농장 45곳을 임상·정밀 검사한 결과 이상이 없었습니다.</p><p>충북에서는 올겨울 이 농장 외에 추가 발생이 없었습니다. 그러나 전국으로는 5개 시·도에서 12건이 나왔습니다. 오리 5건, 닭 4건, 메추리 2건, 거위 1건이며 정부의 AI 위기 경보는 가장 높은 &#x27;심각&#x27; 단계입니다.</p><p>AI는 해마다 12월 중순부터 1월 하순 사이에 가장 많이 나옵니다. 야생조류와 가금농장 발생이 이어지고 있어 철새가 북쪽으로 돌아갈 때까지 바이러스가 더 퍼질 수 있습니다. 충북도는 특별방역 기간을 내년 2월 말까지 이어가고, 10만 마리 이상 산란계 농장에는 전담관을 두어 매주 방역 상태를 점검합니다.</p><p>가금농가는 농장 입구에서 반드시 장화를 갈아 신고, 축산차량은 멈춘 뒤 1분 소독과 2단계 소독을 거쳐야 합니다. 오리·닭의 폐사가 늘거나 산란율이 갑자기 떨어지면 바로 시·군 방역부서나 가축질병 신고전화 1588-9060으로 알려야 합니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.chungbuk.go.kr">충청북도 누리집 (2026-12-15 진천 AI 방역대 이동제한 해제)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261216-01"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // KAF뉴스 서비스워커 — 늘 최신 기사를 먼저 받고(네트워크 우선), 인터넷이 끊기면 마지막에 본 화면을 보여 준다.
 // 맞춤 알림을 누르면 해당 기사 주소를 바로 열고, 서버 푸시가 오면 알림으로 띄운다.
-const C = "kaf-v3";
-const CORE = ["/", "/app.js", "/manifest.json", "/icons/icon-192.png"];
+const C = "kaf-v4";
+const CORE = ["/", "/app.js", "/kaf-points.js", "/manifest.json", "/icons/icon-192.png"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();

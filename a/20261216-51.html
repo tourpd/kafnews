@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">날씨·재해</p><h1>강원 북부산지 오늘 밤 눈 15㎝ 이상…예보 늘어, 19일 아침 영하 12도</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">기상청 16일 오전 5시 강원 예보에서 16~17일 강원산지 적설이 3~10㎝, 북부산지 많은 곳은 15㎝ 이상으로 늘었다. 눈이 그친 뒤 19일 아침에는 영하 12도까지 떨어진다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-51.jpg" alt="강원 북부산지 오늘 밤 눈 15㎝ 이상…예보 늘어, 19일 아침 영하 12도"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>기상청이 16일 오전 5시 발표한 강원 단기예보에 따르면 16일 강원내륙과 산지에는 비 또는 눈이, 강원동해안에는 비가 내리겠다. 눈·비는 17일 오전(6~12시)까지 이어진 뒤 그친다. 전날 예보(강원산지 3~8㎝)보다 적설 전망이 늘어났다.</p><p>16~17일 예상 적설은 강원산지 3~10㎝, 많은 곳인 강원북부산지는 15㎝ 이상이며 강원내륙은 2~7㎝다. 예상 강수량은 강원동해안·산지 5~20㎜, 강원내륙 5~10㎜다. 눈이 그친 뒤 기온은 크게 내려가 강원 지역 아침 최저기온이 17일 영하 2~6도, 18일 영하 7~3도, 19일 영하 12~0도로 예보됐다. 동해 앞바다 물결은 17~18일 최고 3.0m까지 높아진다.</p><p>기상청은 빙판길과 도로 살얼음, 강풍, 풍랑과 너울에 유의하라고 밝혔다. 농촌진흥청 대비 요령에 따라 비닐하우스는 눈이 쌓이는 대로 지붕 눈을 치우고, 눈이 그친 뒤 기온이 급히 떨어지기 전에 보온 덮개와 난방기를 점검한다. 축사는 찬 바람이 드는 틈을 막고 급수관이 얼지 않도록 보온한다. 어선은 17~18일 높은 물결에 앞서 계류 상태를 확인한다.</p><p>예보와 특보는 기상청 날씨누리(weather.go.kr)와 국번 없이 131에서, 작물·가축 관리는 시·군 농업기술센터에서 안내받을 수 있다. 피해가 나면 읍·면·동 행정복지센터에 신고한다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFl2efjvU" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>카스</b><span class="pb-n">디지털 온습도계 T023</span><span class="pb-cp">하우스·축사 온습도 확인용. 로켓배송·평점 4.7</span><span class="pb-f"><span class="pb-p">9,870원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a><a class="pb-c" href="https://kaftv24.cafe24.com/product/%EC%94%A8%EC%97%90%EC%8A%A4%ED%83%80-1l-%ED%95%B4%EC%A1%B0%EC%B6%94%EC%B6%9C%EB%AC%BC-50-%EC%9D%B4%EC%83%81-%ED%95%A8%EC%9C%A0-%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%8A%A4-%ED%9A%8C%EB%B3%B5-%EB%B0%8F-%EC%83%9D%EC%9C%A1-%ED%83%84%EB%A0%A5%EC%9D%84-%EB%B9%A0%EB%A5%B4%EA%B2%8C-%EB%81%8C%EC%96%B4%EC%98%AC%EB%A6%B0%EB%8B%A4/139/category/1/display/2/" target="_blank" rel="noopener sponsored"><img src="https://kaftv24.cafe24.com/web/product/big/202602/a8bb163c379e881fd9d5f8be01f4eb09.png" alt="씨에스타 1L (해조추출물 50%)" loading="lazy"><span class="pb-b"><b>씨에스타</b><span class="pb-n">씨에스타 1L (해조추출물 50%)</span><span class="pb-cp">해조추출물 50% 이상. 한파·저온 스트레스 뒤 생육 탄력 회복</span><span class="pb-f"><span class="pb-p">49,500원</span><span class="pb-go">자사몰 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.weather.go.kr/w/forecast/overall/short-term.do?stnId=105">기상청 강원 단기예보 (2026-12-16 05:00)</a></li><li><a href="https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1347&amp;sj=%ED%8F%AD%EC%84%A4%C2%B7%ED%95%9C%ED%8C%8C%C2%B7%EA%B0%95%ED%92%8D">농촌진흥청 「폭설·한파·강풍 이렇게 대비 합시다」</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">날씨·재해</p><h1>강원 북부산지 오늘 밤 눈 15㎝ 이상…예보 늘어, 19일 아침 영하 12도</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">기상청 16일 오전 5시 강원 예보에서 16~17일 강원산지 적설이 3~10㎝, 북부산지 많은 곳은 15㎝ 이상으로 늘었다. 눈이 그친 뒤 19일 아침에는 영하 12도까지 떨어진다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-51.jpg" alt="강원 북부산지 오늘 밤 눈 15㎝ 이상…예보 늘어, 19일 아침 영하 12도"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>기상청이 16일 오전 5시 발표한 강원 단기예보에 따르면 16일 강원내륙과 산지에는 비 또는 눈이, 강원동해안에는 비가 내리겠다. 눈·비는 17일 오전(6~12시)까지 이어진 뒤 그친다. 전날 예보(강원산지 3~8㎝)보다 적설 전망이 늘어났다.</p><p>16~17일 예상 적설은 강원산지 3~10㎝, 많은 곳인 강원북부산지는 15㎝ 이상이며 강원내륙은 2~7㎝다. 예상 강수량은 강원동해안·산지 5~20㎜, 강원내륙 5~10㎜다. 눈이 그친 뒤 기온은 크게 내려가 강원 지역 아침 최저기온이 17일 영하 2~6도, 18일 영하 7~3도, 19일 영하 12~0도로 예보됐다. 동해 앞바다 물결은 17~18일 최고 3.0m까지 높아진다.</p><p>기상청은 빙판길과 도로 살얼음, 강풍, 풍랑과 너울에 유의하라고 밝혔다. 농촌진흥청 대비 요령에 따라 비닐하우스는 눈이 쌓이는 대로 지붕 눈을 치우고, 눈이 그친 뒤 기온이 급히 떨어지기 전에 보온 덮개와 난방기를 점검한다. 축사는 찬 바람이 드는 틈을 막고 급수관이 얼지 않도록 보온한다. 어선은 17~18일 높은 물결에 앞서 계류 상태를 확인한다.</p><p>예보와 특보는 기상청 날씨누리(weather.go.kr)와 국번 없이 131에서, 작물·가축 관리는 시·군 농업기술센터에서 안내받을 수 있다. 피해가 나면 읍·면·동 행정복지센터에 신고한다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFl2efjvU" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>카스</b><span class="pb-n">디지털 온습도계 T023</span><span class="pb-cp">하우스·축사 온습도 확인용. 로켓배송·평점 4.7</span><span class="pb-f"><span class="pb-p">9,870원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a><a class="pb-c" href="https://kaftv24.cafe24.com/product/%EC%94%A8%EC%97%90%EC%8A%A4%ED%83%80-1l-%ED%95%B4%EC%A1%B0%EC%B6%94%EC%B6%9C%EB%AC%BC-50-%EC%9D%B4%EC%83%81-%ED%95%A8%EC%9C%A0-%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%8A%A4-%ED%9A%8C%EB%B3%B5-%EB%B0%8F-%EC%83%9D%EC%9C%A1-%ED%83%84%EB%A0%A5%EC%9D%84-%EB%B9%A0%EB%A5%B4%EA%B2%8C-%EB%81%8C%EC%96%B4%EC%98%AC%EB%A6%B0%EB%8B%A4/139/category/1/display/2/" target="_blank" rel="noopener sponsored"><img src="https://kaftv24.cafe24.com/web/product/big/202602/a8bb163c379e881fd9d5f8be01f4eb09.png" alt="씨에스타 1L (해조추출물 50%)" loading="lazy"><span class="pb-b"><b>씨에스타</b><span class="pb-n">씨에스타 1L (해조추출물 50%)</span><span class="pb-cp">해조추출물 50% 이상. 한파·저온 스트레스 뒤 생육 탄력 회복</span><span class="pb-f"><span class="pb-p">49,500원</span><span class="pb-go">자사몰 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.weather.go.kr/w/forecast/overall/short-term.do?stnId=105">기상청 강원 단기예보 (2026-12-16 05:00)</a></li><li><a href="https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1347&amp;sj=%ED%8F%AD%EC%84%A4%C2%B7%ED%95%9C%ED%8C%8C%C2%B7%EA%B0%95%ED%92%8D">농촌진흥청 「폭설·한파·강풍 이렇게 대비 합시다」</a></li></ul></div><div class="kpt-read" data-kpt-read="20261216-51"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

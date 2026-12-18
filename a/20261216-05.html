@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농자재·농기계</p><h1>일본, 위성 영상으로 변량시비 지도…1월 6일 정식 서비스, 기본 영상 무료</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">일본 아그리노트가 이세키농기·얀마아그리·바이엘과 함께 만든 ‘위성 원격탐사 서비스’를 2027년 1월 6일 정식 출시한다. 약 10m 해상도 표준 영상은 무료, 약 3m 고해상도 영상은 티켓 1장(3필지·1ha)에 세금 포함 880엔이다. 위성 영상으로 만든 변량시비 지도는 이세키·얀마 농기계와 중국 XAG 드론에 그대로 넣어 쓴다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-05.jpg" alt="일본, 위성 영상으로 변량시비 지도…1월 6일 정식 서비스, 기본 영상 무료"><figcaption>사진 Sgroey / Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure><p>아그리노트(니가타시)와 이세키농기(에히메현 마쓰야마시), 얀마아그리(오카야마시), 바이엘 크롭사이언스 재팬은 12월 8일 보도자료를 내고 ‘아그리노트 위성 원격탐사 서비스’ 정식판을 2027년 1월 6일부터 제공한다고 밝혔다. 2026년 3월 5일부터 시험판을 운영해 왔다.</p><p>서비스는 위성 영상으로 논·밭의 생육 상황을 파악하고, 필지 사이와 필지 안의 생육 격차를 바탕으로 시비 설계, 곧 변량시비 지도를 만드는 구조다. 바이엘 크롭사이언스가 분석·제공하는 위성 영상을 쓰며, 만든 지도는 이세키농기와 얀마아그리의 대응 농기계, 중국 XAG의 대응 드론에 넣어 바로 작업에 쓸 수 있다. 이세키는 지도 연동형 변량시비 이앙기와 대응 작업기를 단 트랙터, 얀마는 변량시비 대응 이앙기, XAG는 대응 드론이 대상이다.</p><p>영상은 두 가지다. 표준 영상은 유럽연합 센티널-2 위성 기반의 약 10m 해상도로 5일에 1회 이상 갱신되고, 아그리노트 PC 브라우저판에서 별도 신청 없이 무료로 쓸 수 있다. 무료 회원도 이용할 수 있다. 고해상도 영상은 플래닛스코프 기반 약 3m 해상도로 거의 매일 갱신되며, ‘위성 원격탐사 서비스 이용 티켓’을 사서 써야 한다. 티켓 1장은 세금 포함 880엔이고, 1장으로 3필지·1ha 이내 필지의 고해상도 영상을 받을 수 있다. 10장이면 30필지·10ha 이내다. 표준 영상은 2017년 1월 1일 이후, 고해상도 영상은 2020년 3월 1일 이후 자료를 볼 수 있다.</p><p>휴대전화 앱도 1월 6일 이후 업데이트로 지원한다. 다만 앱에서 쓰려면 그해에 티켓을 1장 이상 사거나 써야 하고, 표준 영상만 볼 때도 마찬가지다. 정식 출시에 맞춰 선착순 1,000명에게 모두 1,000ha분의 고해상도 영상 체험 티켓을 준다. 12월 8일부터 신청을 받고 티켓 배포는 1월 6일 이후다. 시험판의 고해상도 영상은 12월 21일부터 받거나 볼 수 없고 정식판으로 넘어가지 않는다. 아그리노트를 쓰는 조직은 2026년 10월 말 기준 4만 곳을 넘는다.</p><p>일본이 이런 서비스를 서두르는 이유는 농업 인력 숫자에 있다. 농림수산성 2025년 농림업 센서스에 따르면 핵심적 농업종사자는 103만6,000명으로 2020년 136만3,000명보다 약 24% 줄었고, 평균 연령은 67.7세로 65세 이상이 7할 가까이 된다. 필지마다 사람이 직접 들어가 생육을 살피기 어려워지면서 위성 영상과 농기계·드론을 앱 하나로 묶은 것이다.</p><p>국내 농가가 참고할 대목은 세 가지다. 센티널-2 같은 무료 위성 영상은 국내에서도 받을 수 있으니, 영농일지에 파종·시비·방제 기록을 남기고 영상과 견줘 ‘왜 이 필지가 다른지’를 확인하는 식으로 먼저 써 볼 수 있다. 변량시비를 하려면 이앙기·트랙터·드론이 시비 지도 파일을 읽을 수 있어야 하므로, 장비 제조사나 대리점에 지도 연동 변량시비 지원 여부와 파일 형식을 먼저 확인해야 한다. 고해상도 영상은 티켓 1장에 3필지·1ha여서 필지가 많은 농가는 필요한 시기와 필지를 골라 쓰는 편이 낫다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.agri-note.jp/2026/12/pressrelease20261208/">아그리노트 보도자료 「위성 원격탐사 서비스 정식판 2027년 1월 6일 제공 개시」(2026.12.08)</a></li><li><a href="https://www.iseki.co.jp/cms/upload/pdf/news/co_20261208.pdf">이세키농기 보도자료 PDF (2026.12.08)</a></li><li><a href="https://lp.agri-note.jp/remote-sensing/">아그리노트 위성 원격탐사 서비스 안내</a></li><li><a href="https://www.agrinews.co.jp/farming/index/425463">日本農業新聞 「施肥マップ作成 1月に提供開始 アグリノートなど」(2026.12.15)</a></li><li><a href="https://www.agrinews.co.jp/news/prtimes/422453">농림수산성 2025년 농림업 센서스(토쿠이텐 보도자료 인용)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농자재·농기계</p><h1>일본, 위성 영상으로 변량시비 지도…1월 6일 정식 서비스, 기본 영상 무료</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">일본 아그리노트가 이세키농기·얀마아그리·바이엘과 함께 만든 ‘위성 원격탐사 서비스’를 2027년 1월 6일 정식 출시한다. 약 10m 해상도 표준 영상은 무료, 약 3m 고해상도 영상은 티켓 1장(3필지·1ha)에 세금 포함 880엔이다. 위성 영상으로 만든 변량시비 지도는 이세키·얀마 농기계와 중국 XAG 드론에 그대로 넣어 쓴다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-05.jpg" alt="일본, 위성 영상으로 변량시비 지도…1월 6일 정식 서비스, 기본 영상 무료"><figcaption>사진 Sgroey / Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure><p>아그리노트(니가타시)와 이세키농기(에히메현 마쓰야마시), 얀마아그리(오카야마시), 바이엘 크롭사이언스 재팬은 12월 8일 보도자료를 내고 ‘아그리노트 위성 원격탐사 서비스’ 정식판을 2027년 1월 6일부터 제공한다고 밝혔다. 2026년 3월 5일부터 시험판을 운영해 왔다.</p><p>서비스는 위성 영상으로 논·밭의 생육 상황을 파악하고, 필지 사이와 필지 안의 생육 격차를 바탕으로 시비 설계, 곧 변량시비 지도를 만드는 구조다. 바이엘 크롭사이언스가 분석·제공하는 위성 영상을 쓰며, 만든 지도는 이세키농기와 얀마아그리의 대응 농기계, 중국 XAG의 대응 드론에 넣어 바로 작업에 쓸 수 있다. 이세키는 지도 연동형 변량시비 이앙기와 대응 작업기를 단 트랙터, 얀마는 변량시비 대응 이앙기, XAG는 대응 드론이 대상이다.</p><p>영상은 두 가지다. 표준 영상은 유럽연합 센티널-2 위성 기반의 약 10m 해상도로 5일에 1회 이상 갱신되고, 아그리노트 PC 브라우저판에서 별도 신청 없이 무료로 쓸 수 있다. 무료 회원도 이용할 수 있다. 고해상도 영상은 플래닛스코프 기반 약 3m 해상도로 거의 매일 갱신되며, ‘위성 원격탐사 서비스 이용 티켓’을 사서 써야 한다. 티켓 1장은 세금 포함 880엔이고, 1장으로 3필지·1ha 이내 필지의 고해상도 영상을 받을 수 있다. 10장이면 30필지·10ha 이내다. 표준 영상은 2017년 1월 1일 이후, 고해상도 영상은 2020년 3월 1일 이후 자료를 볼 수 있다.</p><p>휴대전화 앱도 1월 6일 이후 업데이트로 지원한다. 다만 앱에서 쓰려면 그해에 티켓을 1장 이상 사거나 써야 하고, 표준 영상만 볼 때도 마찬가지다. 정식 출시에 맞춰 선착순 1,000명에게 모두 1,000ha분의 고해상도 영상 체험 티켓을 준다. 12월 8일부터 신청을 받고 티켓 배포는 1월 6일 이후다. 시험판의 고해상도 영상은 12월 21일부터 받거나 볼 수 없고 정식판으로 넘어가지 않는다. 아그리노트를 쓰는 조직은 2026년 10월 말 기준 4만 곳을 넘는다.</p><p>일본이 이런 서비스를 서두르는 이유는 농업 인력 숫자에 있다. 농림수산성 2025년 농림업 센서스에 따르면 핵심적 농업종사자는 103만6,000명으로 2020년 136만3,000명보다 약 24% 줄었고, 평균 연령은 67.7세로 65세 이상이 7할 가까이 된다. 필지마다 사람이 직접 들어가 생육을 살피기 어려워지면서 위성 영상과 농기계·드론을 앱 하나로 묶은 것이다.</p><p>국내 농가가 참고할 대목은 세 가지다. 센티널-2 같은 무료 위성 영상은 국내에서도 받을 수 있으니, 영농일지에 파종·시비·방제 기록을 남기고 영상과 견줘 ‘왜 이 필지가 다른지’를 확인하는 식으로 먼저 써 볼 수 있다. 변량시비를 하려면 이앙기·트랙터·드론이 시비 지도 파일을 읽을 수 있어야 하므로, 장비 제조사나 대리점에 지도 연동 변량시비 지원 여부와 파일 형식을 먼저 확인해야 한다. 고해상도 영상은 티켓 1장에 3필지·1ha여서 필지가 많은 농가는 필요한 시기와 필지를 골라 쓰는 편이 낫다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.agri-note.jp/2026/12/pressrelease20261208/">아그리노트 보도자료 「위성 원격탐사 서비스 정식판 2027년 1월 6일 제공 개시」(2026.12.08)</a></li><li><a href="https://www.iseki.co.jp/cms/upload/pdf/news/co_20261208.pdf">이세키농기 보도자료 PDF (2026.12.08)</a></li><li><a href="https://lp.agri-note.jp/remote-sensing/">아그리노트 위성 원격탐사 서비스 안내</a></li><li><a href="https://www.agrinews.co.jp/farming/index/425463">日本農業新聞 「施肥マップ作成 1月に提供開始 アグリノートなど」(2026.12.15)</a></li><li><a href="https://www.agrinews.co.jp/news/prtimes/422453">농림수산성 2025년 농림업 센서스(토쿠이텐 보도자료 인용)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261216-05"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

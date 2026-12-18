@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">축산</p><h1>화성시 내년 축산 지원사업 40개 76억 원…18일 접수 마감</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-14</span></div><div class="txt"><p class="sub">경기 화성특례시가 2027년 축산분야 지원사업 40개, 76억 원 규모의 신청을 12월 1일부터 받고 있다. 접수는 18일에 끝난다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261214-02.jpg" alt="화성시 내년 축산 지원사업 40개 76억 원…18일 접수 마감"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>화성특례시는 2027년 축산분야 지원사업 신청을 12월 1일부터 18일까지 받는다. 모두 40개 사업에 76억 원이 들어간다. 축산업 허가를 받았거나 등록을 마친 농가가 신청할 수 있다.</p><p>분야별로는 축산업 경쟁력 강화 15개, 친환경 축산 기반 조성과 축사 환경 개선 12개, 가축전염병 예방·관리 6개, 말산업 육성 5개, 안전한 축산물 유통과 판로 확대 2개 사업이다. 논을 활용한 사료작물 재배, 축사 악취 개선, 가축전염병 예방, 한우·한돈·낙농·양계 경쟁력 강화 사업 등이 들어 있다.</p><p>신청은 병점구청·동탄구청이나 농장이 있는 읍·면 행정복지센터에서 한다. 사업마다 세부 요건과 제출 서류가 다르므로 화성특례시청 누리집 공고·고시 게시판에서 해당 사업 공고를 먼저 확인해야 한다.</p><p>마감까지 나흘밖에 남지 않았다. 내년에 축사 시설을 고치거나 방역 장비를 들일 계획이 있는 화성 지역 축산농가는 축산업 허가·등록증 등 기본 서류를 미리 챙겨 18일 전에 접수를 마치는 것이 좋다. 자세한 내용은 화성특례시 축산정책과에 문의하면 된다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFl2efjvU" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>카스</b><span class="pb-n">디지털 온습도계 T023</span><span class="pb-cp">하우스·축사 온습도 확인용. 로켓배송·평점 4.7</span><span class="pb-f"><span class="pb-p">9,870원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.hscity.go.kr/">화성특례시 2027년 축산분야 지원사업 신청 안내 (2026-12-01)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">축산</p><h1>화성시 내년 축산 지원사업 40개 76억 원…18일 접수 마감</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-14</span></div><div class="txt"><p class="sub">경기 화성특례시가 2027년 축산분야 지원사업 40개, 76억 원 규모의 신청을 12월 1일부터 받고 있다. 접수는 18일에 끝난다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261214-02.jpg" alt="화성시 내년 축산 지원사업 40개 76억 원…18일 접수 마감"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>화성특례시는 2027년 축산분야 지원사업 신청을 12월 1일부터 18일까지 받는다. 모두 40개 사업에 76억 원이 들어간다. 축산업 허가를 받았거나 등록을 마친 농가가 신청할 수 있다.</p><p>분야별로는 축산업 경쟁력 강화 15개, 친환경 축산 기반 조성과 축사 환경 개선 12개, 가축전염병 예방·관리 6개, 말산업 육성 5개, 안전한 축산물 유통과 판로 확대 2개 사업이다. 논을 활용한 사료작물 재배, 축사 악취 개선, 가축전염병 예방, 한우·한돈·낙농·양계 경쟁력 강화 사업 등이 들어 있다.</p><p>신청은 병점구청·동탄구청이나 농장이 있는 읍·면 행정복지센터에서 한다. 사업마다 세부 요건과 제출 서류가 다르므로 화성특례시청 누리집 공고·고시 게시판에서 해당 사업 공고를 먼저 확인해야 한다.</p><p>마감까지 나흘밖에 남지 않았다. 내년에 축사 시설을 고치거나 방역 장비를 들일 계획이 있는 화성 지역 축산농가는 축산업 허가·등록증 등 기본 서류를 미리 챙겨 18일 전에 접수를 마치는 것이 좋다. 자세한 내용은 화성특례시 축산정책과에 문의하면 된다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFl2efjvU" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>카스</b><span class="pb-n">디지털 온습도계 T023</span><span class="pb-cp">하우스·축사 온습도 확인용. 로켓배송·평점 4.7</span><span class="pb-f"><span class="pb-p">9,870원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.hscity.go.kr/">화성특례시 2027년 축산분야 지원사업 신청 안내 (2026-12-01)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261214-02"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

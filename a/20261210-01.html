@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">지원사업</p><h1>순창군 내년 유기농업자재 지원, ㏊당 최대 200만 원…12월 31일 마감</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-10</span></div><div class="txt"><p class="sub">전북 순창군이 2027년 유기농업자재 지원사업 신청을 12월 31일까지 받는다. 유기 인증 농지는 ㏊당 최대 200만 원, 일반 농지도 최대 100만 원까지 자재와 천적 구입을 돕는다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261210-01.jpg" alt="순창군 내년 유기농업자재 지원, ㏊당 최대 200만 원…12월 31일 마감"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>순창군은 친환경농업을 넓히고 농가 경영비를 줄이기 위해 2027년 유기농업자재 지원사업 신청을 받고 있다. 접수 마감은 12월 31일이며, 신청은 농지가 있는 읍·면 행정복지센터에서 한다.</p><p>지원 대상은 농업경영체로 등록한 농업인과 농업법인으로, 군 농업기술센터에서 받은 토양검정 결과를 함께 내야 한다. 지원 품목은 수단그라스·호밀 등 녹비작물 종자 8종(㏊당 50~160㎏), 유기농업자재와 원료, 천적 곤충 25종, 일반 농가 토양검정과 시비 처방 상담이다.</p><p>자재와 천적 지원 한도는 ㏊당 유기 인증 농지 최대 200만 원, 무농약 인증 농지 최대 150만 원, 일반 농지 최대 100만 원이다. 인증 단계에 따라 한도가 다르므로 내 농지의 인증 상태를 먼저 확인하는 것이 좋다.</p><p>신청할 때는 지원받을 필지와 품목을 정확히 적어야 한다. 토양검정 결과가 없는 농가는 마감 전에 농업기술센터에 흙을 맡겨 결과를 받아 두어야 하며, 자세한 내용은 순창군청이나 읍·면 행정복지센터에 문의하면 된다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.sunchang.go.kr">순창군청 누리집</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">지원사업</p><h1>순창군 내년 유기농업자재 지원, ㏊당 최대 200만 원…12월 31일 마감</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-10</span></div><div class="txt"><p class="sub">전북 순창군이 2027년 유기농업자재 지원사업 신청을 12월 31일까지 받는다. 유기 인증 농지는 ㏊당 최대 200만 원, 일반 농지도 최대 100만 원까지 자재와 천적 구입을 돕는다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261210-01.jpg" alt="순창군 내년 유기농업자재 지원, ㏊당 최대 200만 원…12월 31일 마감"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>순창군은 친환경농업을 넓히고 농가 경영비를 줄이기 위해 2027년 유기농업자재 지원사업 신청을 받고 있다. 접수 마감은 12월 31일이며, 신청은 농지가 있는 읍·면 행정복지센터에서 한다.</p><p>지원 대상은 농업경영체로 등록한 농업인과 농업법인으로, 군 농업기술센터에서 받은 토양검정 결과를 함께 내야 한다. 지원 품목은 수단그라스·호밀 등 녹비작물 종자 8종(㏊당 50~160㎏), 유기농업자재와 원료, 천적 곤충 25종, 일반 농가 토양검정과 시비 처방 상담이다.</p><p>자재와 천적 지원 한도는 ㏊당 유기 인증 농지 최대 200만 원, 무농약 인증 농지 최대 150만 원, 일반 농지 최대 100만 원이다. 인증 단계에 따라 한도가 다르므로 내 농지의 인증 상태를 먼저 확인하는 것이 좋다.</p><p>신청할 때는 지원받을 필지와 품목을 정확히 적어야 한다. 토양검정 결과가 없는 농가는 마감 전에 농업기술센터에 흙을 맡겨 결과를 받아 두어야 하며, 자세한 내용은 순창군청이나 읍·면 행정복지센터에 문의하면 된다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.sunchang.go.kr">순창군청 누리집</a></li></ul></div><div class="kpt-read" data-kpt-read="20261210-01"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">지원사업</p><h1>&#x27;우리 군도 될까&#x27; 온마을 생활플랫폼 공모, 12월 18일 마감…우리 군 신청했나</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">전남광주통합특별시가 인구감소지역 16개 군을 대상으로 &#x27;2027년 기본사회 온마을 생활플랫폼 조성사업&#x27; 공모를 12월 18일까지 받습니다. 내년 1월에 2~3개 군을 골라 모두 17억 2,000만 원을 투입합니다. 마감이 하루 남았습니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-11.jpg" alt="&#x27;우리 군도 될까&#x27; 온마을 생활플랫폼 공모, 12월 18일 마감…우리 군 신청했나"><figcaption>사진 사진 담양곡성타임스</figcaption></figure><p>농어촌 인구가 줄고 고령화가 깊어지면서 먹거리와 생활편의, 일상생활 지원 같은 기본 서비스가 부족해졌습니다. 이 사업은 농어촌 유휴시설과 생활기반시설을 활용해 기본생활서비스 거점을 만들고, 사회적경제조직이 중심이 돼 여러 생활서비스를 한곳에서 제공하는 구조를 만드는 것이 목적입니다.</p><p>사업비는 모두 17억 2,000만 원입니다. 지방소멸대응기금 8억 6,000만 원과 군비 8억 6,000만 원으로 마련합니다. 거점플랫폼 조성에 6억 원, 생활플랫폼 조성에 11억 2,000만 원이 지원됩니다.</p><p>주요 사업은 세 가지입니다. 유휴시설을 활용한 기본생활서비스 거점 조성, 먹거리·생활편의·일상생활 지원의 3대 필수서비스 운영, 공동체 수익사업 발굴·운영입니다.</p><figure class="bfig"><img src="img/p/20261217-11_a.png" alt="온마을 생활플랫폼 사업 규모 17억2,000만 원, 재원, 거점·생활플랫폼 금액, 1월 선정·3월 개시 일정을 정리한 카드" loading="lazy"><figcaption>전남광주통합특별시가 인구감소지역 16개 군을 대상으로 받는 공모입니다. 마감은 12월 18일입니다.</figcaption></figure><p>공모에 참여하는 군은 조건을 갖춰야 합니다. 지역 사회적경제조직과 협력해 3개 이상 마을, 실제 이용 주민 100명 이상을 대상으로 서비스 제공계획을 세워야 합니다. 지역자원을 활용한 공동체 수익사업도 발굴하고, 농어촌 기본소득·지역경제와 연계해 지역 안에서 돈이 도는 구조를 만들어야 합니다.</p><p>평가는 사업 필요성, 주민 수요와 참여도, 운영주체 역량, 사업계획 적정성, 지속가능성, 실행가능성을 종합해 이뤄집니다. 선정된 지역은 거점시설 조성과 운영 준비를 마친 뒤 내년 3월부터 서비스를 시작합니다.</p><p>마감이 하루 남았습니다. 이 공모는 군이 신청서를 내야 시작되는 사업입니다. 농가와 마을이 개별로 응모하는 방식이 아닙니다.</p><p>오늘 확인할 것은 세 가지입니다. 첫째, 우리 군이 신청했는지 군청 담당 부서에 전화로 확인하십시오. 둘째, 전남광주통합특별시 누리집 고시공고란에서 공모 요강과 제출 서식을 확인하십시오. 셋째, 마을이나 작목반 단위로 필요한 서비스와 이용 인원을 숫자로 정리해 의견서를 준비하십시오. 군이 이미 신청했다면 내년 1월 평가를 앞두고 주민 수요 자료가 힘을 보탭니다.</p><figure class="bfig"><img src="img/p/20261217-11_b.png" alt="오늘 확인할 세 가지와 농가에 유리한 구조를 정리한 카드" loading="lazy"><figcaption>공동구매·공동배송·로컬푸드 공급의 주체가 사회적경제조직입니다. 작목반과 영농조합이 공급 주체로 들어갈 수 있습니다.</figcaption></figure><p>농가에 유리한 구조는 이렇습니다. 이 사업의 서비스 공급 주체가 사회적경제조직입니다. 작목반, 영농조합법인, 마을기업이 공급 주체로 들어가면 공동급식·반찬·로컬푸드 납품 같은 새 판로가 생깁니다. 반대로 우리 마을이 계획에서 빠지면 서비스는 다른 조직이 가져갑니다.</p><p>이 기사는 담양곡성타임스가 12월 3일 보도한 「&quot;우리 군도 될까?&quot; 온마을 생활플랫폼 18일까지 공모」를 출처로, 제휴 허락에 따라 KAF뉴스가 마감 시점에 맞춰 다시 정리했습니다. 출처: 담양곡성타임스 (<a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518549)" target="_blank" rel="noopener">http://www.dgtimes.co.kr/news/articleView.html?idxno=518549)</a></p><p>우리 군의 신청 여부와 사업 계획을 확인한 독자는 KAF뉴스 카카오톡 제보(<a href="https://pf.kakao.com/_tySHxj/chat)로" target="_blank" rel="noopener">https://pf.kakao.com/_tySHxj/chat)로</a> 알려 주십시오. 확인해 보도하겠습니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518549">담양곡성타임스 「&quot;우리 군도 될까?&quot; 온마을 생활플랫폼 18일까지 공모」 (2026-12-03)</a></li><li>전남광주통합특별시 「2027년 기본사회 온마을 생활플랫폼 조성사업」 공모 (2026-12-18 마감)</li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">지원사업</p><h1>&#x27;우리 군도 될까&#x27; 온마을 생활플랫폼 공모, 12월 18일 마감…우리 군 신청했나</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">전남광주통합특별시가 인구감소지역 16개 군을 대상으로 &#x27;2027년 기본사회 온마을 생활플랫폼 조성사업&#x27; 공모를 12월 18일까지 받습니다. 내년 1월에 2~3개 군을 골라 모두 17억 2,000만 원을 투입합니다. 마감이 하루 남았습니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-11.jpg" alt="&#x27;우리 군도 될까&#x27; 온마을 생활플랫폼 공모, 12월 18일 마감…우리 군 신청했나"><figcaption>사진 사진 담양곡성타임스</figcaption></figure><p>농어촌 인구가 줄고 고령화가 깊어지면서 먹거리와 생활편의, 일상생활 지원 같은 기본 서비스가 부족해졌습니다. 이 사업은 농어촌 유휴시설과 생활기반시설을 활용해 기본생활서비스 거점을 만들고, 사회적경제조직이 중심이 돼 여러 생활서비스를 한곳에서 제공하는 구조를 만드는 것이 목적입니다.</p><p>사업비는 모두 17억 2,000만 원입니다. 지방소멸대응기금 8억 6,000만 원과 군비 8억 6,000만 원으로 마련합니다. 거점플랫폼 조성에 6억 원, 생활플랫폼 조성에 11억 2,000만 원이 지원됩니다.</p><p>주요 사업은 세 가지입니다. 유휴시설을 활용한 기본생활서비스 거점 조성, 먹거리·생활편의·일상생활 지원의 3대 필수서비스 운영, 공동체 수익사업 발굴·운영입니다.</p><figure class="bfig"><img src="img/p/20261217-11_a.png" alt="온마을 생활플랫폼 사업 규모 17억2,000만 원, 재원, 거점·생활플랫폼 금액, 1월 선정·3월 개시 일정을 정리한 카드" loading="lazy"><figcaption>전남광주통합특별시가 인구감소지역 16개 군을 대상으로 받는 공모입니다. 마감은 12월 18일입니다.</figcaption></figure><p>공모에 참여하는 군은 조건을 갖춰야 합니다. 지역 사회적경제조직과 협력해 3개 이상 마을, 실제 이용 주민 100명 이상을 대상으로 서비스 제공계획을 세워야 합니다. 지역자원을 활용한 공동체 수익사업도 발굴하고, 농어촌 기본소득·지역경제와 연계해 지역 안에서 돈이 도는 구조를 만들어야 합니다.</p><p>평가는 사업 필요성, 주민 수요와 참여도, 운영주체 역량, 사업계획 적정성, 지속가능성, 실행가능성을 종합해 이뤄집니다. 선정된 지역은 거점시설 조성과 운영 준비를 마친 뒤 내년 3월부터 서비스를 시작합니다.</p><p>마감이 하루 남았습니다. 이 공모는 군이 신청서를 내야 시작되는 사업입니다. 농가와 마을이 개별로 응모하는 방식이 아닙니다.</p><p>오늘 확인할 것은 세 가지입니다. 첫째, 우리 군이 신청했는지 군청 담당 부서에 전화로 확인하십시오. 둘째, 전남광주통합특별시 누리집 고시공고란에서 공모 요강과 제출 서식을 확인하십시오. 셋째, 마을이나 작목반 단위로 필요한 서비스와 이용 인원을 숫자로 정리해 의견서를 준비하십시오. 군이 이미 신청했다면 내년 1월 평가를 앞두고 주민 수요 자료가 힘을 보탭니다.</p><figure class="bfig"><img src="img/p/20261217-11_b.png" alt="오늘 확인할 세 가지와 농가에 유리한 구조를 정리한 카드" loading="lazy"><figcaption>공동구매·공동배송·로컬푸드 공급의 주체가 사회적경제조직입니다. 작목반과 영농조합이 공급 주체로 들어갈 수 있습니다.</figcaption></figure><p>농가에 유리한 구조는 이렇습니다. 이 사업의 서비스 공급 주체가 사회적경제조직입니다. 작목반, 영농조합법인, 마을기업이 공급 주체로 들어가면 공동급식·반찬·로컬푸드 납품 같은 새 판로가 생깁니다. 반대로 우리 마을이 계획에서 빠지면 서비스는 다른 조직이 가져갑니다.</p><p>이 기사는 담양곡성타임스가 12월 3일 보도한 「&quot;우리 군도 될까?&quot; 온마을 생활플랫폼 18일까지 공모」를 출처로, 제휴 허락에 따라 KAF뉴스가 마감 시점에 맞춰 다시 정리했습니다. 출처: 담양곡성타임스 (<a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518549)" target="_blank" rel="noopener">http://www.dgtimes.co.kr/news/articleView.html?idxno=518549)</a></p><p>우리 군의 신청 여부와 사업 계획을 확인한 독자는 KAF뉴스 카카오톡 제보(<a href="https://pf.kakao.com/_tySHxj/chat)로" target="_blank" rel="noopener">https://pf.kakao.com/_tySHxj/chat)로</a> 알려 주십시오. 확인해 보도하겠습니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518549">담양곡성타임스 「&quot;우리 군도 될까?&quot; 온마을 생활플랫폼 18일까지 공모」 (2026-12-03)</a></li><li>전남광주통합특별시 「2027년 기본사회 온마을 생활플랫폼 조성사업」 공모 (2026-12-18 마감)</li></ul></div><div class="kpt-read" data-kpt-read="20261217-11"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

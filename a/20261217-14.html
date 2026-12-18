@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">축산</p><h1>30년 바다 지킨 강종문 전 담양축협 조합장, &#x27;장보고대상&#x27; 국무총리상</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">강종문 전 담양축협 조합장이 30여 년간 해양환경 보전과 농어민 소득 증대에 헌신해 온 공로로 &#x27;제20회 장보고대상&#x27; 국무총리상을 받았습니다. 해양수산부가 주최하는 장보고대상은 해상왕 장보고의 개척정신을 계승해 해양수산 분야 발전에 업적을 남긴 인물에게 주는 상입니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-14.jpg" alt="30년 바다 지킨 강종문 전 담양축협 조합장, &#x27;장보고대상&#x27; 국무총리상"><figcaption>사진 사진 담양곡성타임스</figcaption></figure><p>해양수산부는 강 전 조합장이 1996년부터 현재까지 바다 환경 개선과 수산업 경쟁력 강화에 앞장서 온 점을 높이 평가해 수상자로 선정했습니다. 강 전 조합장은 2002년부터 2010년까지 제7·8대 전남도의회 의원과 농수산환경위원회 위원장으로 일했습니다.</p><p>&quot;바다 오염을 막고 생태계를 건강하게 보전하는 것이 곧 국민에게 안전한 수산물과 먹거리를 제공하는 기본 바탕&quot;이라는 신념으로 현장을 뛰었습니다. 2002년 태풍 &#x27;루사&#x27;로 해수면이 높아진 틈을 타 여수 지역에서 폐유를 불법 방류한다는 제보를 받고 관계기관에 인계해 대형 해양오염 사고를 막았습니다. 2007년에는 협회와 전남도의회가 함께 영광원전과 여수화력 등 주요 발전소가 화학물질로 처리한 온배수를 바다로 무단 배출하지 못하도록 제동을 걸었습니다.</p><figure class="bfig"><img src="img/p/20261217-14_a.png" alt="강종문 전 담양축협 조합장 장보고대상 국무총리상 수상 연혁: 1996년부터, 2002년 폐유 제보, 2007년 온배수 저지, 2010년 협회 부회장" loading="lazy"><figcaption>1996년부터 30여 년. 수상 이유의 첫 줄이 바다 환경 개선입니다.</figcaption></figure><p>오늘날 한국 김 산업이 세계적인 K-푸드로 도약하는 데도 숨은 역할을 했습니다. 당시 관행처럼 여겨지던 김 양식장의 불법 염산(무기산) 사용 문제와 양식장 하부 침전물·갯벌 오염 실태를 개선하려고 전남도의회 차원에서 &#x27;김 유기산 특별위원회&#x27;를 구성했습니다. 염산 대신 친환경 활성화 처리제 사용을 권장하고 도비 보조 사업을 이끌어냈습니다. 전남산 김이 깨끗하고 안전한 친환경 먹거리로 자리 잡는 토대였습니다.</p><p>의정활동 이후에도 바다 일은 이어졌습니다. 2010년부터 한국해양환경안전협회 부회장을 맡아 회원들과 수중 정화 작업을 꾸준히 했고, 바다의 산림이라 불리는 인공어초의 체계적인 사후관리를 주도했습니다. 어민들의 실질적인 소득 향상과 수산자원 회복으로 이어지는 일이었습니다.</p><figure class="bfig"><img src="img/p/20261217-14_b.png" alt="김 산업의 친환경 전환과 담양축협·담양우시장 정상화 등 농어민에게 남긴 기록을 정리한 카드" loading="lazy"><figcaption>김은 친환경으로 바꿔 세계 시장에, 우시장은 전국 출장두수 1위로. 두 갈래 모두 손익으로 확인된 일입니다.</figcaption></figure><p>축산 분야에서도 성과가 있습니다. 담양축협 조합장 재임 시절 어려운 여건에서 취임해 경영을 신속하게 정상화했고, 시설 노후화와 거래 감소로 쇠퇴하던 담양우시장을 현대화해 전국 출장두수 1위 우시장으로 바꿨습니다. 우시장이 살아나면 축산인의 출하 가격과 거래 기회가 달라집니다.</p><p>강 전 조합장은 &quot;바다와 땅, 그리고 농어민의 삶을 지키는 일은 마땅히 해야 할 소명이었기에 현장을 뛰었을 뿐인데 이렇게 큰 상을 받게 되어 무거운 책임감을 느낀다&quot;며 &quot;앞으로도 깨끗한 해양환경 보전과 지속 가능한 농축수산업 발전을 위해 미력이나마 힘을 보태겠다&quot;고 말했습니다.</p><p>이 기사는 담양곡성타임스가 12월 14일 보도한 「강종문 전 담양축협 조합장 &#x27;제20회 장보고대상&#x27; 국무총리상 영예」를 출처로, 제휴 허락에 따라 KAF뉴스가 다시 정리했습니다. 출처: 담양곡성타임스 (<a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518655)" target="_blank" rel="noopener">http://www.dgtimes.co.kr/news/articleView.html?idxno=518655)</a></p><p>지역에서 묻힌 농어민의 일을 알고 있으면 KAF뉴스 카카오톡 제보(<a href="https://pf.kakao.com/_tySHxj/chat)로" target="_blank" rel="noopener">https://pf.kakao.com/_tySHxj/chat)로</a> 알려 주십시오.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518655">담양곡성타임스 「강종문 전 담양축협 조합장 &#x27;제20회 장보고대상&#x27; 국무총리상 영예」 (2026-12-14)</a></li><li>해양수산부·한국해양재단 제20회 장보고대상 시상 (2026-12-10)</li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">축산</p><h1>30년 바다 지킨 강종문 전 담양축협 조합장, &#x27;장보고대상&#x27; 국무총리상</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-17</span></div><div class="txt"><p class="sub">강종문 전 담양축협 조합장이 30여 년간 해양환경 보전과 농어민 소득 증대에 헌신해 온 공로로 &#x27;제20회 장보고대상&#x27; 국무총리상을 받았습니다. 해양수산부가 주최하는 장보고대상은 해상왕 장보고의 개척정신을 계승해 해양수산 분야 발전에 업적을 남긴 인물에게 주는 상입니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261217-14.jpg" alt="30년 바다 지킨 강종문 전 담양축협 조합장, &#x27;장보고대상&#x27; 국무총리상"><figcaption>사진 사진 담양곡성타임스</figcaption></figure><p>해양수산부는 강 전 조합장이 1996년부터 현재까지 바다 환경 개선과 수산업 경쟁력 강화에 앞장서 온 점을 높이 평가해 수상자로 선정했습니다. 강 전 조합장은 2002년부터 2010년까지 제7·8대 전남도의회 의원과 농수산환경위원회 위원장으로 일했습니다.</p><p>&quot;바다 오염을 막고 생태계를 건강하게 보전하는 것이 곧 국민에게 안전한 수산물과 먹거리를 제공하는 기본 바탕&quot;이라는 신념으로 현장을 뛰었습니다. 2002년 태풍 &#x27;루사&#x27;로 해수면이 높아진 틈을 타 여수 지역에서 폐유를 불법 방류한다는 제보를 받고 관계기관에 인계해 대형 해양오염 사고를 막았습니다. 2007년에는 협회와 전남도의회가 함께 영광원전과 여수화력 등 주요 발전소가 화학물질로 처리한 온배수를 바다로 무단 배출하지 못하도록 제동을 걸었습니다.</p><figure class="bfig"><img src="img/p/20261217-14_a.png" alt="강종문 전 담양축협 조합장 장보고대상 국무총리상 수상 연혁: 1996년부터, 2002년 폐유 제보, 2007년 온배수 저지, 2010년 협회 부회장" loading="lazy"><figcaption>1996년부터 30여 년. 수상 이유의 첫 줄이 바다 환경 개선입니다.</figcaption></figure><p>오늘날 한국 김 산업이 세계적인 K-푸드로 도약하는 데도 숨은 역할을 했습니다. 당시 관행처럼 여겨지던 김 양식장의 불법 염산(무기산) 사용 문제와 양식장 하부 침전물·갯벌 오염 실태를 개선하려고 전남도의회 차원에서 &#x27;김 유기산 특별위원회&#x27;를 구성했습니다. 염산 대신 친환경 활성화 처리제 사용을 권장하고 도비 보조 사업을 이끌어냈습니다. 전남산 김이 깨끗하고 안전한 친환경 먹거리로 자리 잡는 토대였습니다.</p><p>의정활동 이후에도 바다 일은 이어졌습니다. 2010년부터 한국해양환경안전협회 부회장을 맡아 회원들과 수중 정화 작업을 꾸준히 했고, 바다의 산림이라 불리는 인공어초의 체계적인 사후관리를 주도했습니다. 어민들의 실질적인 소득 향상과 수산자원 회복으로 이어지는 일이었습니다.</p><figure class="bfig"><img src="img/p/20261217-14_b.png" alt="김 산업의 친환경 전환과 담양축협·담양우시장 정상화 등 농어민에게 남긴 기록을 정리한 카드" loading="lazy"><figcaption>김은 친환경으로 바꿔 세계 시장에, 우시장은 전국 출장두수 1위로. 두 갈래 모두 손익으로 확인된 일입니다.</figcaption></figure><p>축산 분야에서도 성과가 있습니다. 담양축협 조합장 재임 시절 어려운 여건에서 취임해 경영을 신속하게 정상화했고, 시설 노후화와 거래 감소로 쇠퇴하던 담양우시장을 현대화해 전국 출장두수 1위 우시장으로 바꿨습니다. 우시장이 살아나면 축산인의 출하 가격과 거래 기회가 달라집니다.</p><p>강 전 조합장은 &quot;바다와 땅, 그리고 농어민의 삶을 지키는 일은 마땅히 해야 할 소명이었기에 현장을 뛰었을 뿐인데 이렇게 큰 상을 받게 되어 무거운 책임감을 느낀다&quot;며 &quot;앞으로도 깨끗한 해양환경 보전과 지속 가능한 농축수산업 발전을 위해 미력이나마 힘을 보태겠다&quot;고 말했습니다.</p><p>이 기사는 담양곡성타임스가 12월 14일 보도한 「강종문 전 담양축협 조합장 &#x27;제20회 장보고대상&#x27; 국무총리상 영예」를 출처로, 제휴 허락에 따라 KAF뉴스가 다시 정리했습니다. 출처: 담양곡성타임스 (<a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518655)" target="_blank" rel="noopener">http://www.dgtimes.co.kr/news/articleView.html?idxno=518655)</a></p><p>지역에서 묻힌 농어민의 일을 알고 있으면 KAF뉴스 카카오톡 제보(<a href="https://pf.kakao.com/_tySHxj/chat)로" target="_blank" rel="noopener">https://pf.kakao.com/_tySHxj/chat)로</a> 알려 주십시오.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="http://www.dgtimes.co.kr/news/articleView.html?idxno=518655">담양곡성타임스 「강종문 전 담양축협 조합장 &#x27;제20회 장보고대상&#x27; 국무총리상 영예」 (2026-12-14)</a></li><li>해양수산부·한국해양재단 제20회 장보고대상 시상 (2026-12-10)</li></ul></div><div class="kpt-read" data-kpt-read="20261217-14"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

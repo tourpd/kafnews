@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>내년 해수부 예산 8조3482억…면세경유 유가연동보조금 188억 새로 생겨</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-13</span></div><div class="txt"><p class="sub">2027년 해양수산부 예산이 8조3482억원으로 확정됐다. 어업인 면세경유 유가연동보조금 188억원이 새로 들어가고, 소규모 어가·어선원 직불금 승선 요건은 6개월에서 60일로 낮아진다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261213-01.jpg" alt="내년 해수부 예산 8조3482억…면세경유 유가연동보조금 188억 새로 생겨"><figcaption>사진 Nesnad / Wikimedia Commons (CC BY-SA 3.0)</figcaption></figure><p>국회를 통과한 2027년 해양수산부 예산은 8조3482억원이다. 올해 7조4583억원보다 8899억원(11.9%) 늘었다. 국회 심의에서 1982억원이 늘고 1137억원이 줄어, 정부안보다 845억원 많아졌다.</p><p>어업인 살림과 바로 닿는 항목이 여럿 바뀐다. 어선 유류비 부담을 덜어 주는 면세경유 유가연동보조금 188억원이 새로 반영됐다. 소규모 어가·어선원 직불금은 배를 탄 기간 요건이 6개월 이상에서 60일 이상으로 완화되고, 경영이양 직불금을 신청할 수 있는 나이 상한은 79세에서 84세로 올라간다.</p><p>서해 5도에는 외국 어선의 불법조업을 막는 인공구조물 설치비 97억원이 처음 잡혔다. 반면 원양어업경영자금은 4000억원에서 3500억원으로 줄었다. 수산물 상생할인 지원 예산은 965억원 늘었다.</p><p>예산이 확정됐다고 곧바로 돈이 들어오는 것은 아니다. 직불금과 보조금은 사업마다 신청 시기와 조건이 따로 공고되므로, 어업인은 내년 초 시·군과 수협에서 나오는 공고를 챙겨야 한다. 특히 승선 기간이 짧아 그동안 소규모 어가·어선원 직불금을 받지 못했던 선원과 고령으로 경영이양을 망설이던 어업인은 새 요건을 확인해 둘 필요가 있다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mof.go.kr/">해양수산부 2027년 예산 확정 (2026-12)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>내년 해수부 예산 8조3482억…면세경유 유가연동보조금 188억 새로 생겨</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-13</span></div><div class="txt"><p class="sub">2027년 해양수산부 예산이 8조3482억원으로 확정됐다. 어업인 면세경유 유가연동보조금 188억원이 새로 들어가고, 소규모 어가·어선원 직불금 승선 요건은 6개월에서 60일로 낮아진다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261213-01.jpg" alt="내년 해수부 예산 8조3482억…면세경유 유가연동보조금 188억 새로 생겨"><figcaption>사진 Nesnad / Wikimedia Commons (CC BY-SA 3.0)</figcaption></figure><p>국회를 통과한 2027년 해양수산부 예산은 8조3482억원이다. 올해 7조4583억원보다 8899억원(11.9%) 늘었다. 국회 심의에서 1982억원이 늘고 1137억원이 줄어, 정부안보다 845억원 많아졌다.</p><p>어업인 살림과 바로 닿는 항목이 여럿 바뀐다. 어선 유류비 부담을 덜어 주는 면세경유 유가연동보조금 188억원이 새로 반영됐다. 소규모 어가·어선원 직불금은 배를 탄 기간 요건이 6개월 이상에서 60일 이상으로 완화되고, 경영이양 직불금을 신청할 수 있는 나이 상한은 79세에서 84세로 올라간다.</p><p>서해 5도에는 외국 어선의 불법조업을 막는 인공구조물 설치비 97억원이 처음 잡혔다. 반면 원양어업경영자금은 4000억원에서 3500억원으로 줄었다. 수산물 상생할인 지원 예산은 965억원 늘었다.</p><p>예산이 확정됐다고 곧바로 돈이 들어오는 것은 아니다. 직불금과 보조금은 사업마다 신청 시기와 조건이 따로 공고되므로, 어업인은 내년 초 시·군과 수협에서 나오는 공고를 챙겨야 한다. 특히 승선 기간이 짧아 그동안 소규모 어가·어선원 직불금을 받지 못했던 선원과 고령으로 경영이양을 망설이던 어업인은 새 요건을 확인해 둘 필요가 있다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.mof.go.kr/">해양수산부 2027년 예산 확정 (2026-12)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261213-01"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

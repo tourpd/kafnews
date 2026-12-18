@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>김 채묘 시작 8~15일 늦어졌다…올겨울 연안 수온 평년보다 1.8도 높아</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-10</span></div><div class="txt"><p class="sub">국립수산과학원이 위성 수온 자료를 분석한 결과, 지난 20년 동안 김 채묘 시작 시기가 8~15일, 미역은 5~16일 늦어졌다. 올겨울 연안 수온도 평년보다 1.8도가량 높을 것으로 내다봤다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261210-03.jpg" alt="김 채묘 시작 8~15일 늦어졌다…올겨울 연안 수온 평년보다 1.8도 높아"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>해양수산부 국립수산과학원은 7일 위성 해수면 수온 자료로 연안 해조류 양식 해역의 수온 변화를 분석한 결과를 내놨다. 1982~1991년과 2024~2026년을 비교하니 김·미역 채묘기인 10~11월과 양식 끝 무렵인 4~5월 수온은 1~2도 올랐고, 한창 키우는 12~3월 수온은 오히려 1~3도 내려갔다.</p><p>이 때문에 김 채묘 시작 시기는 10월 초중순에서 10월 중순으로 약 8~15일 늦어졌고, 미역은 11월 초순에서 11월 중순으로 약 5~16일 늦어졌다. 김의 생육 적정 수온은 1~20도, 미역은 5~20도다.</p><p>수산과학원은 강한 엘니뇨와 기온 상승의 영향으로 올겨울 연안 수온이 1991~2020년 평균보다 1.8도가량 높을 것으로 예상했다. 해역별 수온을 보고 양식 시기를 유연하게 조정하라고 당부했다.</p><p>해조류 양식 어가는 관례처럼 정해 둔 날짜보다 우리 어장의 실제 수온을 기준으로 채묘와 시설 관리 시기를 잡는 것이 좋다. 실시간 수온은 국립수산과학원 누리집에서 확인할 수 있고, 수과원은 위성과 현장 관측 자료로 해조류 양식 적지 정보를 제공할 계획이다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFu0VBLQO" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>나리온</b><span class="pb-n">21V 충전 전동 전지가위 풀세트</span><span class="pb-cp">35mm 절단·배터리 2개·하드케이스. 겨울 전정 손목 부담을 줄이는 전동가위(상품평 914개)</span><span class="pb-f"><span class="pb-p">208,000원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.nifs.go.kr">국립수산과학원 (2026-12-07 발표)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>김 채묘 시작 8~15일 늦어졌다…올겨울 연안 수온 평년보다 1.8도 높아</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-10</span></div><div class="txt"><p class="sub">국립수산과학원이 위성 수온 자료를 분석한 결과, 지난 20년 동안 김 채묘 시작 시기가 8~15일, 미역은 5~16일 늦어졌다. 올겨울 연안 수온도 평년보다 1.8도가량 높을 것으로 내다봤다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261210-03.jpg" alt="김 채묘 시작 8~15일 늦어졌다…올겨울 연안 수온 평년보다 1.8도 높아"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>해양수산부 국립수산과학원은 7일 위성 해수면 수온 자료로 연안 해조류 양식 해역의 수온 변화를 분석한 결과를 내놨다. 1982~1991년과 2024~2026년을 비교하니 김·미역 채묘기인 10~11월과 양식 끝 무렵인 4~5월 수온은 1~2도 올랐고, 한창 키우는 12~3월 수온은 오히려 1~3도 내려갔다.</p><p>이 때문에 김 채묘 시작 시기는 10월 초중순에서 10월 중순으로 약 8~15일 늦어졌고, 미역은 11월 초순에서 11월 중순으로 약 5~16일 늦어졌다. 김의 생육 적정 수온은 1~20도, 미역은 5~20도다.</p><p>수산과학원은 강한 엘니뇨와 기온 상승의 영향으로 올겨울 연안 수온이 1991~2020년 평균보다 1.8도가량 높을 것으로 예상했다. 해역별 수온을 보고 양식 시기를 유연하게 조정하라고 당부했다.</p><p>해조류 양식 어가는 관례처럼 정해 둔 날짜보다 우리 어장의 실제 수온을 기준으로 채묘와 시설 관리 시기를 잡는 것이 좋다. 실시간 수온은 국립수산과학원 누리집에서 확인할 수 있고, 수과원은 위성과 현장 관측 자료로 해조류 양식 적지 정보를 제공할 계획이다.</p><aside class="pblock"><div class="pb-h">이 기사의 작물·작업에 맞춘 준비물</div><div class="pb-g"><a class="pb-c" href="https://link.coupang.com/a/jsFu0VBLQO" target="_blank" rel="noopener sponsored"><span class="pb-b"><b>나리온</b><span class="pb-n">21V 충전 전동 전지가위 풀세트</span><span class="pb-cp">35mm 절단·배터리 2개·하드케이스. 겨울 전정 손목 부담을 줄이는 전동가위(상품평 914개)</span><span class="pb-f"><span class="pb-p">208,000원</span><span class="pb-go">쿠팡 파트너스 ›</span></span></span></a></div><p class="pb-d">이 기사와 함께 소개하는 자사몰·쿠팡 파트너스 상품은 판매 실적에 따라 수수료가 발생합니다.</p></aside><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.nifs.go.kr">국립수산과학원 (2026-12-07 발표)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261210-03"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>

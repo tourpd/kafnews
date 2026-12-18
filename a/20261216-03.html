@@ -63,6 +63,10 @@ p{margin:0}
 .util .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .util nav{display:flex;gap:16px;flex-wrap:wrap}
 .util a:hover{color:var(--brand)}
+.kpt-top{border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-family:inherit;line-height:1.5}
+.kpt-top b{color:#c8451c;font-weight:800}
+.kpt-navbtn{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:700;cursor:pointer}
+.kpt-navbtn:hover{text-decoration:underline}
 .u-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .cnt{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnt[hidden]{display:none}
@@ -955,9 +959,11 @@ main{padding-bottom:0}
 <div class="util"><div class="wrap">
   <span class="u-left">
     <span id="today"></span>
+    <button type="button" class="kpt-top" data-kpt-open="wallet" aria-label="내 포인트 지갑 열기">🎁 내 포인트 <b id="kptTopBal"></b></button>
     <span class="cnt" id="cnt" hidden><span>오늘 방문자 <b id="cnt-day">-</b>명</span><span class="dot" aria-hidden="true">·</span><span>누적 조회수 <b id="cnt-total">-</b>회</span></span>
   </span>
   <nav aria-label="바로가기">
+    <button type="button" class="kpt-navbtn" data-kpt-open="report">📸 현장 제보 +200P</button>
     <a href="#archive">📅 날짜별 신문</a>
     <a href="#podcast">🎙️ KAF 라디오·팟캐스트</a>
     <a href="#report">기사제보</a>
@@ -984,7 +990,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>국산 콩·팥·녹두 4만750톤 비축 검사 16일 시작…출하 전 수분부터 확인</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">국립농산물품질관리원이 2026년산 콩·팥·녹두 4만750톤에 대한 정부 비축 매입 검사를 12월 16일 충북 괴산군에서 시작합니다. 검사는 내년 3월 31일까지 전국 약 250곳에서 이어집니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-03.jpg" alt="국산 콩·팥·녹두 4만750톤 비축 검사 16일 시작…출하 전 수분부터 확인"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>농림축산식품부에 따르면 올해 정부가 비축용으로 사들이는 국산 두류는 모두 4만750톤입니다. 콩이 4만 톤으로 가장 많고, 팥 500톤, 녹두 250톤입니다. 콩은 일반 3만 톤, 품종 지정 9천 톤, 나물콩 1천 톤으로 나뉩니다.</p><p>품종 지정 콩 9천 톤은 대원, 대풍2호, 선풍, 대찬, 선유2호 다섯 품종만 해당합니다. 국산 콩 소비를 늘리기 위한 물량입니다. 검사 날짜는 지역별 약정 물량에 맞춰 정해지므로 농가는 지역 수매 기관이 알려 주는 일정을 확인해야 합니다.</p><p>출하 농가는 수분 함량 등 검사 기준에 맞는지 미리 살펴본 뒤 내야 합니다. 검사장에서는 트럭과 지게차가 함께 움직이므로 하역할 때 수매 담당자의 안내를 따라 사고를 막아야 합니다.</p><p>검사 일정과 기준은 가까운 국립농산물품질관리원 사무소나 지역 농협 등 수매 기관에 문의하면 됩니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793550&amp;repCode=A00008&amp;repCodeType=정부부처&amp;pWiseMinistry=ministryNews">농림축산식품부 보도자료 (2026-12-13)</a></li></ul></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">농정·정책</p><h1>국산 콩·팥·녹두 4만750톤 비축 검사 16일 시작…출하 전 수분부터 확인</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-16</span></div><div class="txt"><p class="sub">국립농산물품질관리원이 2026년산 콩·팥·녹두 4만750톤에 대한 정부 비축 매입 검사를 12월 16일 충북 괴산군에서 시작합니다. 검사는 내년 3월 31일까지 전국 약 250곳에서 이어집니다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261216-03.jpg" alt="국산 콩·팥·녹두 4만750톤 비축 검사 16일 시작…출하 전 수분부터 확인"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>농림축산식품부에 따르면 올해 정부가 비축용으로 사들이는 국산 두류는 모두 4만750톤입니다. 콩이 4만 톤으로 가장 많고, 팥 500톤, 녹두 250톤입니다. 콩은 일반 3만 톤, 품종 지정 9천 톤, 나물콩 1천 톤으로 나뉩니다.</p><p>품종 지정 콩 9천 톤은 대원, 대풍2호, 선풍, 대찬, 선유2호 다섯 품종만 해당합니다. 국산 콩 소비를 늘리기 위한 물량입니다. 검사 날짜는 지역별 약정 물량에 맞춰 정해지므로 농가는 지역 수매 기관이 알려 주는 일정을 확인해야 합니다.</p><p>출하 농가는 수분 함량 등 검사 기준에 맞는지 미리 살펴본 뒤 내야 합니다. 검사장에서는 트럭과 지게차가 함께 움직이므로 하역할 때 수매 담당자의 안내를 따라 사고를 막아야 합니다.</p><p>검사 일정과 기준은 가까운 국립농산물품질관리원 사무소나 지역 농협 등 수매 기관에 문의하면 됩니다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156793550&amp;repCode=A00008&amp;repCodeType=정부부처&amp;pWiseMinistry=ministryNews">농림축산식품부 보도자료 (2026-12-13)</a></li></ul></div><div class="kpt-read" data-kpt-read="20261216-03"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1058,9 +1064,10 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
+<script src="kaf-points.js?v=1"></script>
 <script src="/kaf-comments.js?v=1" defer></script>
 </body>
 </html>
