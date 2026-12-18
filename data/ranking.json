@@ -949,10 +949,28 @@
      "keyword": "살충제",
      "datalabRank": null,
      "field": "검색어트렌드",
-     "note": "지수 35.1. 겨울 시설재배 해충(진딧물·총채·응애) 대응 검색.",
+     "note": "지수 35.1. 겨울 시설재배 해충(진딧물·총채·응애) 대응 검색. 자사몰은 유기농 살충제 싹쓰리층 골드와 식물추출물 싹쓰리충으로 연결합니다.",
      "links": {
-      "naver": "https://search.shopping.naver.com/search/all?query=살충제"
+      "naver": "https://search.shopping.naver.com/search/all?query=살충제",
+      "owns": [
+       {
+        "name": "싹쓰리층 골드 500ml (유기농 살충제)",
+        "short": "싹쓰리층 골드",
+        "price": 30000,
+        "href": "https://kaftv24.cafe24.com/product/싹쓰리층-골드-500ml-유기농-살충제/119/category/28/display/1/"
+       },
+       {
+        "name": "싹쓰리충 500ml (식물추출물)",
+        "short": "싹쓰리충",
+        "price": 33000,
+        "href": "https://kaftv24.cafe24.com/product/싹쓰리충/118/category/1/display/2/"
+       }
+      ],
+      "own": "https://kaftv24.cafe24.com/product/싹쓰리층-골드-500ml-유기농-살충제/119/category/28/display/1/"
      },
+     "tags": [
+      "유기농자재"
+     ],
      "index": 35.1
     },
     {
@@ -963,6 +981,14 @@
      "note": "지수 17.6(교차 정규화). 월동기 동해·병해 방제용으로 12~2월에 집중된다. 쇼핑인사이트 화분영양제/비료 7위.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=석회유황합제",
+      "owns": [
+       {
+        "name": "아즈모엠지 1kg (유황 입제)",
+        "short": "아즈모엠지 1kg",
+        "price": 19800,
+        "href": "https://kaftv24.cafe24.com/product/아즈모엠지-1kg-입제-유황-비료-흰가루병-탄저병-방제-고추-양파-마늘-감자-고구마/27/category/1/display/5/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/아즈모엠지-1kg-입제-유황-비료-흰가루병-탄저병-방제-고추-양파-마늘-감자-고구마/27/category/1/display/5/"
      },
      "tags": [
@@ -986,9 +1012,29 @@
      "keyword": "살균제",
      "datalabRank": null,
      "field": "검색어트렌드",
-     "note": "지수 10.8. 병해 이름(흰가루·탄저·노균)으로 먼저 검색해 일반 검색량은 적다.",
+     "note": "지수 10.8. 병해 이름(흰가루·탄저·노균)으로 먼저 검색해 일반 검색량은 적다. 자사몰은 멸규니·흰가루박사·깨씨뚝으로 연결합니다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=살균제",
+      "owns": [
+       {
+        "name": "멸규니 500ml (유기농자재)",
+        "short": "멸규니 500ml",
+        "price": 33000,
+        "href": "https://kaftv24.cafe24.com/product/멸규니-500ml-유기농자재-고추-탄저병-잿빛곰팡이병-더댕이병-흰가루병노균병-덩굴마름병-균핵병도열병/127/category/1/display/3/"
+       },
+       {
+        "name": "흰가루박사 500ml",
+        "short": "흰가루박사",
+        "price": 29700,
+        "href": "https://kaftv24.cafe24.com/product/흰가루박사/13/category/1/display/5/"
+       },
+       {
+        "name": "깨씨뚝 (깨씨무늬병 방제)",
+        "short": "깨씨뚝",
+        "price": 40000,
+        "href": "https://kaftv24.cafe24.com/product/깨씨뚝/147/category/28/display/1/"
+       }
+      ],
       "own": "https://kaftv24.cafe24.com/product/멸규니-500ml-유기농자재-고추-탄저병-잿빛곰팡이병-더댕이병-흰가루병노균병-덩굴마름병-균핵병도열병/127/category/1/display/3/"
      },
      "tags": [
