@@ -107,10 +107,56 @@ DEFAULT_RULES = [  # 사진 없는 기사에 넣을 분야별 기본 사진(제�
 ]
 
 
+def file_md5(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def photo_dupe_audit(arts):
+    """대표 사진이 없거나 다른 기사와 같은 사진(중복)을 쓰는 기사를 찾아
+    data/photo_queue.json 에 고유 이미지 생성 대상으로 적는다. (2026-12-19)
+    대표 사진 규칙: 기사마다 서로 다른 사진 1장. 분야 기본 사진(img/d)을 여러 기사에 돌려쓰지 않는다."""
+    by_hash = {}
+    for a in arts:
+        f = ROOT / "img/p" / (a["id"] + ".jpg")
+        if f.exists():
+            by_hash.setdefault(file_md5(f), []).append(a["id"])
+    dup_ids = {i for ids in by_hash.values() if len(ids) > 1 for i in ids}
+    queue = []
+    for a in arts:
+        if a.get("cat") == "notice":
+            continue
+        f = ROOT / "img/p" / (a["id"] + ".jpg")
+        reason = "missing" if not f.exists() else ("duplicate" if a["id"] in dup_ids else None)
+        if reason:
+            queue.append({"id": a["id"], "cat": a.get("cat"), "date": a.get("date"), "reason": reason,
+                          "title": a.get("title"), "photoQuery": a.get("photoQuery")})
+    (ROOT / "data/photo_queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if dup_ids:
+        print("⚠️ 대표 사진 중복 %d건: %s — 고유 이미지로 바꿔야 합니다(data/photo_queue.json)"
+              % (len(dup_ids), ", ".join(sorted(dup_ids))))
+    missing = [q["id"] for q in queue if q["reason"] == "missing"]
+    if missing:
+        print("⚠️ 대표 사진 없음 %d건: %s — 고유 이미지가 필요합니다(data/photo_queue.json)"
+              % (len(missing), ", ".join(missing)))
+    return queue
+
+
 def fill_default_photos(arts):
-    """img/p 사진이 없는 기사에 분야별 기본 사진을 넣고 articles.json 에 적어 둔다."""
+    """img/p 사진이 없는 기사에 분야별 기본 사진을 넣고 articles.json 에 적어 둔다.
+    같은 기본 사진을 두 기사 이상에 돌려쓰지 않는다(2026-12-19 지적 후).
+    이미 다른 기사가 쓰는 기본 사진이면 복사하지 않고 고유 이미지 대상으로 남긴다."""
     import re, shutil
     changed = False
+    used_hash = set()
+    for a in arts:
+        f = ROOT / "img/p" / (a["id"] + ".jpg")
+        if f.exists():
+            used_hash.add(file_md5(f))
     for a in arts:
         if a.get("cat") == "notice":
             continue
@@ -126,8 +172,13 @@ def fill_default_photos(arts):
         src = ROOT / "img/d" / (key + ".jpg")
         if not src.exists():
             src = ROOT / "img/d" / "policy.jpg"
+        sh = file_md5(src)
+        if sh in used_hash:
+            print("기본 사진 재사용 막음 %s (%s 는 이미 다른 기사가 씀) — 고유 이미지 생성 대기" % (a["id"], src.name))
+            continue
         f.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, f)
+        used_hash.add(sh)
         a["photo"] = {"file": "img/p/%s.jpg" % a["id"], "credit": "KAF뉴스 자료 이미지(AI 생성)", "title": "default-" + key, "default": True}
         changed = True
         print("기본 사진 넣음 %s ← %s" % (a["id"], src.name))
@@ -148,6 +199,7 @@ def main():
         PR = None
     if fill_default_photos(arts):
         (ROOT / "data/articles.json").write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in arts) + "\n]\n", encoding="utf-8")
+    photo_dupe_audit(arts)
     arts.sort(key=lambda a: (a["date"], a["id"]), reverse=True)
     tpl = (ROOT / "index.html").read_text(encoding="utf-8")
     out = ROOT / "a"

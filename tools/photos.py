@@ -68,10 +68,21 @@ def commons(q, used):
     return None, None
 
 
+def md5(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def main():
     path = ROOT / "data/articles.json"
     arts = json.loads(path.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
+    # 분야 기본 사진(img/d)을 복사해 둔 파일은 대표 사진으로 치지 않고 다시 받는다(2026-12-19 중복 썸네일 방지).
+    default_hash = {md5(x) for x in (ROOT / "img/d").glob("*.jpg")}
     used = {a["photo"].get("title") for a in arts if isinstance(a.get("photo"), dict) and a["photo"].get("title")}
     got = fail = 0
     VOUT = ROOT / "img" / "v"
@@ -96,7 +107,7 @@ def main():
             continue
         f = OUT / (a["id"] + ".jpg")
         ph = a.get("photo") if isinstance(a.get("photo"), dict) else {}
-        if f.exists() and ph.get("file"):
+        if f.exists() and ph.get("file") and md5(f) not in default_hash:
             continue
         tries = []
         if ph.get("url"):
@@ -115,7 +126,9 @@ def main():
                 u, info = tries.pop(0)
                 try:
                     save(get(u, referer=info.get("page") or None), f)
-                    a["photo"] = {k: v for k, v in dict(ph, **info, file="img/p/%s.jpg" % a["id"], url=u).items() if v}
+                    newph = dict(ph, **info, file="img/p/%s.jpg" % a["id"], url=u)
+                    newph.pop("default", None)
+                    a["photo"] = {k: v for k, v in newph.items() if v}
                     used.add(info.get("title"))
                     got += 1
                     done = True
@@ -125,6 +138,15 @@ def main():
                 break
         if not done:
             fail += 1
+    # 같은 사진을 두 기사 이상이 쓰면 알린다(고유 이미지로 바꿀 대상).
+    by_hash = {}
+    for a in arts:
+        f = OUT / (a["id"] + ".jpg")
+        if f.exists():
+            by_hash.setdefault(md5(f), []).append(a["id"])
+    for ids in by_hash.values():
+        if len(ids) > 1:
+            print("⚠️ 같은 사진 기사 %d건: %s" % (len(ids), ", ".join(ids)))
     path.write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in arts) + "\n]\n", encoding="utf-8")
     keep = {a["id"] + ".jpg" for a in arts}
     for x in OUT.glob("*.jpg"):
