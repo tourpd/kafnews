@@ -34,14 +34,14 @@
     "fig": "신윤복 《월하정인》 · 간송미술관 소장 《혜원전신첩》 (퍼블릭 도메인)",
     "figcap": "에브리데이 포스트 × KAF뉴스 명화 큐레이터. 그림을 눌러 확대해 보시려면 에브리데이 포스트(https://tourpd.github.io/senior-daily/?date=2026-12-19)를 여세요.",
     "src": [
-      [
-        "에브리데이 포스트 — 오늘의 명화 큐레이터 (1×·2×·3× 확대)",
-        "https://tourpd.github.io/senior-daily/?date=2026-12-19"
-      ],
-      [
-        "한국농수산TV 유튜브 채널 (명화 큐레이터 영상)",
-        "https://www.youtube.com/@tourpd"
-      ]
+      {
+        "name": "에브리데이 포스트 — 오늘의 명화 큐레이터 (1×·2×·3× 확대)",
+        "url": "https://tourpd.github.io/senior-daily/?date=2026-12-19"
+      },
+      {
+        "name": "한국농수산TV 유튜브 채널 (명화 큐레이터 영상)",
+        "url": "https://www.youtube.com/@tourpd"
+      }
     ],
     "photoQuery": "",
     "photo": "img/p/20261219-06.jpg"
@@ -65,14 +65,14 @@
     "fig": "에브리데이 포스트 × KAF뉴스 오늘의 역사 (12월 19일)",
     "figcap": "연도와 사실을 확인한 오늘의 역사. 매일 아침 7시 에브리데이 포스트(https://tourpd.github.io/senior-daily/?date=2026-12-19)에서 전체 지면을 보실 수 있습니다.",
     "src": [
-      [
-        "에브리데이 포스트 제3호 (2026-12-19)",
-        "https://tourpd.github.io/senior-daily/?date=2026-12-19"
-      ],
-      [
-        "한국농수산TV 유튜브 채널",
-        "https://www.youtube.com/@tourpd"
-      ]
+      {
+        "name": "에브리데이 포스트 제3호 (2026-12-19)",
+        "url": "https://tourpd.github.io/senior-daily/?date=2026-12-19"
+      },
+      {
+        "name": "한국농수산TV 유튜브 채널",
+        "url": "https://www.youtube.com/@tourpd"
+      }
     ],
     "photoQuery": "",
     "photo": "img/p/20261219-07.jpg"
