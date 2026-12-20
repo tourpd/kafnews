@@ -1,5 +1,13 @@
 [
  {
+  "id": "20261220-53",
+  "cat": "weather",
+  "date": "2026-12-20",
+  "reason": "missing",
+  "title": "경북 포항·경주동부 대설주의보 발효…동해남부 앞바다 풍랑주의보도",
+  "photoQuery": "snow greenhouse coast"
+ },
+ {
   "id": "20261220-52",
   "cat": "weather",
   "date": "2026-12-20",
