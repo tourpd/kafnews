@@ -1,5 +1,13 @@
 [
  {
+  "id": "20261220-52",
+  "cat": "weather",
+  "date": "2026-12-20",
+  "reason": "missing",
+  "title": "경북 청송·영양평지도 20일 낮 대설예비특보…강원 동해안·산지 오전 9시부터",
+  "photoQuery": "snow apple orchard"
+ },
+ {
   "id": "20261220-51",
   "cat": "weather",
   "date": "2026-12-20",
