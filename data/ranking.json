@@ -233,15 +233,15 @@
      "keyword": "오스모코트",
      "datalabRank": 11,
      "field": "화분영양제/비료",
-     "note": "수지피복 완효성 비료의 대표 검색어. 화분·육묘 상토부터 고추 두둑까지 같은 수요다. 자사몰은 도프의 6개월 완효성 비료 S코트(에스코트) 20kg로, 화분용은 가든파머 알비료로 연결합니다.",
+     "note": "수지피복 완효성 비료의 대표 검색어. 화분·육묘 상토부터 고추 두둑까지 같은 수요다. 자사몰은 도프의 6개월 완효성 비료 20kg로, 화분용은 가든파머 알비료로 연결합니다.",
      "links": {
       "naver": "https://search.shopping.naver.com/search/all?query=오스모코트",
       "owns": [
        {
-        "name": "에스코트 20kg 6개월 완효성 비료",
-        "short": "S코트 20kg",
+        "name": "완효성비료 20kg (6개월)",
+        "short": "완효성비료 20kg",
         "price": 93500,
-        "href": "https://kaftv24.cafe24.com/product/에스코트-20kg-6개월-완효성-비료/132/category/1/display/2/"
+        "href": "https://kaftv24.cafe24.com/product/완효성비료/132/category/1/display/2/"
        },
        {
         "name": "가든파머 알비료 250g",
@@ -250,12 +250,12 @@
         "href": "https://kaftv24.cafe24.com/product/가든파머-알비료-250g-화분-완효성-알갱이-비료-베란다-텃밭-분갈이/174/category/90/display/1/"
        }
       ],
-      "own": "https://kaftv24.cafe24.com/product/에스코트-20kg-6개월-완효성-비료/132/category/1/display/2/"
+      "own": "https://kaftv24.cafe24.com/product/완효성비료/132/category/1/display/2/"
      },
-     "label": "S코트(에스코트)",
+     "label": "완효성비료",
      "tags": [
       "6개월 완효성",
-      "S코트(에스코트)"
+      "완효성비료"
      ]
     },
     {
