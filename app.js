@@ -1173,7 +1173,7 @@ const PID=(location.pathname.match(/\/a\/([\w-]+)\.html$/)||[])[1];
 const aurl=id=>"https://kafnews.co.kr/a/"+id+".html";
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-share],[data-copy]");if(!b)return;
-  const id=b.dataset.share||b.dataset.copy,a=A.find(x=>x.id===id);if(!a)return;
+  const id=b.dataset.share||b.dataset.copy,a=A.find(x=>x.id===id)||(window.KAFEN||{})[id];if(!a)return;
   if(b.dataset.share&&navigator.share){try{await navigator.share({title:a.title,text:a.title,url:aurl(id)})}catch(_){}return}
   try{await navigator.clipboard.writeText(aurl(id));b.textContent="주소를 복사했습니다"}catch(_){prompt("주소를 길게 눌러 복사하십시오",aurl(id))}
 });
@@ -1181,7 +1181,7 @@ const gnb=document.getElementById("gnb"),view=document.getElementById("view");
 function route(){
   const h=PID&&!location.hash?"a-"+PID:(location.hash||"#home").slice(1);
   let html,on="home";
-  const a=h.startsWith("a-")?A.find(x=>x.id===h.slice(2)):null;
+  const a=h.startsWith("a-")?(A.find(x=>x.id===h.slice(2))||(window.KAFEN||{})[h.slice(2)]):null;
   if(PID&&!location.hash&&!a)return;
   if(a){html=art(a);on=a.cat}
   else if(CATS[h]){html=cat(h);on=h}
@@ -1231,6 +1231,8 @@ async function boot(){
   try{[A,V]=await Promise.all([fetch("data/articles.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json())])}
   catch(e){view.innerHTML=`<p class="empty">기사를 불러오지 못했습니다. 화면을 새로 고쳐 주십시오.</p>`;return}
   A.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(y.top?1:0)-(x.top?1:0));
+  /* 영문 원문 보존판(enOriginal → a/<id>-en.html)은 한국판 목록(A)에는 넣지 않고 상세 조회용으로만 둔다(2026-12-21) */
+  window.KAFEN={};A.forEach(x=>{if(x.enOriginal)window.KAFEN[x.id+"-en"]=Object.assign({},x,x.enOriginal,{id:x.id+"-en",lang:"en"})});
   window.KAFARTS=A;  /* 날짜별 신문(archive.js)이 같은 기사 목록을 쓴다 */
   try{AD=await fetch("data/ads.json",{cache:"no-cache"}).then(r=>r.json())}catch(e){AD=[]}
   try{P=await fetch("data/podcasts.json",{cache:"no-cache"}).then(r=>r.json());if(!Array.isArray(P))P=[]}catch(e){P=[]}

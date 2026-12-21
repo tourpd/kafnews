@@ -132,6 +132,9 @@ def photo_dupe_audit(arts):
             continue
         f = ROOT / "img/p" / (a["id"] + ".jpg")
         reason = "missing" if not f.exists() else ("duplicate" if a["id"] in dup_ids else None)
+        # 글자만 있는 숫자 카드(KAF뉴스 그래픽)는 대표 사진으로 쓰지 않는다 — 현장 사진 필수 (규칙 2026-12-21)
+        if not reason and isinstance(a.get("photo"), dict) and "그래픽" in (a["photo"].get("credit") or ""):
+            reason = "card"
         if reason:
             queue.append({"id": a["id"], "cat": a.get("cat"), "date": a.get("date"), "reason": reason,
                           "title": a.get("title"), "photoQuery": a.get("photoQuery")})
@@ -143,6 +146,10 @@ def photo_dupe_audit(arts):
     if missing:
         print("⚠️ 대표 사진 없음 %d건: %s — 고유 이미지가 필요합니다(data/photo_queue.json)"
               % (len(missing), ", ".join(missing)))
+    cards = [q["id"] for q in queue if q["reason"] == "card"]
+    if cards:
+        print("⚠️ 글자만 있는 숫자 카드가 대표 사진 %d건: %s — 현장 사진으로 바꿔야 합니다(규칙 2026-12-21)"
+              % (len(cards), ", ".join(cards)))
     return queue
 
 
@@ -205,11 +212,12 @@ def main():
     out = ROOT / "a"
     out.mkdir(exist_ok=True)
     keep = set()
-    for a in arts:
+    def build_page(a):
         url = "%s/a/%s.html" % (SITE, a["id"])
-        pho = a.get("photo") if isinstance(a.get("photo"), dict) and (ROOT / "img/p" / (a["id"] + ".jpg")).exists() else None
+        pho = a.get("photo") if isinstance(a.get("photo"), dict) and a["photo"].get("file") \
+            and (ROOT / a["photo"]["file"]).exists() else None
         img = ("https://i.ytimg.com/vi/%s/hqdefault.jpg" % a["video"]) if a.get("video") else \
-            ("%s/img/p/%s.jpg" % (SITE, a["id"]) if pho else "%s/img/%s.png" % (SITE, a["id"]))
+            ("%s/%s" % (SITE, pho["file"]) if pho else "%s/img/%s.png" % (SITE, a["id"]))
         cap = ("사진 %s" % pho.get("credit", "")) if pho else "그림 KAF뉴스"
         figs = [SITE + "/" + p["img"].lstrip("/") for p in a.get("body", [])
                 if isinstance(p, dict) and p.get("img")]
@@ -239,6 +247,16 @@ def main():
         page = region(page, "VIEW", body)
         (out / (a["id"] + ".html")).write_text(page, encoding="utf-8")
         keep.add(a["id"] + ".html")
+    for a in arts:
+        build_page(a)
+    # 영문 원문 보존 페이지 — 한국어 기사에 enOriginal 이 있으면 a/<id>-en.html 로 따로 만든다
+    # (한국판 홈·RSS에는 넣지 않고, 해외에 공유된 영문판 독자가 원문을 볼 수 있게 남긴다. 2026-12-21)
+    en_arts = []
+    for a in arts:
+        if a.get("enOriginal"):
+            en_a = dict(a); en_a.update(a["enOriginal"]); en_a["id"] = a["id"] + "-en"; en_a["lang"] = "en"
+            en_arts.append(en_a)
+            build_page(en_a)
     for f in out.glob("*.html"):
         if f.name not in keep:
             f.unlink()
@@ -258,6 +276,7 @@ def main():
     if (ROOT / "global.html").exists():  # 해외 제휴 안내(영·중·일·한)
         urls.append("<url><loc>%s/global.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq></url>" % (SITE, today))
     urls += ["<url><loc>%s/a/%s.html</loc><lastmod>%s</lastmod></url>" % (SITE, a["id"], a["date"]) for a in arts]
+    urls += ["<url><loc>%s/a/%s.html</loc><lastmod>%s</lastmod></url>" % (SITE, en_a["id"], en_a["date"]) for en_a in en_arts]
     (ROOT / "sitemap.xml").write_text(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n%s\n</urlset>\n"
         % "\n".join(urls), encoding="utf-8")

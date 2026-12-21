@@ -14,11 +14,11 @@
 <meta property="og:title" content="장흥군 2027년 해양수산사업 44개 분야 151억…1월 5일 접수 마감 - KAF뉴스">
 <meta property="og:description" content="전남 장흥군이 어선어업·양식업·가공유통 등 44개 분야, 151억 원 규모의 2027년 해양수산사업 신청을 2027년 1월 5일까지 받는다. 접수는 주소지 읍·면 행정복지센터 방문으로만 한다.">
 <meta property="og:url" content="https://kafnews.co.kr/a/20261221-05.html">
-<meta property="og:image" content="https://kafnews.co.kr/img/20261221-05.png">
+<meta property="og:image" content="https://kafnews.co.kr/img/p/20261221-05.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-21T06:00:00+09:00">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "장흥군 2027년 해양수산사업 44개 분야 151억…1월 5일 접수 마감", "description": "전남 장흥군이 어선어업·양식업·가공유통 등 44개 분야, 151억 원 규모의 2027년 해양수산사업 신청을 2027년 1월 5일까지 받는다. 접수는 주소지 읍·면 행정복지센터 방문으로만 한다.", "datePublished": "2026-12-21T06:00:00+09:00", "image": ["https://kafnews.co.kr/img/20261221-05.png"], "mainEntityOfPage": "https://kafnews.co.kr/a/20261221-05.html", "articleSection": "수산·어촌", "author": {"@type": "Organization", "name": "KAF뉴스", "url": "https://kafnews.co.kr"}, "publisher": {"@type": "Organization", "name": "KAF뉴스", "url": "https://kafnews.co.kr"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "장흥군 2027년 해양수산사업 44개 분야 151억…1월 5일 접수 마감", "description": "전남 장흥군이 어선어업·양식업·가공유통 등 44개 분야, 151억 원 규모의 2027년 해양수산사업 신청을 2027년 1월 5일까지 받는다. 접수는 주소지 읍·면 행정복지센터 방문으로만 한다.", "datePublished": "2026-12-21T06:00:00+09:00", "image": ["https://kafnews.co.kr/img/p/20261221-05.jpg"], "mainEntityOfPage": "https://kafnews.co.kr/a/20261221-05.html", "articleSection": "수산·어촌", "author": {"@type": "Organization", "name": "KAF뉴스", "url": "https://kafnews.co.kr"}, "publisher": {"@type": "Organization", "name": "KAF뉴스", "url": "https://kafnews.co.kr"}}</script>
 <!--/HEAD-->
 <meta name="naver-site-verification" content="e2a724d5e4746205e59ec6953024c06bf6831ace" />
 <link rel="manifest" href="/manifest.json">
@@ -152,7 +152,7 @@ main{padding:28px 0 56px}
 .top-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;min-width:0}
 .hero{min-width:0;display:flex;flex-direction:column}
 .hero>a{display:flex;flex-direction:column;flex:1}
-.hero>a .ph{flex:1;aspect-ratio:auto;min-height:230px}
+.hero>a .ph{flex:none;aspect-ratio:16/9;height:auto;min-height:0}
 
 /* ── 1면 분야별 톱 캐러셀 — 5초 자동 순환, 좌우 화살표·인디케이터·분야 배지 ── */
 .tcar{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -160,8 +160,9 @@ main{padding:28px 0 56px}
 .tcar-tr{display:flex;height:100%;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
 .tcar-sl{flex:0 0 100%;min-width:0;display:flex;flex-direction:column}
 .tcar-a{display:flex;flex-direction:column;flex:1;min-width:0}
-.tcar-fig{display:flex;flex:1;min-width:0;min-height:230px}
-.tcar-fig .ph{flex:1;aspect-ratio:auto;min-height:230px}
+.tcar-fig{display:block;flex:none;min-width:0;min-height:0}
+.tcar-fig .ph{flex:none;aspect-ratio:16/9;height:auto;min-height:0}
+/* 1면 톱 사진은 16:9 비율 그대로 — 컨테이너가 늘어나 object-fit:cover로 좌우가 잘리지 않게 한다(2026-12-21) */
 .tcar-kick{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.02em}
 .tcar-sl h2{font-size:34px;font-weight:900;margin:6px 0 10px;letter-spacing:-.015em}
 .tcar-sl p{color:#33423b;font-size:17px}
@@ -179,7 +180,7 @@ main{padding:28px 0 56px}
 .tcar-pause[aria-pressed="true"] i{width:0;height:0;border:0;border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
 @media (prefers-reduced-motion:reduce){.tcar-tr{transition:none}}
 @media (max-width:680px){
-  .tcar-fig,.tcar-fig .ph{min-height:190px}
+  .tcar-fig,.tcar-fig .ph{min-height:0}
   .tcar-sl h2{font-size:26px}
   .tcar-bar{gap:6px;margin-top:12px}
   .tcar-dot{width:21px;height:21px;font-size:11px}
@@ -990,7 +991,7 @@ main{padding-bottom:0}
 <nav class="gnb" aria-label="분야"><div class="wrap" id="gnb"></div></nav>
 <div class="tick"><div class="wrap"><b>최신</b><a id="tick" href="#home"></a></div></div>
 
-<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>장흥군 2027년 해양수산사업 44개 분야 151억…1월 5일 접수 마감</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-21</span></div><div class="txt"><p class="sub">전남 장흥군이 어선어업·양식업·가공유통 등 44개 분야, 151억 원 규모의 2027년 해양수산사업 신청을 2027년 1월 5일까지 받는다. 접수는 주소지 읍·면 행정복지센터 방문으로만 한다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/20261221-05.png" alt="장흥군 2027년 해양수산사업 44개 분야 151억…1월 5일 접수 마감"><figcaption>그림 KAF뉴스</figcaption></figure><p>전남 장흥군은 2027년 해양수산사업 신청을 12월 7일부터 2027년 1월 5일까지 30일 동안 받고 있다. 사업은 어선어업, 양식업, 가공유통 등 44개 분야이며 전체 규모는 151억 원이다.</p><p>신청은 주소지를 관할하는 읍·면 행정복지센터를 직접 찾아가서 해야 하며, 방문 접수만 가능하다. 분야별 세부 사업과 지원 조건은 장흥군청 누리집 게시판과 읍·면 행정복지센터의 모집요강에서 확인할 수 있다.</p><p>군은 접수를 마친 뒤 2027년 2월 장흥군 수산조정위원회 심의를 거쳐 3월 중에 최종 지원 대상자를 정할 계획이다. 마감이 지나면 이번 차수에는 신청할 수 없으므로 내년 장비 교체나 양식 시설 보강을 생각하는 어가는 남은 기간 안에 신청을 마쳐야 한다.</p><p>마감은 2027년 1월 5일로, 오늘부터 보름가량 남았다. 연말연시 휴일을 빼면 실제로 행정복지센터를 찾을 수 있는 날은 더 적으니 서류를 일찍 준비하는 것이 좋다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.jangheung.go.kr">장흥군청 누리집</a></li></ul></div><div class="kpt-read" data-kpt-read="20261221-05"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
+<main><div class="wrap" id="view"><!--VIEW--><article class="art"><p class="crumb">수산·어촌</p><h1>장흥군 2027년 해양수산사업 44개 분야 151억…1월 5일 접수 마감</h1><div class="by meta"><span>KAF뉴스</span><span>입력 2026-12-21</span></div><div class="txt"><p class="sub">전남 장흥군이 어선어업·양식업·가공유통 등 44개 분야, 151억 원 규모의 2027년 해양수산사업 신청을 2027년 1월 5일까지 받는다. 접수는 주소지 읍·면 행정복지센터 방문으로만 한다.</p><figure class="afig"><img src="https://kafnews.co.kr/img/p/20261221-05.jpg" alt="장흥군 2027년 해양수산사업 44개 분야 151억…1월 5일 접수 마감"><figcaption>사진 KAF뉴스 자료 이미지(AI 생성)</figcaption></figure><p>전남 장흥군은 2027년 해양수산사업 신청을 12월 7일부터 2027년 1월 5일까지 30일 동안 받고 있다. 사업은 어선어업, 양식업, 가공유통 등 44개 분야이며 전체 규모는 151억 원이다.</p><p>신청은 주소지를 관할하는 읍·면 행정복지센터를 직접 찾아가서 해야 하며, 방문 접수만 가능하다. 분야별 세부 사업과 지원 조건은 장흥군청 누리집 게시판과 읍·면 행정복지센터의 모집요강에서 확인할 수 있다.</p><p>군은 접수를 마친 뒤 2027년 2월 장흥군 수산조정위원회 심의를 거쳐 3월 중에 최종 지원 대상자를 정할 계획이다. 마감이 지나면 이번 차수에는 신청할 수 없으므로 내년 장비 교체나 양식 시설 보강을 생각하는 어가는 남은 기간 안에 신청을 마쳐야 한다.</p><p>마감은 2027년 1월 5일로, 오늘부터 보름가량 남았다. 연말연시 휴일을 빼면 실제로 행정복지센터를 찾을 수 있는 날은 더 적으니 서류를 일찍 준비하는 것이 좋다.</p><div class="srcbox"><b>근거 자료</b><ul><li><a href="https://www.jangheung.go.kr">장흥군청 누리집</a></li></ul></div><div class="kpt-read" data-kpt-read="20261221-05"><div class="kpt-read-t"><b>📖 이 기사 다 읽고 +30P 받기</b><span data-kpt-read-hint>본문 끝까지 내리면 버튼이 켜집니다</span></div><button type="button" class="kpt-read-btn" data-kpt-read-btn disabled>끝까지 읽었어요 · +30P 받기</button></div><div id="kptQuizMount" class="kpt-mount"></div></div></article><!--/VIEW--></div></main>
 
 <footer><div class="wrap">
   <nav class="links" aria-label="안내">
@@ -1064,7 +1065,7 @@ main{padding-bottom:0}
   <a href="https://pf.kakao.com/_tySHxj/chat" target="_blank" rel="noopener" data-t="voice2" class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>제보</a>
 </nav>
 <script src="/counter.js?v=1"></script>
-<script src="app.js?v=43"></script>
+<script src="app.js?v=44"></script>
 <script src="archive.js?v=2"></script>
 <script src="fit-subscribe.js?v=2"></script>
 <script src="kaf-points.js?v=1"></script>
