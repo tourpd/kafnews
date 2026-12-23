@@ -1,5 +1,13 @@
 [
  {
+  "id": "20261224-51",
+  "cat": "weather",
+  "date": "2026-12-24",
+  "reason": "missing",
+  "title": "26·27일 아침 영하 16도…27일 오후 수도권·강원 내륙도 눈",
+  "photoQuery": "frozen greenhouse winter farm"
+ },
+ {
   "id": "20261223-51",
   "cat": "weather",
   "date": "2026-12-23",
