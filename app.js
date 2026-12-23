@@ -253,7 +253,8 @@ const rmall=it=>{
   const os=rOwns(it);if(!os.length)return "";
   return `<div class="rk-mall"><span class="rk-mall-h">자사몰</span>${os.map(o=>`<a href="${esc(o.href)}" target="_blank" rel="noopener">${esc(o.short||o.name||"상품")}${o.price?` <b>${rwon(o.price)}</b>`:""}</a>`).join("")}</div>`;
 };
-const rbadge=it=>it.prev==null||(RG&&RG.basisChanged)?""
+const rbadge=it=>(RG&&RG.basisChanged)?""
+  :it.prev==null?`<span class="rbd new">NEW</span>`
   :it.prev>it.rank?`<span class="rbd up">▲${it.prev-it.rank}</span>`
   :it.prev<it.rank?`<span class="rbd down">▼${it.rank-it.prev}</span>`:`<span class="rbd same">–</span>`;
 const rmeta=it=>[it.tags?it.tags.join(" · "):null,it.index?("검색지수 "+it.index):null].filter(Boolean);
