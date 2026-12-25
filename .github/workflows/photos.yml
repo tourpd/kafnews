@@ -32,8 +32,13 @@ jobs:
         run: |
           git config user.name "KAF News"
           git config user.email "tourpd@naver.com"
-          git add -A data/articles.json img a index.html paper sitemap.xml rss.xml robots.txt
+          git add -A data/articles.json data/photo_queue.json img a index.html paper sitemap.xml rss.xml podcast.xml robots.txt
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
-          git commit -m "기사 사진 $(TZ=Asia/Seoul date +%F)"
-          git pull --rebase origin main
-          git push origin main
+          git commit -q -m "기사 사진 $(TZ=Asia/Seoul date +%F)"
+          # build.py 가 함께 바꾼 나머지 파일이 남아 있어도 rebase 가 멈추지 않게 한다
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1

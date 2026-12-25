@@ -99,9 +99,6 @@ def main():
                 break
             except Exception as ex:
                 print("영상 장면 실패 %s %s: %s" % (a["id"], n, ex))
-    for x in VOUT.glob("*.jpg"):
-        if x.stem not in {a["id"] for a in arts if a.get("video")}:
-            x.unlink()
     for a in arts:  # 영상 기사도 지면용 사진을 받는다(영상 장면은 글자 화면이 많아서)
         if a.get("cat") == "notice":
             continue
@@ -148,14 +145,7 @@ def main():
         if len(ids) > 1:
             print("⚠️ 같은 사진 기사 %d건: %s" % (len(ids), ", ".join(ids)))
     path.write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in arts) + "\n]\n", encoding="utf-8")
-    keep = {a["id"] + ".jpg" for a in arts}
-    for a in arts:  # 본문 그림(인포그래픽·삽화)은 대표 사진 정리에서 지우지 않는다(2026-12-19)
-        for p in a.get("body", []):
-            if isinstance(p, dict) and p.get("img"):
-                keep.add(pathlib.Path(p["img"]).name)
-    for x in OUT.glob("*.jpg"):
-        if x.name not in keep:
-            x.unlink()
+    # 지난 기사 사진은 지우지 않는다(2026-12-25: 기존 파일 삭제 금지).
     print("기사 사진: 새로 %d장, 못 구함 %d건" % (got, fail))
 
 
