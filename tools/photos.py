@@ -104,7 +104,10 @@ def main():
             continue
         f = OUT / (a["id"] + ".jpg")
         ph = a.get("photo") if isinstance(a.get("photo"), dict) else {}
-        if f.exists() and ph.get("file") and md5(f) not in default_hash:
+        if f.exists() and md5(f) not in default_hash:  # 이미 있는 고유 사진은 덮어쓰지 않는다
+            if not ph.get("file"):
+                a["photo"] = dict(ph, file="img/p/%s.jpg" % a["id"])
+                a["photo"].setdefault("credit", "KAF뉴스 자료 이미지(AI 생성)")
             continue
         tries = []
         if ph.get("url"):
@@ -115,6 +118,10 @@ def main():
             if i == 1 and q:
                 try:
                     u, info = commons(q, used)
+                    words = q.split()
+                    while not u and len(words) > 2:  # 못 찾으면 뒤 낱말부터 줄여 다시 찾는다
+                        words.pop()
+                        u, info = commons(" ".join(words), used)
                     if u:
                         tries.append((u, info))
                 except Exception as ex:
