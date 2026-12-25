@@ -4,7 +4,7 @@
 사진을 고르는 순서:
   1) 기사에 "photo": {"url": "...", "credit": "..."} 가 있으면 그 주소에서 받는다
      (정부·지방정부 보도자료의 공공누리 제1유형 사진, 한국농수산TV 영상 장면 https://i.ytimg.com/vi/<영상id>/maxres2.jpg 등)
-  2) 없으면 위키미디어 공용(Wikimedia Commons)에서 자유 이용 사진(CC0·퍼블릭 도메인·CC BY·CC BY-SA)을 찾는다.
+  2) (지금은 꺼 둠: AUTO_SEARCH) 없으면 위키미디어 공용(Wikimedia Commons)에서 자유 이용 사진(CC0·퍼블릭 도메인·CC BY·CC BY-SA)을 찾는다.
      검색어는 기사의 "photoQuery"(영어 권장), 없으면 분야별 기본 검색어.
   3) 다 실패하면 사진 없이 둔다(사이트는 핵심 숫자 그림 img/<id>.png 를 쓴다).
 이미 받은 사진은 다시 받지 않는다. 출처(사진 제공처·저작자·이용 조건)는 기사 photo.credit 에 적어 화면에 표시한다.
@@ -20,6 +20,9 @@ DEFAULT_Q = {
     "weather": "frost farm field winter", "tech": "greenhouse vegetable farm", "policy": "rice paddy field Korea",
     "support": "farmer field Korea",
 }
+# 낱말 자동 검색은 주제·나라가 다른 사진(미국 해경선·미국 학교 등)을 붙여서 끈다(2026-12-25).
+# 사진은 기사 photo.url 에 직접 고른 주소를 넣는다.
+AUTO_SEARCH = False
 OK_LIC = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? [0-9.]+)", re.I)
 
 
@@ -115,7 +118,7 @@ def main():
         q = a.get("photoQuery") or DEFAULT_Q.get(a.get("cat"))
         done = False
         for i in range(2):
-            if i == 1 and q:
+            if i == 1 and q and AUTO_SEARCH:
                 try:
                     u, info = commons(q, used)
                     if u:
