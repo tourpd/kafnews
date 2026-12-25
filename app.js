@@ -727,16 +727,18 @@ function cmCard(x,full){
   const iss=(x.issues||[]).map(i=>`<li>${esc(i)}</li>`).join("");
   const top=(x.top||[]).slice(0,3).map(t=>`<li>“${esc(t.text)}”${t.likes?` <small>공감 ${num(t.likes)}</small>`:""}</li>`).join("");
   const st=x.stance||null;
+  const kafHref=x.kaf?esc(x.kaf):"#comments";
   return `<article class="cm">
     <p class="kick">${f} · ${fmt(x.date)} 기준</p>
-    <h3 class="t"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></h3>
+    <h3 class="t"><a href="${kafHref}">${esc(v.title)}</a></h3>
     <p class="meta">${esc(v.channel||"")} · 댓글 ${num(v.comments)}개${v.delta?` (하루 새 ${num(v.delta)}개 늘어남)`:""} · 조회 ${num(v.views)}회</p>
     ${x.summary?`<p>${esc(x.summary)}</p>`:""}
     ${full&&st?`<div class="cm-st">${[["찬성·공감","agree"],["반대·비판","disagree"],["분노","anger"],["불안·걱정","worry"]].filter(k=>st[k[1]]!=null).map(k=>`<span><b>${esc(st[k[1]])}%</b>${k[0]}</span>`).join("")}</div>`:""}
     ${iss?`<p class="cm-h">댓글이 가장 많이 말한 것</p><ol class="cm-l">${iss}</ol>`:""}
     ${full&&top?`<p class="cm-h">공감을 많이 받은 댓글</p><ul class="cm-q">${top}</ul>`:""}
     ${x.meaning?`<p class="cm-m"><b>여론의 뜻</b> ${esc(x.meaning)}</p>`:""}
-    ${full&&x.kaf?`<p class="vcap"><a class="t" href="${esc(x.kaf)}">KAF뉴스 관련 기사 보기 ›</a></p>`:""}
+    <div class="cm-actions">${x.kaf?`<a class="main" href="${kafHref}">기사 읽기 ›</a>`:""}${x.our_video?`<a href="${esc(x.our_video)}" target="_blank" rel="noopener">한국농수산TV 영상 보기</a>`:""}<a href="${KAKAO}" target="_blank" rel="noopener">의견·제보 남기기</a></div>
+    <p class="cm-src">원본 반응: ${esc(v.channel||"")} · <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener noreferrer">외부 영상 보기</a></p>
   </article>`;
 }
 function commentsPage(){
