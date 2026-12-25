@@ -118,10 +118,6 @@ def main():
             if i == 1 and q:
                 try:
                     u, info = commons(q, used)
-                    words = q.split()
-                    while not u and len(words) > 2:  # 못 찾으면 뒤 낱말부터 줄여 다시 찾는다
-                        words.pop()
-                        u, info = commons(" ".join(words), used)
                     if u:
                         tries.append((u, info))
                 except Exception as ex:
