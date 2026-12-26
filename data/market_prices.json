@@ -1,220 +1,220 @@
 {
- "updated": "2026-12-25T20:26:02+09:00",
- "tradeDate": "2026-12-24",
- "latestDate": "2026-12-25",
+ "updated": "2026-12-26T18:06:44+09:00",
+ "tradeDate": "2026-12-25",
+ "latestDate": "2026-12-26",
  "incomplete": true,
  "prevDates": [
-  "2026-12-23"
+  "2026-12-24"
  ],
  "unit": "원/kg",
  "source": "aT 도매시장 통합홈페이지 전국 공영도매시장 실시간 경매정보",
  "sourceUrl": "https://at.agromarket.kr/domeinfo/sanRealtime.do",
  "collectedVia": "farmmorning.com 공개 GraphQL(aT 경락데이터 중계)",
  "method": "품목별 당일 경매 줄의 총금액 합 ÷ 총물량 합(물량가중 평균). 가공·절임·수입 품종 제외.",
- "note": "2026-12-25일 경락 자료가 아직 다 올라오지 않아 직전 거래일(2026-12-24) 기준으로 보여 줍니다. 당일 경매는 채소 새벽 3시경, 과일 오전 9~11시경 확정됩니다. 잠정치일 수 있습니다.",
+ "note": "2026-12-26일 경락 자료가 아직 다 올라오지 않아 직전 거래일(2026-12-25) 기준으로 보여 줍니다. 당일 경매는 채소 새벽 3시경, 과일 오전 9~11시경 확정됩니다. 잠정치일 수 있습니다.",
  "items": [
   {
    "name": "배추",
    "unit": "원/kg",
-   "price": 455,
+   "price": 430,
    "boxLabel": "10kg 상자 환산",
-   "boxPrice": 4550,
-   "qtyTon": 491.2,
-   "rows": 596,
+   "boxPrice": 4300,
+   "qtyTon": 664.9,
+   "rows": 690,
    "topVariety": "가을(김장)배추",
    "markets": [
     {
      "name": "서울가락",
-     "qtyTon": 138.9
+     "qtyTon": 351.3
+    },
+    {
+     "name": "광주각화",
+     "qtyTon": 49.1
     },
     {
      "name": "광주서부",
-     "qtyTon": 60.0
-    },
-    {
-     "name": "대구북부",
-     "qtyTon": 58.1
+     "qtyTon": 46.8
     }
    ],
-   "prevDate": "2026-12-23",
-   "prevPrice": 429,
+   "prevDate": "2026-12-24",
+   "prevPrice": 455,
    "thin": false,
-   "change": 26,
-   "changePct": 6.1
+   "change": -25,
+   "changePct": -5.5
   },
   {
    "name": "무",
    "unit": "원/kg",
-   "price": 401,
+   "price": 383,
    "boxLabel": "20kg 상자 환산",
-   "boxPrice": 8020,
-   "qtyTon": 1366.4,
-   "rows": 866,
+   "boxPrice": 7660,
+   "qtyTon": 881.7,
+   "rows": 616,
    "topVariety": "겨울(월동)무",
    "markets": [
     {
      "name": "서울가락",
-     "qtyTon": 671.3
+     "qtyTon": 434.0
     },
     {
      "name": "대구북부",
-     "qtyTon": 164.4
+     "qtyTon": 155.1
     },
     {
-     "name": "광주서부",
-     "qtyTon": 77.3
+     "name": "대전오정",
+     "qtyTon": 48.6
     }
    ],
-   "prevDate": "2026-12-23",
-   "prevPrice": 424,
+   "prevDate": "2026-12-24",
+   "prevPrice": 401,
    "thin": false,
-   "change": -23,
-   "changePct": -5.4
+   "change": -18,
+   "changePct": -4.5
   },
   {
    "name": "양파",
    "unit": "원/kg",
-   "price": 1318,
+   "price": 1328,
    "boxLabel": "20kg 망 환산",
-   "boxPrice": 26360,
-   "qtyTon": 979.4,
-   "rows": 691,
+   "boxPrice": 26560,
+   "qtyTon": 984.9,
+   "rows": 665,
    "topVariety": "저장양파",
    "markets": [
     {
      "name": "서울가락",
-     "qtyTon": 520.5
+     "qtyTon": 591.9
     },
     {
      "name": "대구북부",
-     "qtyTon": 113.1
+     "qtyTon": 110.3
     },
     {
-     "name": "구미",
-     "qtyTon": 40.0
+     "name": "광주서부",
+     "qtyTon": 51.1
     }
    ],
-   "prevDate": "2026-12-23",
-   "prevPrice": 1289,
+   "prevDate": "2026-12-24",
+   "prevPrice": 1318,
    "thin": false,
-   "change": 29,
-   "changePct": 2.2
+   "change": 10,
+   "changePct": 0.8
   },
   {
    "name": "대파",
    "unit": "원/kg",
-   "price": 1360,
+   "price": 1450,
    "boxLabel": "kg당",
    "boxPrice": null,
-   "qtyTon": 541.7,
-   "rows": 920,
+   "qtyTon": 544.7,
+   "rows": 826,
    "topVariety": "대파(일반)",
    "markets": [
     {
      "name": "서울가락",
-     "qtyTon": 322.2
+     "qtyTon": 330.9
     },
     {
-     "name": "구리",
-     "qtyTon": 32.5
+     "name": "대구북부",
+     "qtyTon": 31.6
     },
     {
      "name": "서울강서",
-     "qtyTon": 29.2
+     "qtyTon": 27.6
     }
    ],
-   "prevDate": "2026-12-23",
-   "prevPrice": 1418,
+   "prevDate": "2026-12-24",
+   "prevPrice": 1360,
    "thin": false,
-   "change": -58,
-   "changePct": -4.1
+   "change": 90,
+   "changePct": 6.6
   },
   {
    "name": "딸기",
    "unit": "원/kg",
-   "price": 20027,
+   "price": 20421,
    "boxLabel": "kg당",
    "boxPrice": null,
-   "qtyTon": 267.2,
-   "rows": 9060,
+   "qtyTon": 186.1,
+   "rows": 8176,
    "topVariety": "설향",
    "markets": [
     {
      "name": "서울가락",
-     "qtyTon": 151.5
+     "qtyTon": 97.9
     },
     {
      "name": "대구북부",
-     "qtyTon": 17.7
+     "qtyTon": 13.5
     },
     {
      "name": "광주서부",
-     "qtyTon": 14.6
+     "qtyTon": 11.2
     }
    ],
-   "prevDate": "2026-12-23",
-   "prevPrice": 21226,
+   "prevDate": "2026-12-24",
+   "prevPrice": 20027,
    "thin": false,
-   "change": -1199,
-   "changePct": -5.6
+   "change": 394,
+   "changePct": 2.0
   },
   {
    "name": "사과",
    "unit": "원/kg",
-   "price": 3100,
+   "price": 3056,
    "boxLabel": "10kg 상자 환산",
-   "boxPrice": 31000,
-   "qtyTon": 737.4,
-   "rows": 4355,
+   "boxPrice": 30560,
+   "qtyTon": 405.9,
+   "rows": 2713,
    "topVariety": "미얀마",
    "markets": [
     {
      "name": "안동",
-     "qtyTon": 402.1
+     "qtyTon": 160.0
     },
     {
      "name": "서울가락",
-     "qtyTon": 96.4
+     "qtyTon": 64.3
     },
     {
-     "name": "인천남촌",
-     "qtyTon": 29.6
+     "name": "서울강서",
+     "qtyTon": 26.7
     }
    ],
-   "prevDate": "2026-12-23",
-   "prevPrice": 3026,
+   "prevDate": "2026-12-24",
+   "prevPrice": 3100,
    "thin": false,
-   "change": 74,
-   "changePct": 2.4
+   "change": -44,
+   "changePct": -1.4
   },
   {
    "name": "건고추",
    "unit": "원/kg",
-   "price": 15252,
+   "price": 11549,
    "boxLabel": "kg당",
    "boxPrice": null,
-   "qtyTon": 0.6,
-   "rows": 7,
-   "topVariety": "건고추(일반)",
+   "qtyTon": 0.2,
+   "rows": 13,
+   "topVariety": "기타",
    "markets": [
     {
-     "name": "진주",
-     "qtyTon": 0.5
-    },
-    {
-     "name": "인천삼산",
+     "name": "경북 상주",
      "qtyTon": 0.1
     },
     {
      "name": "광주서부",
      "qtyTon": 0.0
+    },
+    {
+     "name": "충남 논산",
+     "qtyTon": 0.0
     }
    ],
-   "prevDate": "2026-12-23",
-   "prevPrice": 14965,
+   "prevDate": "2026-12-24",
+   "prevPrice": 15252,
    "thin": false,
-   "change": 287,
-   "changePct": 1.9
+   "change": -3703,
+   "changePct": -24.3
   }
  ]
 }
