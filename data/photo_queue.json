@@ -1,5 +1,21 @@
 [
  {
+  "id": "20261227-01",
+  "cat": "weather",
+  "date": "2026-12-27",
+  "reason": "missing",
+  "title": "오늘 오후부터 중부에 눈…수도권·강원 최대 7㎝, 28일 아침까지 하우스·축사 점검",
+  "photoQuery": "snow Korean farmland Gapyeong"
+ },
+ {
+  "id": "20261227-03",
+  "cat": "policy",
+  "date": "2026-12-27",
+  "reason": "missing",
+  "title": "올해 사과 49만7천 톤, 10.9% 늘었다…배는 6.9% 증가, 포도는 3.2% 감소",
+  "photoQuery": "Fuji apples"
+ },
+ {
   "id": "20261224-54",
   "cat": "fishery",
   "date": "2026-12-24",
