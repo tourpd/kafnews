@@ -112,7 +112,7 @@ def build():
         body = "<p>%s</p>" % esc(e.get("summary", ""))
         if e.get("kind") == "lecture":
             body = ("<p><b>[농사강의]</b> 시기별·작물별 농사 강의 — 실제 농사 시기보다 두 주 먼저. "
-                    "자료: 안희영 강사·코리아아그로TV 강의 정리</p>" + body)
+                    "자료: 안이영 소장(한국농업기술컨설팅)·코리아아그로TV 강의 정리</p>" + body)
         lis = "".join('<li><a href="%s%s">%s</a></li>' % (SITE, i.get("link", ""), esc(i.get("title", "")))
                       for i in e.get("items", []) if i.get("title"))
         if lis:

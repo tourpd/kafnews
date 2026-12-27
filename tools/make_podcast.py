@@ -3,8 +3,11 @@
 
   python3 make_podcast.py --script script.txt --out podcast_20261216.mp3 \
       --voice "한지원=Yuna" --voice "김도현=Yuna:0.93" \
-      --jingle-open kaf_jingle_open.mp3 --sting kaf_sting.mp3 \
-      --bed kaf_bed_loop.mp3 --target 7:30
+      --sting kaf_sting.mp3 --bed kaf_bed_loop.mp3 --target 7:30
+
+  · 2026-12-27 대표 지시: 오프닝송 사용 안 함. `--jingle-open` 기본값이 빈 문자열이라
+    대본에 [징글 오픈] 큐가 있어도 그 자리를 건너뛰고 곧바로 대사가 시작된다.
+    오프닝송을 다시 넣으려면 `--jingle-open kaf_jingle_open.mp3` 를 명시해야 한다.
 
 대본 규칙
   · 대사 줄: "한지원: 어쩌고" 처럼 이름 뒤에 콜론(:)을 찍는다. 콜론 뒤가 읽는 글이다.
@@ -105,7 +108,8 @@ def main():
     ap.add_argument("--voice", action="append", default=[], help="이름=음성[:배속] 또는 이름=/경로.wav")
     ap.add_argument("--rate", type=int, default=178)
     ap.add_argument("--target", default="7:30", help="7:30 또는 초 단위 숫자. 0이면 조정 안 함")
-    ap.add_argument("--jingle-open", default="kaf_jingle_open.mp3")
+    ap.add_argument("--jingle-open", default="",
+                    help="오프닝송 파일. 기본값 없음(미사용) — 파일 경로를 명시할 때만 [징글 오픈] 큐를 재생한다")
     ap.add_argument("--sting", default="kaf_sting.mp3")
     ap.add_argument("--jingle-global", default="kaf_jingle_global.mp3",
                     help="해외·글로벌 코너 브릿지(4초). [징글 글로벌] 큐 자리에 들어간다")
@@ -145,6 +149,9 @@ def main():
     timeline = []   # ('f', path) | ('gap',)
     for i, (kind, payload) in enumerate(segs, 1):
         if kind == "cue":
+            if payload == "open" and not a.jingle_open:
+                print("  오프닝송 미사용 — [징글 오픈] 큐 건너뜀")
+                continue
             src = {"open": a.jingle_open, "sting": a.sting, "global": a.jingle_global,
                    "close": a.jingle_close}[payload]
             p = pathlib.Path(src)
