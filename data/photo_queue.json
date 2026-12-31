@@ -1,5 +1,29 @@
 [
  {
+  "id": "20270101-01",
+  "cat": "weather",
+  "date": "2027-01-01",
+  "reason": "missing",
+  "title": "전북 서해안 눈 최대 25㎝ 이상 예보…3일 오전까지 하우스·축사 지붕 비상",
+  "photoQuery": "Korean native cattle barn"
+ },
+ {
+  "id": "20270101-02",
+  "cat": "policy",
+  "date": "2027-01-01",
+  "reason": "missing",
+  "title": "농업용 면세유 2029년까지 3년 연장…8년 쓴 축사 양도세 면제는 기한 없앴다",
+  "photoQuery": "Korean farmer power tiller paddy"
+ },
+ {
+  "id": "20270101-03",
+  "cat": "fishery",
+  "date": "2027-01-01",
+  "reason": "missing",
+  "title": "가두리·수하식 양식장 약 6,500건, 시설물마다 소유자 표시 의무…주인 모를 불법시설은 바로 철거",
+  "photoQuery": "seaweed farm South Korea"
+ },
+ {
   "id": "20261229-04",
   "cat": "support",
   "date": "2026-12-29",
