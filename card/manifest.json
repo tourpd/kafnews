@@ -1,0 +1,19 @@
+{
+  "id": "/card/",
+  "name": "한국농수산TV 명함",
+  "short_name": "명함교환",
+  "description": "내 명함 보내기 · 받은 명함 찍어서 휴대폰 연락처에 저장",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/card/",
+  "scope": "/card/",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#02BCEF",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

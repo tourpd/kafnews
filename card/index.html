@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#02BCEF">
+<meta name="description" content="한국농수산TV 명함 — 내 명함 보내기 · 받은 명함 찍어서 휴대폰 연락처에 저장">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="명함교환">
+<title>한국농수산TV 명함</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F1F2F5;
+  --text:#111214;
+  --quiet:#666B75;
+  --faint:#949AA6;
+  --key:#111214;
+  --on-key:#FFFFFF;
+  --green:#157347;
+  --green-bg:#E8F5EE;
+  --amber:#A15C00;
+  --red:#C62828;
+  --red-bg:#FDECEC;
+  --brand:#02BCEF;
+  --radius-card:20px;
+  --radius-in:12px;
+  --shadow-sheet:0 10px 32px rgb(0 0 0 / .16);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#101114;
+    --card:#1B1D22;
+    --fill:rgb(255 255 255 / .08);
+    --text:#F4F5F7;
+    --quiet:#B4B9C4;
+    --faint:#7C8290;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --green:#4CC38A;
+    --green-bg:rgb(76 195 138 / .15);
+    --amber:#F5B841;
+    --red:#F27474;
+    --red-bg:rgb(242 116 116 / .15);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--text);font-family:Pretendard,"Noto Sans KR",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding:12px 14px calc(88px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;min-width:0}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+.top h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.top .sub{font-size:12px;color:var(--quiet);margin-top:3px;line-height:1.35}
+.top .ghost{flex-shrink:0;font-size:13px;min-height:38px;padding:8px 10px;border:1px solid var(--fill)}
+
+/* install */
+.install-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--fill);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.install-banner .ib-txt{min-width:0}
+.install-banner strong{display:block;font-size:14px;font-weight:700}
+.install-banner span{display:block;font-size:12px;color:var(--quiet);margin-top:2px;line-height:1.4}
+.install-banner .ib-btns{display:flex;gap:6px;flex-shrink:0}
+.install-banner button{min-height:40px;padding:8px 12px;font-size:13px}
+.guide{background:var(--card);border:1px solid var(--fill);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:13px;line-height:1.6}
+.guide strong{font-size:14px}
+.guide ul{margin:8px 0 6px;padding-left:18px;color:var(--quiet)}
+.guide li{margin:4px 0}
+.guide b{color:var(--text)}
+.guide .ghost{min-height:36px;padding:6px 10px;font-size:13px}
+
+/* views */
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border-radius:var(--radius-card);padding:16px;min-width:0}
+.card + .card{margin-top:12px}
+.section-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.section-h h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.muted{color:var(--quiet);font-size:13px;line-height:1.45}
+
+/* controls */
+button,.btn,a.btn{
+  appearance:none;-webkit-appearance:none;border:0;outline:0;cursor:pointer;
+  font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;
+  min-height:48px;padding:12px 14px;border-radius:var(--radius-in);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  text-decoration:none;color:var(--text);background:var(--fill);
+  transition:transform .12s ease-out,opacity .12s ease-out;
+}
+button:active,.btn:active,a.btn:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:default}
+button.primary,.btn.primary,a.btn.primary{background:var(--key);color:var(--on-key)}
+button.green,.btn.green,a.btn.green{background:var(--green);color:#fff}
+button.danger{background:var(--red-bg);color:var(--red)}
+button.ghost{background:transparent;color:var(--quiet);min-height:40px;padding:8px 10px}
+button.full,.btn.full,a.btn.full{width:100%}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn-stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.btn-note{font-size:12px;color:var(--quiet);margin:8px 0 0;line-height:1.45}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;min-width:0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  appearance:none;border:0;background:var(--fill);color:var(--text);
+  font-family:inherit;font-size:13px;font-weight:600;
+  min-height:38px;padding:8px 13px;border-radius:999px;white-space:nowrap;cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.chip:active{transform:scale(.97)}
+.chip.active{background:var(--key);color:var(--on-key)}
+
+label{display:block;font-size:13px;font-weight:600;color:var(--quiet);margin:10px 0 5px}
+input,textarea,select{
+  appearance:none;-webkit-appearance:none;width:100%;border:0;outline:0;
+  background:var(--fill);color:var(--text);font-family:inherit;font-size:15px;
+  min-height:46px;padding:11px 12px;border-radius:var(--radius-in);
+}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 2px var(--key)}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.row-2{grid-template-columns:1fr}}
+
+/* canvas preview */
+.preview-box{border-radius:16px;overflow:hidden;background:var(--fill);line-height:0}
+#cardCanvas{width:100%;height:auto;display:block}
+.opt-group{margin-top:12px}
+.opt-label{font-size:12px;color:var(--quiet);margin:0 0 6px;font-weight:600}
+
+/* target strip */
+.target-bar{
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--green-bg);color:var(--green);border-radius:var(--radius-in);
+  padding:10px 12px;margin-bottom:12px;font-size:14px;font-weight:600;
+}
+.target-bar.show{display:flex}
+.target-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.target-bar button{min-height:36px;padding:6px 10px;font-size:13px;background:transparent;color:var(--green)}
+
+/* edit drawer */
+.drawer{display:none;margin-top:12px;padding-top:4px;border-top:1px solid var(--fill)}
+.drawer.open{display:block}
+
+/* capture area */
+.snap-zone{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:var(--key);color:var(--on-key);border-radius:18px;
+  padding:22px 16px;text-align:center;cursor:pointer;min-height:108px;
+  transition:transform .12s ease-out;
+}
+.snap-zone:active{transform:scale(.98)}
+.snap-zone strong{font-size:17px;font-weight:700}
+.snap-zone span{font-size:13px;opacity:.78;line-height:1.4}
+.snap-alt{margin-top:8px}
+.snap-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.photo-preview{display:none;margin-top:12px;border-radius:14px;overflow:hidden;background:var(--fill)}
+.photo-preview.show{display:block}
+.photo-preview img{width:100%;max-height:240px;object-fit:contain;display:block;background:#000}
+.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+
+.ocr-box{margin-top:12px}
+.ocr-progress{display:none;height:8px;border-radius:999px;background:var(--fill);overflow:hidden;margin-top:8px}
+.ocr-progress.show{display:block}
+.ocr-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--green));transition:width .25s ease-out}
+.ocr-status{font-size:13px;color:var(--quiet);margin:6px 0 0;line-height:1.45;min-height:1px}
+
+/* form card */
+.form-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+
+/* contact list */
+.list{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.item{
+  display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:14px;
+  background:transparent;cursor:pointer;min-height:66px;width:100%;text-align:left;
+  border:0;font-family:inherit;color:var(--text);
+  transition:background .12s ease-out,transform .12s ease-out;
+}
+.item:active{transform:scale(.985);background:var(--fill)}
+.item .thumb{
+  width:52px;height:36px;border-radius:7px;background:var(--fill);overflow:hidden;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;color:var(--quiet);
+}
+.item .thumb img{width:100%;height:100%;object-fit:cover}
+.item .meta{min-width:0;flex:1}
+.item .name-line{display:flex;align-items:center;gap:6px}
+.item .nm{font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .tl{font-size:13px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .sub{font-size:13px;color:var(--quiet);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .go{color:var(--faint);font-size:18px;flex-shrink:0;padding-right:2px}
+.empty{padding:30px 12px;text-align:center;color:var(--quiet);font-size:14px;line-height:1.6}
+.privacy{font-size:12px;color:var(--quiet);line-height:1.5;margin:12px 2px 0;text-align:center}
+
+/* bottom nav */
+.bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--card);
+  box-shadow:0 -4px 20px rgb(0 0 0 / .06);
+  padding:6px 10px calc(8px + env(safe-area-inset-bottom));
+}
+.bnav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tab{
+  appearance:none;border:0;background:transparent;color:var(--quiet);
+  min-height:50px;padding:6px 4px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.tab.active{background:var(--fill);color:var(--text);font-weight:700}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* modal sheet */
+.backdrop{
+  display:none;position:fixed;inset:0;z-index:50;background:rgb(0 0 0 / .45);
+  align-items:flex-end;justify-content:center;padding:0;
+}
+.backdrop.open{display:flex}
+@media (min-width:680px){
+  .backdrop{align-items:center;padding:24px}
+}
+.sheet{
+  width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+  background:var(--card);border-radius:22px 22px 0 0;
+  padding:18px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow-sheet);
+}
+@media (min-width:680px){
+  .sheet{border-radius:22px;padding:20px}
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheet-head h3{margin:0;font-size:18px;font-weight:700}
+.sheet-photo{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#000;margin-bottom:12px;display:block}
+.fact{padding:8px 0}
+.fact .k{font-size:12px;color:var(--quiet);font-weight:600}
+.fact .v{font-size:15px;color:var(--text);margin-top:2px;line-height:1.4;user-select:all}
+.copy-box{margin-top:10px;padding:12px;border-radius:var(--radius-in);background:var(--fill);font-size:14px;line-height:1.5;color:var(--text);white-space:pre-line;user-select:text;-webkit-user-select:text}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  background:var(--key);color:var(--on-key);padding:11px 16px;border-radius:999px;
+  font-size:14px;font-weight:600;opacity:0;pointer-events:none;z-index:80;
+  transition:opacity .18s ease-out,transform .18s ease-out;max-width:92vw;
+  white-space:normal;text-align:center;line-height:1.4;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>한국농수산TV 명함</h1>
+      <div class="sub">내 명함은 바로 보내고, 받은 명함은 찍어서 연락처로</div>
+    </div>
+    <button type="button" class="ghost" id="installGuideBtn">홈 화면에 추가</button>
+  </div>
+
+  <div class="install-banner" id="installBanner" hidden>
+    <div class="ib-txt">
+      <strong>홈 화면에 명함 앱으로 설치</strong>
+      <span>한 번 설치하면 다음부터 홈 화면 아이콘으로 바로 열립니다.</span>
+    </div>
+    <div class="ib-btns">
+      <button type="button" class="primary" id="installBtn">설치</button>
+      <button type="button" class="ghost" id="installCloseBtn">닫기</button>
+    </div>
+  </div>
+
+  <div class="guide" id="installGuide" hidden>
+    <strong>홈 화면에 추가하는 방법</strong>
+    <ul>
+      <li><b>안드로이드 크롬</b> · 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>추가</b></li>
+      <li><b>삼성 인터넷</b> · 아래 <b>☰</b> → <b>현재 페이지 추가</b></li>
+      <li><b>아이폰 사파리</b> · 아래 <b>공유</b> → <b>홈 화면에 추가</b></li>
+    </ul>
+    <button type="button" class="ghost" id="installGuideClose">닫기</button>
+  </div>
+
+  <!-- ===== TAB 1: 내 명함 ===== -->
+  <section class="view active" id="viewMy">
+    <div class="target-bar" id="targetBar">
+      <span id="targetLabel">받는 분 선택됨</span>
+      <button type="button" id="clearTargetBtn">해제</button>
+    </div>
+
+    <div class="card">
+      <div class="section-h">
+        <h2>내 최신 명함</h2>
+        <button type="button" class="ghost" id="toggleEditMyBtn">내 정보 수정</button>
+      </div>
+      <div class="preview-box">
+        <canvas id="cardCanvas" width="1200" height="680"></canvas>
+      </div>
+      <div class="opt-group">
+        <div class="opt-label">명함 디자인 (공식 로고 컬러)</div>
+        <div class="chips" id="themeChips">
+          <button type="button" class="chip" data-theme="brand">공식 화이트</button>
+          <button type="button" class="chip" data-theme="fresh">프레시 민트</button>
+          <button type="button" class="chip" data-theme="navy">스카이 다크</button>
+        </div>
+      </div>
+      <div class="opt-group">
+        <div class="opt-label">오른쪽 아래 QR 코드</div>
+        <div class="chips" id="qrChips">
+          <button type="button" class="chip" data-qr="vcard">명함 vCard QR</button>
+          <button type="button" class="chip" data-qr="youtube">유튜브</button>
+          <button type="button" class="chip" data-qr="kaf">KAF뉴스</button>
+          <button type="button" class="chip" data-qr="shop">1분쇼핑</button>
+          <button type="button" class="chip" data-qr="pd">포토닥터</button>
+        </div>
+      </div>
+
+      <div class="btn-stack">
+        <button type="button" class="primary full" id="sharePngBtn">내 명함 이미지 보내기</button>
+        <button type="button" class="full" id="shareVcfBtn">내 연락처(.vcf) 공유·저장</button>
+        <div class="btn-grid">
+          <a class="btn green" id="smsMyBtn" href="#">문자로 명함 쏴주기</a>
+          <a class="btn" id="mailMyBtn" href="#">이메일 보내기</a>
+        </div>
+        <button type="button" class="full" id="copyTextBtn">명함 문구 복사</button>
+      </div>
+      <p class="btn-note">이미지 보내기·연락처 공유는 휴대폰의 공유 창(카톡·문자·메일·드라이브)이 바로 열립니다. 공유 창이 없는 기기에서는 파일로 내려받습니다.</p>
+
+      <div class="drawer" id="myEditDrawer">
+        <div class="section-h" style="margin-top:14px">
+          <h2>내 명함 정보 수정</h2>
+          <button type="button" class="ghost" id="resetMyBtn">기본값 복원</button>
+        </div>
+        <div class="row-2">
+          <div><label for="mName">이름</label><input id="mName" type="text"></div>
+          <div><label for="mTitle">직함</label><input id="mTitle" type="text"></div>
+        </div>
+        <label for="mOrg">소속</label><input id="mOrg" type="text">
+        <div class="row-2">
+          <div><label for="mPhone">휴대폰</label><input id="mPhone" type="tel"></div>
+          <div><label for="mEmail">이메일</label><input id="mEmail" type="email"></div>
+        </div>
+        <label for="mYt">유튜브</label><input id="mYt" type="text">
+        <label for="mNews">뉴스</label><input id="mNews" type="text">
+        <div class="row-2">
+          <div><label for="mShop">1분쇼핑(자사몰)</label><input id="mShop" type="text"></div>
+          <div><label for="mApp">포토닥터 앱</label><input id="mApp" type="text"></div>
+        </div>
+        <label for="mMemo">한 줄 소개</label><input id="mMemo" type="text">
+        <p class="btn-note">수정하는 즉시 명함 이미지에 반영되고 이 휴대폰에만 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB 2: 받은 명함 ===== -->
+  <section class="view" id="viewGet">
+    <div class="card">
+      <div class="section-h">
+        <h2>받은 명함 찍기</h2>
+        <button type="button" class="ghost" id="clearFormBtn">입력 비우기</button>
+      </div>
+
+      <label class="snap-zone" for="photoInput">
+        <strong>📷 명함 사진 찍기 / 앨범 선택</strong>
+        <span>명함을 찍으면 사진에서 글자를 읽어 아래 칸을 자동으로 채웁니다.</span>
+      </label>
+      <input class="snap-input" id="photoInput" type="file" accept="image/*" capture="environment">
+      <button type="button" class="full snap-alt" id="albumBtn">앨범에서 사진 고르기</button>
+      <input class="snap-input" id="albumInput" type="file" accept="image/*">
+
+      <div class="photo-preview" id="photoPreviewWrap">
+        <img id="photoPreviewImg" alt="촬영한 명함 사진">
+      </div>
+      <div class="photo-actions" id="photoActions" hidden>
+        <button type="button" id="rotatePhotoBtn">↻ 90° 회전</button>
+        <button type="button" id="removePhotoBtn">사진 빼기</button>
+      </div>
+
+      <div class="ocr-box">
+        <button type="button" class="full" id="ocrBtn">🔎 사진에서 글자 자동 읽기</button>
+        <div class="ocr-progress" id="ocrProgress"><i id="ocrBarFill"></i></div>
+        <p class="ocr-status" id="ocrStatus">처음 한 번은 한국어 글자 데이터를 내려받느라 몇 초 걸립니다(인터넷 필요).</p>
+      </div>
+
+      <label for="pasteInput" style="margin-top:16px">또는 서명·텍스트 붙여넣기 → 자동 입력</label>
+      <textarea id="pasteInput" placeholder="카톡 프로필·아이폰 텍스트 추출·메일 서명을 붙여넣으세요.&#10;예) 현대종묘 홍길동 팀장 / 010-1234-5678 / hong@seed.co.kr"></textarea>
+      <button type="button" class="full" id="parsePasteBtn" style="margin-top:8px">붙여넣은 글 자동 입력</button>
+    </div>
+
+    <div class="card">
+      <div class="section-h">
+        <h2>연락처 정보</h2>
+      </div>
+      <div class="row-2">
+        <div><label for="fName">이름 *</label><input id="fName" type="text" placeholder="홍길동" autocomplete="off"></div>
+        <div><label for="fTitle">직함</label><input id="fTitle" type="text" placeholder="대표 · 이사 · 팀장" autocomplete="off"></div>
+      </div>
+      <label for="fCompany">회사 · 기관</label><input id="fCompany" type="text" placeholder="회사명" autocomplete="off">
+      <div class="row-2">
+        <div><label for="fPhone">휴대폰</label><input id="fPhone" type="tel" placeholder="010-0000-0000" autocomplete="off"></div>
+        <div><label for="fTel">유선 · 팩스</label><input id="fTel" type="tel" placeholder="02-0000-0000" autocomplete="off"></div>
+      </div>
+      <label for="fEmail">이메일</label><input id="fEmail" type="email" placeholder="name@company.com" autocomplete="off">
+      <label for="fAddr">주소</label><input id="fAddr" type="text" placeholder="도로명 주소" autocomplete="off">
+      <label for="fMemo">만난 곳 · 메모</label><textarea id="fMemo" placeholder="언제 어디서 만났는지, 다음 할 일 등"></textarea>
+
+      <div class="form-actions">
+        <button type="button" class="green full" id="saveVcfBtn">저장 + 내 휴대폰 연락처에 바로 넣기 (.vcf)</button>
+        <button type="button" class="full" id="replyLastBtn" hidden>방금 받은 분께 내 명함 바로 보내기</button>
+        <p class="btn-note">누르면 이 앱에 저장되고, 동시에 <b>.vcf 연락처 파일</b>이 내려받아집니다. 내려받은 파일 알림을 누르면 휴대폰 연락처 앱이 열리며 <b>저장</b> 한 번으로 주소록에 들어갑니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">
+        <h2>저장한 명함</h2>
+        <span class="muted" id="listCount">0장</span>
+      </div>
+      <input id="searchInput" type="search" placeholder="이름 · 회사 · 전화 · 메모 검색">
+      <div class="list" id="contactList"></div>
+      <div class="btn-grid" style="margin-top:12px">
+        <button type="button" id="exportVcfBtn">전체 .vcf 내보내기</button>
+        <button type="button" id="exportCsvBtn">전체 .csv 내보내기</button>
+      </div>
+      <div class="btn-grid" style="margin-top:8px">
+        <label class="btn" for="importVcfInput" style="margin:0;color:var(--text)">.vcf 가져오기</label>
+        <label class="btn" for="importCsvInput" style="margin:0;color:var(--text)">.csv 가져오기</label>
+      </div>
+      <input class="snap-input" id="importVcfInput" type="file" accept=".vcf,text/vcard,text/x-vcard,text/plain">
+      <input class="snap-input" id="importCsvInput" type="file" accept=".csv,text/csv,text/plain">
+    </div>
+
+    <p class="privacy">받은 명함과 사진은 서버로 전송되지 않고 이 휴대폰 안에만 저장됩니다.</p>
+  </section>
+</div>
+
+<!-- bottom tab bar -->
+<nav class="bnav">
+  <div class="bnav-in">
+    <button type="button" class="tab active" data-tab="viewMy">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+      <span>내 명함</span>
+    </button>
+    <button type="button" class="tab" data-tab="viewGet">
+      <svg viewBox="0 0 24 24"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <span>받은 명함</span>
+    </button>
+  </div>
+</nav>
+
+<!-- detail sheet -->
+<div class="backdrop" id="sheetBg">
+  <div class="sheet" id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const LS = {
+    my: 'kafcard_my_v1',
+    theme: 'kafcard_theme_v1',
+    qr: 'kafcard_qr_v1',
+    rc: 'kafcard_rc_',
+    installDismissed: 'kafcard_install_dismissed_v1'
+  };
+
+  // --- 조세환 대표 공개 명함 정보 (kafnews.co.kr·kaftv24.cafe24.com 에 이미 공개된 정보만) ---
+  const DEFAULT_MY = {
+    name: '조세환',
+    title: '대표 · 발행인',
+    org: '한국농수산TV · KAF뉴스',
+    phone: '010-8216-1253',
+    email: 'tourpd70@gmail.com',
+    yt: 'youtube.com/@tourpd',
+    news: 'kafnews.co.kr',
+    shop: 'kaftv24.cafe24.com',
+    app: 'plant-doctor-app.vercel.app',
+    memo: '구독자 23.4만 · 농업 방송·뉴스·자사몰·포토닥터 농사일지'
+  };
+
+  const QR_FILES = {
+    vcard: { src: 'qr_vcard.png', label: '연락처 저장 QR' },
+    youtube: { src: 'qr_youtube.png', label: '한국농수산TV' },
+    kaf: { src: 'qr_kaf.png', label: 'KAF뉴스' },
+    shop: { src: 'qr_shop.png', label: '1분쇼핑' },
+    pd: { src: 'qr_pd.png', label: '포토닥터' }
+  };
+  const qrImages = {};
+  const logoImg = new Image();
+  logoImg.onload = () => drawCard();
+  logoImg.src = 'logo_kaf_clean.png';
+
+  let currentTarget = null;   // 내 명함을 보낼 상대 (받은 명함에서 선택)
+  let lastSaved = null;       // 방금 저장한 받은 명함
+  let contactsCache = null;
+
+  // ---------- small helpers ----------
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+  function fullUrl(u) {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    return /^https?:\/\//i.test(s) ? s : 'https://' + s;
+  }
+  function cleanPhone(p) { return String(p || '').replace(/[^0-9+]/g, ''); }
+  function safeFileName(s) {
+    return String(s || '명함').replace(/[\\/:*?"<>|\r\n]+/g, ' ').trim().slice(0, 40) || '명함';
+  }
+  function downloadBlob(name, blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+  }
+  function downloadText(name, text, mime) {
+    downloadBlob(name, new Blob([text], { type: mime || 'text/plain;charset=utf-8' }));
+  }
+  function canvasBlob(cv) {
+    return new Promise((resolve, reject) => {
+      try {
+        cv.toBlob((b) => { if (b) resolve(b); else reject(new Error('blob failed')); }, 'image/png');
+      } catch (e) { reject(e); }
+    });
+  }
+
+  // ---------- 내 명함 정보 (localStorage, 이 휴대폰에만) ----------
+  function getMy() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(LS.my) || '{}') || {}; } catch (e) { saved = {}; }
+    const out = {};
+    for (const k of Object.keys(DEFAULT_MY)) {
+      out[k] = (typeof saved[k] === 'string') ? saved[k] : DEFAULT_MY[k];
+    }
+    return out;
+  }
+  function saveMy(m) { try { localStorage.setItem(LS.my, JSON.stringify(m)); } catch (e) {} }
+  function getTheme() { try { return localStorage.getItem(LS.theme) || 'brand'; } catch (e) { return 'brand'; } }
+  function getQrKey() { try { return localStorage.getItem(LS.qr) || 'vcard'; } catch (e) { return 'vcard'; } }
+
+  // ---------- vCard / 문자 / 메일 문구 ----------
+  function vEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\')
+      .replace(/\r?\n/g, ' ')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+  }
+  function makeVcard(c) {
+    const isMe = !c;
+    const m = isMe ? getMy() : c;
+    const L = ['BEGIN:VCARD', 'VERSION:3.0'];
+    L.push('N:' + vEsc(m.name || '') + ';;;;');
+    L.push('FN:' + vEsc(m.name || '') + (isMe ? ' (한국농수산TV)' : ''));
+    if (isMe ? m.org : m.company) L.push('ORG:' + vEsc(isMe ? m.org : m.company));
+    if (m.title) L.push('TITLE:' + vEsc(m.title));
+    if (m.phone) L.push('TEL;TYPE=CELL:' + vEsc(m.phone));
+    if (!isMe && m.tel) L.push('TEL;TYPE=WORK:' + vEsc(m.tel));
+    if (m.email) L.push('EMAIL;TYPE=INTERNET:' + vEsc(m.email));
+    if (!isMe && m.address) L.push('ADR;TYPE=WORK:;;' + vEsc(m.address) + ';;;;');
+    if (isMe) {
+      if (m.yt) L.push('URL:' + fullUrl(m.yt));
+      if (m.news) L.push('URL:' + fullUrl(m.news));
+      if (m.shop) L.push('URL:' + fullUrl(m.shop));
+      if (m.app) L.push('URL:' + fullUrl(m.app));
+    }
+    if (m.memo) L.push('NOTE:' + vEsc(m.memo));
+    L.push('END:VCARD');
+    return L.join('\r\n') + '\r\n';
+  }
+  function mySignatureText(target) {
+    const m = getMy();
+    const lines = [];
+    if (target && target.name) {
+      lines.push(target.name + '님, 안녕하세요. 반가웠습니다.');
+      lines.push('제 연락처 남깁니다.');
+      lines.push('');
+    }
+    lines.push(m.name + ' | ' + m.org + (m.title ? ' ' + m.title : ''));
+    const c1 = [m.phone, m.email].filter(Boolean).join(' · ');
+    if (c1) lines.push(c1);
+    const r1 = [m.yt && ('한국농수산TV ' + fullUrl(m.yt)), m.news && ('KAF뉴스 ' + fullUrl(m.news))].filter(Boolean).join(' · ');
+    const r2 = [m.shop && ('1분쇼핑 ' + fullUrl(m.shop)), m.app && ('포토닥터 ' + fullUrl(m.app))].filter(Boolean).join(' · ');
+    if (r1) lines.push(r1);
+    if (r2) lines.push(r2);
+    return lines.join('\n');
+  }
+  function updateActionLinks() {
+    const m = getMy();
+    const toPhone = currentTarget ? cleanPhone(currentTarget.phone || currentTarget.tel) : '';
+    const toEmail = currentTarget ? (currentTarget.email || '') : '';
+    const txt = mySignatureText(currentTarget);
+    const ua = navigator.userAgent || '';
+    const sep = /iPhone|iPad|iPod/i.test(ua) ? '&' : '?';
+    $('smsMyBtn').href = 'sms:' + toPhone + sep + 'body=' + encodeURIComponent(txt);
+    $('mailMyBtn').href = 'mailto:' + encodeURIComponent(toEmail) +
+      '?subject=' + encodeURIComponent(m.name + ' (' + m.org + ') 연락처입니다') +
+      '&body=' + encodeURIComponent(txt);
+    if (currentTarget) {
+      $('targetLabel').textContent = '받는 분: ' + currentTarget.name + (currentTarget.company ? ' · ' + currentTarget.company : '');
+      $('targetBar').classList.add('show');
+    } else {
+      $('targetLabel').textContent = '';
+      $('targetBar').classList.remove('show');
+    }
+  }
+
+  // ---------- Business card canvas (1200 x 680) ----------
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawCard() {
+    const cv = $('cardCanvas');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const m = getMy();
+    const theme = getTheme();
+    const qrKey = QR_FILES[getQrKey()] ? getQrKey() : 'vcard';
+
+    // 한국농수산TV 공식 로고 색 (로고에서 뽑은 값)
+    const C_CYAN = '#02BCEF';
+    const C_GREEN = '#63B94E';
+    const C_OVER = '#04A952';
+    const C_DARK = '#231F20';
+    const FONT = 'Pretendard, "Noto Sans KR", system-ui, -apple-system, sans-serif';
+
+    if (theme === 'navy') {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#0C1F2B'); g.addColorStop(1, '#103528');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.globalAlpha = 0.24; ctx.fillStyle = C_CYAN;
+      ctx.beginPath(); ctx.arc(W - 220, 120, 165, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = C_GREEN;
+      ctx.beginPath(); ctx.arc(W - 95, 190, 185, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      const bar = ctx.createLinearGradient(0, 0, W, 0);
+      bar.addColorStop(0, C_CYAN); bar.addColorStop(0.55, C_OVER); bar.addColorStop(1, C_GREEN);
+      ctx.fillStyle = bar; ctx.fillRect(0, 0, W, 12);
+
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 72, 58, 290, 102, 18); ctx.fill();
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        const lh = 72, lw = Math.round(lh * logoImg.naturalWidth / logoImg.naturalHeight);
+        ctx.drawImage(logoImg, 72 + (290 - lw) / 2, 58 + (102 - lh) / 2, lw, lh);
+      }
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 76px ' + FONT;
+      ctx.fillText(m.name || '', 72, 260);
+      const nw = ctx.measureText(m.name || '').width;
+      ctx.fillStyle = '#7EE6B5';
+      ctx.font = '600 30px ' + FONT;
+      ctx.fillText(m.title || '', 72 + nw + 24, 252);
+
+      ctx.fillStyle = 'rgba(255,255,255,.72)';
+      ctx.font = '500 22px ' + FONT;
+      ctx.fillText((m.org || '') + (m.memo ? '  |  ' + m.memo.slice(0, 28) : ''), 74, 304);
+
+      ctx.fillStyle = 'rgba(255,255,255,.15)';
+      ctx.fillRect(74, 336, 770, 2);
+
+      const rows = [['M', m.phone], ['E', m.email], ['Y', m.yt], ['N', m.news], ['S', m.shop], ['A', m.app]].filter((r) => r[1]);
+      let y = 398;
+      rows.forEach(([k, v], i) => {
+        ctx.fillStyle = i % 2 === 0 ? C_CYAN : C_GREEN;
+        roundRect(ctx, 74, y - 28, 36, 36, 10); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '800 18px ' + FONT;
+        ctx.textAlign = 'center'; ctx.fillText(k, 92, y - 4); ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = (k === 'M' ? '700 30px ' : '500 25px ') + FONT;
+        ctx.fillText(v, 128, y - 2);
+        y += 46;
+      });
+
+      if (QR_FILES[qrKey]) {
+        const boxS = 220, bx = W - 74 - boxS, by = H - 102 - boxS;
+        ctx.fillStyle = '#FFFFFF'; roundRect(ctx, bx, by, boxS, boxS, 20); ctx.fill();
+        const im = qrImages[qrKey];
+        if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, bx + 14, by + 14, boxS - 28, boxS - 28);
+        ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.font = '600 20px ' + FONT;
+        ctx.textAlign = 'center'; ctx.fillText(QR_FILES[qrKey].label, bx + boxS / 2, by + boxS + 34); ctx.textAlign = 'left';
+      }
+    } else {
+      if (theme === 'fresh') {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.65, '#F4FCFA'); g.addColorStop(1, '#EAF8EE');
+        ctx.fillStyle = g;
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+      }
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.globalAlpha = theme === 'fresh' ? 0.16 : 0.10;
+      ctx.fillStyle = C_CYAN;
+      ctx.beginPath(); ctx.arc(W - 220, 76, 170, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = C_GREEN;
+      ctx.beginPath(); ctx.arc(W - 80, 148, 195, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      const bar = ctx.createLinearGradient(0, 0, W, 0);
+      bar.addColorStop(0, C_CYAN); bar.addColorStop(0.5, C_OVER); bar.addColorStop(1, C_GREEN);
+      ctx.fillStyle = bar; ctx.fillRect(0, 0, W, 14);
+      ctx.fillRect(0, H - 10, W, 10);
+
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        const lh = 94, lw = Math.round(lh * logoImg.naturalWidth / logoImg.naturalHeight);
+        if (theme === 'fresh') {
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          roundRect(ctx, W - 70 - lw - 16, 46, lw + 32, lh + 18, 18); ctx.fill();
+        }
+        ctx.drawImage(logoImg, W - 70 - lw, 55, lw, lh);
+      }
+
+      ctx.fillStyle = C_OVER;
+      roundRect(ctx, 74, 72, 42, 7, 4); ctx.fill();
+      ctx.fillStyle = C_CYAN;
+      roundRect(ctx, 122, 72, 22, 7, 4); ctx.fill();
+      ctx.fillStyle = '#556068';
+      ctx.font = '700 23px ' + FONT;
+      ctx.fillText(m.org || '한국농수산TV · KAF뉴스', 74, 114);
+
+      ctx.fillStyle = C_DARK;
+      ctx.font = '800 84px ' + FONT;
+      ctx.fillText(m.name || '', 72, 224);
+      const nw = ctx.measureText(m.name || '').width;
+      ctx.fillStyle = C_OVER;
+      ctx.font = '700 31px ' + FONT;
+      ctx.fillText(m.title || '', 72 + nw + 26, 216);
+
+      if (m.memo) {
+        ctx.fillStyle = '#606A72';
+        ctx.font = '500 23px ' + FONT;
+        ctx.fillText(m.memo.slice(0, 42), 74, 274);
+      }
+
+      const dv = ctx.createLinearGradient(74, 0, 820, 0);
+      dv.addColorStop(0, C_CYAN); dv.addColorStop(0.55, C_GREEN); dv.addColorStop(1, 'rgba(99,185,78,0.12)');
+      ctx.fillStyle = dv;
+      ctx.fillRect(74, 316, 750, 3);
+
+      const rows = [['M', m.phone], ['E', m.email], ['Y', m.yt], ['N', m.news], ['S', m.shop], ['A', m.app]].filter((r) => r[1]);
+      let y = 382;
+      rows.forEach(([k, v], i) => {
+        ctx.fillStyle = i % 2 === 0 ? C_CYAN : C_GREEN;
+        roundRect(ctx, 74, y - 28, 36, 36, 10); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 18px ' + FONT;
+        ctx.textAlign = 'center'; ctx.fillText(k, 92, y - 4); ctx.textAlign = 'left';
+
+        ctx.fillStyle = C_DARK;
+        ctx.font = (k === 'M' ? '800 31px ' : '500 25px ') + FONT;
+        ctx.fillText(v, 128, y - 2);
+        y += 46;
+      });
+
+      if (QR_FILES[qrKey]) {
+        const boxS = 224, bx = W - 72 - boxS, by = H - 102 - boxS;
+        ctx.fillStyle = '#FFFFFF';
+        roundRect(ctx, bx - 4, by - 4, boxS + 8, boxS + 8, 22); ctx.fill();
+        ctx.strokeStyle = 'rgba(2,188,239,0.45)';
+        ctx.lineWidth = 3;
+        roundRect(ctx, bx - 2, by - 2, boxS + 4, boxS + 4, 21); ctx.stroke();
+        const im = qrImages[qrKey];
+        if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, bx + 14, by + 14, boxS - 28, boxS - 28);
+        ctx.fillStyle = '#4A545C'; ctx.font = '700 20px ' + FONT;
+        ctx.textAlign = 'center'; ctx.fillText(QR_FILES[qrKey].label, bx + boxS / 2, by + boxS + 34); ctx.textAlign = 'left';
+      }
+
+      ctx.strokeStyle = '#E4ECEF'; ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, W - 2, H - 2);
+    }
+  }
+  function preloadQrs() {
+    for (const [k, info] of Object.entries(QR_FILES)) {
+      const im = new Image();
+      im.onload = () => drawCard();
+      im.src = info.src;
+      qrImages[k] = im;
+    }
+  }
+  function syncChips() {
+    const t = getTheme();
+    document.querySelectorAll('#themeChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.theme === t));
+    const q = getQrKey();
+    document.querySelectorAll('#qrChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.qr === q));
+  }
+
+  // ---------- Tabs ----------
+  function switchTab(id) {
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === id));
+    document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
+    window.scrollTo(0, 0);
+    if (id === 'viewMy') drawCard();
+    if (id === 'viewGet') renderList();
+  }
+  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  // ---------- Theme & QR ----------
+  document.querySelectorAll('#themeChips .chip').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem(LS.theme, b.dataset.theme); } catch (e) {}
+    syncChips(); drawCard();
+  }));
+  document.querySelectorAll('#qrChips .chip').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem(LS.qr, b.dataset.qr); } catch (e) {}
+    syncChips(); drawCard();
+  }));
+
+  // ---------- 내 정보 수정 ----------
+  const MY_MAP = { mName: 'name', mTitle: 'title', mOrg: 'org', mPhone: 'phone', mEmail: 'email', mYt: 'yt', mNews: 'news', mShop: 'shop', mApp: 'app', mMemo: 'memo' };
+  function syncMyEditInputs() {
+    const m = getMy();
+    for (const [id, key] of Object.entries(MY_MAP)) $(id).value = m[key] || '';
+  }
+  $('toggleEditMyBtn').addEventListener('click', () => {
+    const d = $('myEditDrawer');
+    const open = d.classList.toggle('open');
+    $('toggleEditMyBtn').textContent = open ? '닫기' : '내 정보 수정';
+    if (open) syncMyEditInputs();
+  });
+  for (const [id, key] of Object.entries(MY_MAP)) {
+    $(id).addEventListener('input', (e) => {
+      const m = getMy();
+      m[key] = e.target.value;
+      saveMy(m);
+      drawCard();
+    });
+  }
+  $('resetMyBtn').addEventListener('click', () => {
+    try { localStorage.removeItem(LS.my); } catch (e) {}
+    syncMyEditInputs(); drawCard(); toast('기본 정보로 복원했습니다.');
+  });
+  $('clearTargetBtn').addEventListener('click', () => { currentTarget = null; updateActionLinks(); });
+
+  // ---------- 내 명함 보내기 동작 ----------
+  $('sharePngBtn').addEventListener('click', async () => {
+    const cv = $('cardCanvas');
+    const m = getMy();
+    const fname = safeFileName(m.name) + '_한국농수산TV_명함.png';
+    let blob = null;
+    try { blob = await canvasBlob(cv); } catch (e) { blob = null; }
+    if (blob) {
+      try {
+        const file = new File([blob], fname, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          try {
+            await navigator.share({ files: [file], title: (m.name || '한국농수산TV') + ' 명함', text: mySignatureText(currentTarget) });
+            toast('명함 이미지를 보냈습니다.');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      } catch (e) {}
+      downloadBlob(fname, blob);
+      toast('명함 이미지를 내려받았습니다. 사진첩·카톡·문자에서 보내세요.');
+      return;
+    }
+    try {
+      const a = document.createElement('a');
+      a.href = cv.toDataURL('image/png');
+      a.download = fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('명함 이미지를 내려받았습니다.');
+    } catch (e) {
+      toast('명함 이미지를 만들 수 없습니다.');
+    }
+  });
+
+  $('shareVcfBtn').addEventListener('click', async () => {
+    const m = getMy();
+    const fname = safeFileName(m.name) + '_한국농수산TV.vcf';
+    const vcf = makeVcard(null);
+    try {
+      const file = new File([vcf], fname, { type: 'text/vcard' });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        try {
+          await navigator.share({ files: [file], title: (m.name || '한국농수산TV') + ' 연락처', text: mySignatureText(currentTarget) });
+          toast('연락처(.vcf)를 보냈습니다.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+    } catch (e) {}
+    downloadText(fname, vcf, 'text/vcard;charset=utf-8');
+    toast('연락처 파일(.vcf)을 내려받았습니다.');
+  });
+
+  $('copyTextBtn').addEventListener('click', async () => {
+    const txt = mySignatureText(currentTarget);
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch (e) { ok = false; }
+    }
+    toast(ok ? '명함 문구를 복사했습니다. 카톡·문자에 붙여넣으세요.' : '복사가 안 되면 문구를 길게 눌러 직접 복사해 주세요.');
+  });
+
+  // ---------- 받은 명함 사진 (찍기 / 앨범 / 회전 / 저장용 썸네일) ----------
+  let photoSrc = null;
+  let photoRot = 0;
+  let photoCanvas = null;       // 회전·축소된 원본 (미리보기·OCR용)
+  let pendingPhotoThumb = '';   // localStorage 저장용 작은 JPEG
+
+  function setPhotoFromFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        photoSrc = img;
+        photoRot = 0;
+        renderPhoto();
+        setOcrMessage('사진을 불러왔습니다. 「사진에서 글자 자동 읽기」를 눌러 보세요.');
+        toast('명함 사진을 불러왔습니다.');
+      };
+      img.onerror = () => toast('사진을 열 수 없습니다. 다른 사진으로 해 보세요.');
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  function renderPhoto() {
+    if (!photoSrc) return;
+    const rot = ((photoRot % 4) + 4) % 4;
+    const sw = photoSrc.naturalWidth || photoSrc.width;
+    const sh = photoSrc.naturalHeight || photoSrc.height;
+    const swap = (rot % 2 === 1);
+    const w0 = swap ? sh : sw;
+    const h0 = swap ? sw : sh;
+    const maxSide = 1400;
+    const scale = Math.min(1, maxSide / Math.max(w0, h0));
+    const w = Math.max(1, Math.round(w0 * scale));
+    const h = Math.max(1, Math.round(h0 * scale));
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(rot * Math.PI / 2);
+    ctx.drawImage(photoSrc, -(sw * scale) / 2, -(sh * scale) / 2, sw * scale, sh * scale);
+    ctx.restore();
+    photoCanvas = cv;
+    $('photoPreviewImg').src = cv.toDataURL('image/jpeg', 0.82);
+    $('photoPreviewWrap').classList.add('show');
+    $('photoActions').hidden = false;
+
+    // 저장용 썸네일: 긴 변 480px 이하 JPEG (localStorage 용량 보호)
+    const tScale = Math.min(1, 480 / Math.max(w, h));
+    const tcv = document.createElement('canvas');
+    tcv.width = Math.max(1, Math.round(w * tScale));
+    tcv.height = Math.max(1, Math.round(h * tScale));
+    tcv.getContext('2d').drawImage(cv, 0, 0, tcv.width, tcv.height);
+    try { pendingPhotoThumb = tcv.toDataURL('image/jpeg', 0.68); } catch (e) { pendingPhotoThumb = ''; }
+  }
+  function clearPhoto() {
+    photoSrc = null; photoRot = 0; photoCanvas = null; pendingPhotoThumb = '';
+    $('photoInput').value = '';
+    $('albumInput').value = '';
+    $('photoPreviewWrap').classList.remove('show');
+    $('photoPreviewImg').removeAttribute('src');
+    $('photoActions').hidden = true;
+    setOcrProgress(false, 0);
+  }
+  $('photoInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) setPhotoFromFile(file);
+  });
+  $('albumBtn').addEventListener('click', () => $('albumInput').click());
+  $('albumInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) setPhotoFromFile(file);
+  });
+  $('rotatePhotoBtn').addEventListener('click', () => {
+    if (!photoSrc) return;
+    photoRot = (photoRot + 1) % 4;
+    renderPhoto();
+    toast('사진을 90° 돌렸습니다.');
+  });
+  $('removePhotoBtn').addEventListener('click', () => {
+    clearPhoto();
+    setOcrMessage('사진을 뺐습니다. 다시 찍거나 앨범에서 골라 주세요.');
+  });
+
+  // ---------- OCR (tesseract.js v5, 버튼을 눌렀을 때만 CDN에서 불러옴) ----------
+  let ocrBusy = false;
+  let ocrWorker = null;
+  const OCR_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  const OCR_STATUS = {
+    'loading tesseract core': '글자 읽기 엔진 준비 중…',
+    'initializing tesseract': '글자 읽기 엔진 초기화 중…',
+    'loading language traineddata': '한국어 글자 데이터 받는 중… (처음 한 번만)',
+    'initializing api': '글자 읽기 준비 중…',
+    'recognizing text': '명함에서 글자를 읽는 중…'
+  };
+  function setOcrMessage(msg) { $('ocrStatus').textContent = msg; }
+  function setOcrProgress(show, pct) {
+    $('ocrProgress').classList.toggle('show', !!show);
+    $('ocrBarFill').style.width = Math.max(0, Math.min(100, Math.round((pct || 0) * 100))) + '%';
+  }
+  function loadTesseract() {
+    return new Promise((resolve, reject) => {
+      if (window.Tesseract) { resolve(window.Tesseract); return; }
+      const s = document.createElement('script');
+      s.src = OCR_CDN;
+      s.async = true;
+      s.onload = () => { if (window.Tesseract) resolve(window.Tesseract); else reject(new Error('no Tesseract')); };
+      s.onerror = () => reject(new Error('CDN load failed'));
+      document.head.appendChild(s);
+    });
+  }
+  async function runOcr() {
+    if (ocrBusy) return;
+    if (!photoCanvas) {
+      toast('먼저 명함 사진을 찍거나 앨범에서 골라 주세요.');
+      return;
+    }
+    ocrBusy = true;
+    $('ocrBtn').disabled = true;
+    $('ocrBtn').textContent = '글자 읽는 중…';
+    setOcrProgress(true, 0.02);
+    setOcrMessage('글자 읽기 엔진을 불러오는 중…');
+    let worker = null;
+    try {
+      const T = await loadTesseract();
+      worker = await T.createWorker('kor+eng', 1, {
+        logger: (m) => {
+          if (!m) return;
+          if (m.status === 'recognizing text') {
+            setOcrProgress(true, m.progress || 0);
+            setOcrMessage(OCR_STATUS['recognizing text'] + ' ' + Math.round((m.progress || 0) * 100) + '%');
+          } else if (OCR_STATUS[m.status]) {
+            setOcrMessage(OCR_STATUS[m.status]);
+            if (m.status === 'loading language traineddata') setOcrProgress(true, Math.min(0.12, (m.progress || 0) * 0.1));
+          }
+        }
+      });
+      const res = await worker.recognize(photoCanvas);
+      const text = (res && res.data && res.data.text) ? res.data.text : '';
+      await worker.terminate();
+      worker = null;
+      setOcrProgress(false, 0);
+
+      if (!text.trim()) {
+        setOcrMessage('글자를 찾지 못했습니다. 더 밝게 다시 찍거나, 아래 칸에 직접 적어 주세요.');
+        toast('사진에서 글자를 찾지 못했습니다.');
+        return;
+      }
+      $('pasteInput').value = text.trim();
+      const p = parseText(text);
+      const filled = applyParsed(p);
+      if (filled > 0) {
+        setOcrMessage('사진에서 읽은 글자로 ' + filled + '개 칸을 채웠습니다. 틀린 부분은 눌러서 고쳐 주세요.');
+        toast(filled + '개 칸을 자동으로 채웠습니다.');
+      } else {
+        setOcrMessage('글자는 읽었지만 칸을 나누지 못했습니다. 읽은 글자를 아래 붙여넣기 칸에 넣어 두었습니다.');
+        toast('읽은 글자를 붙여넣기 칸에 넣었습니다. 직접 고쳐 주세요.');
+      }
+    } catch (err) {
+      if (worker) { try { await worker.terminate(); } catch (e) {} }
+      setOcrProgress(false, 0);
+      setOcrMessage('글자 자동 읽기를 할 수 없습니다(인터넷 연결 필요). 아래에 이름·전화번호를 직접 적거나 서명을 붙여넣어 주세요.');
+      toast('글자 읽기에 실패했습니다. 직접 입력해 주세요.');
+    } finally {
+      ocrBusy = false;
+      $('ocrBtn').disabled = false;
+      $('ocrBtn').textContent = '🔎 사진에서 글자 자동 읽기';
+    }
+  }
+  $('ocrBtn').addEventListener('click', runOcr);
+
+  // ---------- 한국 명함 글자 해석 ----------
+  function normPhone(s) {
+    let d = String(s || '').replace(/[^\d+]/g, '');
+    if (d.indexOf('+82') === 0) d = '0' + d.slice(3);
+    else if (d.indexOf('82') === 0 && d.length >= 11) d = '0' + d.slice(2);
+    if (/^01[016789]\d{7,8}$/.test(d)) return d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    if (/^02\d{7,8}$/.test(d)) return d.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    if (/^0\d{2}\d{7,8}$/.test(d)) return d.replace(/^(0\d{2})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    if (/^15\d{2}\d{4}$/.test(d)) return d.replace(/^(15\d{2})(\d{4})$/, '$1-$2');
+    return d;
+  }
+  const TITLE_RE = /(대표이사|부사장|상무|전무|이사|대표|발행인|본부장|센터장|실장|국장|원장|소장|팀장|부장|과장|차장|주무관|사무관|서기관|연구원|교수|박사|변호사|법무사|세무사|회계사|노무사|기자|PD|CEO|CTO|COO|CFO|President|Director|Manager|Engineer)/i;
+  const CO_RE = /(주식회사|㈜|\(주\)|유한회사|농업회사법인|영농조합|농협|축협|수협|바이오|종묘|육묘|식품|푸드|유통|미디어|방송|뉴스|연구원|연구소|센터|구청|시청|군청|도청|협회|조합|공사|공단|은행|대학교|대학|병원|약국|Corp|Inc|Ltd|Co\.|Media|Bio|TV)/i;
+
+  function normalizeCompany(s) {
+    let c = String(s || '').replace(/\s+/g, ' ').trim();
+    c = c.replace(/^주\s+/, '(주)');
+    return c;
+  }
+  function parseText(raw) {
+    const text = String(raw || '').replace(/\r/g, '');
+    const out = { name: '', title: '', company: '', phone: '', tel: '', email: '', address: '', memo: '' };
+    if (!text.trim()) return out;
+    const rawLines = text.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+    const flat = text.replace(/\n+/g, ' ').replace(/[ \t]+/g, ' ');
+
+    const em = flat.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+    if (em) out.email = em[0].replace(/[.,;]+$/, '');
+
+    const mob = flat.match(/(?:\+?82[-\s.]?10|010|01[1-9])[-\s.)]*\d{3,4}[-\s.]*\d{4}/);
+    if (mob) out.phone = normPhone(mob[0]);
+    const telRe = /(?:0\d{1,2}|050\d|\+?82[-\s.]?\d{1,2})[-\s.)]*\d{3,4}[-\s.]*\d{4}/g;
+    let mm;
+    while ((mm = telRe.exec(flat))) {
+      const c = normPhone(mm[0]);
+      if (!c || c === out.phone) continue;
+      if (/^01[016789]/.test(c)) { if (!out.phone) out.phone = c; continue; }
+      if (!out.tel) out.tel = c;
+    }
+
+    // 주소
+    let addr = '';
+    for (const ln of rawLines) {
+      const am = ln.match(/(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)[^\n]{2,44}/);
+      if (am) { addr = am[0]; break; }
+    }
+    if (!addr) {
+      const am2 = flat.match(/[가-힣A-Za-z0-9]+(?:로|길)\s*\d+(?:-\d+)?(?:\s*\([^)]+\))?/);
+      if (am2) addr = am2[0];
+    }
+    if (addr) {
+      addr = addr.replace(/\s*(?:\+?82[-\s.]?10|0\d{1,2})[-\s.)]*\d{3,4}[-\s.]*\d{4}.*$/, '').trim();
+      out.address = addr;
+    }
+
+    // 조각내기 (줄바꿈 · 두 칸 이상 공백 · | ｜ • /)
+    const segs = [];
+    for (const ln of rawLines) {
+      ln.split(/\s{2,}|\t+|\s*[|｜•\/]\s*/).forEach((p) => {
+        const s = p.replace(/^[\s\-–—:·.]+|[\s\-–—:·.]+$/g, '').trim();
+        if (s) segs.push(s);
+      });
+    }
+    const skipRe = /@|https?:|www\.|\.com|\.co\.kr|\.kr\b|\.net\b/i;
+    const labelRe = /^(M|T|P|F|H\.?P|TEL|FAX|Mobile|Mob|Phone|E-?mail|Email|Address|Addr)\.?\s*[:.]?\s*/i;
+    const phoneRe = /(?:\+?82[-\s.]?10|0\d{1,2}|\+?82)[-\s.)]*\d{3,4}[-\s.]*\d{4}/g;
+
+    for (const seg0 of segs) {
+      const seg = seg0.trim();
+      if (!seg) continue;
+      if (skipRe.test(seg)) continue;
+      const core = seg.replace(labelRe, '');
+      const noPhone = core.replace(phoneRe, '').replace(/[\s\-–—:·.,()+]/g, '');
+      if (!noPhone) continue; // 전화번호만 있는 조각
+      if (out.address && out.address.indexOf(seg) >= 0) continue;
+
+      const tm = seg.match(TITLE_RE);
+      if (tm) {
+        if (!out.title) out.title = tm[0];
+        const rest = seg.replace(tm[0], '').replace(/[()[\]{}·,|]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (rest) {
+          const words = rest.split(' ');
+          const last = words[words.length - 1];
+          const lastIsName = /^[가-힣]{2,4}$/.test(last) && !CO_RE.test(last) && !TITLE_RE.test(last);
+          if (lastIsName && words.length >= 2) {
+            if (!out.name) out.name = last;
+            if (!out.company) out.company = normalizeCompany(words.slice(0, -1).join(' '));
+          } else if (lastIsName) {
+            if (!out.name) out.name = last;
+          } else if (!out.company) {
+            out.company = normalizeCompany(rest);
+          }
+        }
+        continue;
+      }
+
+      if (CO_RE.test(seg)) { if (!out.company) out.company = normalizeCompany(seg); continue; }
+      if (!out.name && /^[가-힣]{2,4}$/.test(core)) { out.name = core; continue; }
+      if (!out.name && /^[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2}$/.test(core)) { out.name = core; continue; }
+      if (!out.company && core.length >= 3 && core.length <= 40 &&
+          !/^(안녕|감사|문의|연락|부탁|드립|주소|전화|휴대|이메일|메일|성명|이름)/.test(core)) {
+        out.company = normalizeCompany(core);
+      }
+    }
+    return out;
+  }
+
+  // 자동으로 채운 칸은 다시 읽었을 때 새 값으로 바꿀 수 있게 추적
+  const FIELD_MAP = { name: 'fName', title: 'fTitle', company: 'fCompany', phone: 'fPhone', tel: 'fTel', email: 'fEmail', address: 'fAddr', memo: 'fMemo' };
+  const autoFields = new Set();
+  for (const id of Object.values(FIELD_MAP)) {
+    $(id).addEventListener('input', () => { autoFields.delete($(id)); });
+  }
+  function applyParsed(p) {
+    let filled = 0;
+    for (const [k, id] of Object.entries(FIELD_MAP)) {
+      const v = p[k];
+      if (!v) continue;
+      const el = $(id);
+      if (!el.value.trim() || autoFields.has(id)) {
+        if (el.value.trim() !== v) { el.value = v; autoFields.add(id); filled++; }
+      }
+    }
+    return filled;
+  }
+  $('parsePasteBtn').addEventListener('click', () => {
+    const raw = $('pasteInput').value;
+    if (!raw.trim()) { toast('먼저 문구를 붙여넣어 주세요.'); return; }
+    const p = parseText(raw);
+    const filled = applyParsed(p);
+    if (filled > 0) toast(filled + '개 칸을 자동으로 채웠습니다.');
+    else toast('나눌 수 있는 항목을 찾지 못했습니다. 직접 적어 주세요.');
+  });
+
+  // ---------- 저장 + .vcf ----------
+  function clearForm() {
+    editingId = null;
+    for (const id of Object.values(FIELD_MAP)) $(id).value = '';
+    autoFields.clear();
+    $('pasteInput').value = '';
+    clearPhoto();
+    setOcrMessage('처음 한 번은 한국어 글자 데이터를 내려받느라 몇 초 걸립니다(인터넷 필요).');
+  }
+  $('clearFormBtn').addEventListener('click', () => {
+    clearForm();
+    toast('입력을 비웠습니다.');
+  });
+
+  let editingId = null;
+
+  function loadContacts() {
+    if (contactsCache) return contactsCache;
+    const list = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf(LS.rc) === 0) {
+          try {
+            const o = JSON.parse(localStorage.getItem(k));
+            if (o && o.id) list.push(o);
+          } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')) || String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
+    contactsCache = list;
+    return list;
+  }
+  function saveContact(c) {
+    localStorage.setItem(LS.rc + c.id, JSON.stringify(c));
+    contactsCache = null;
+  }
+  function deleteContact(id) {
+    try { localStorage.removeItem(LS.rc + id); } catch (e) {}
+    contactsCache = null;
+  }
+  function newId() {
+    return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function collectForm() {
+    const name = $('fName').value.trim();
+    const company = $('fCompany').value.trim();
+    if (!name && !company) { toast('이름이나 회사명 중 하나는 적어 주세요.'); return null; }
+    const existing = editingId ? loadContacts().find((x) => x.id === editingId) : null;
+    return {
+      id: editingId || newId(),
+      name: name || company,
+      title: $('fTitle').value.trim(),
+      company: company,
+      phone: $('fPhone').value.trim(),
+      tel: $('fTel').value.trim(),
+      email: $('fEmail').value.trim(),
+      address: $('fAddr').value.trim(),
+      memo: $('fMemo').value.trim(),
+      photo: pendingPhotoThumb || (existing ? existing.photo : '') || '',
+      createdAt: existing ? existing.createdAt : new Date().toISOString().slice(0, 10)
+    };
+  }
+  function persistCard(obj) {
+    try {
+      saveContact(obj);
+      return true;
+    } catch (e) {
+      try {
+        const slim = Object.assign({}, obj, { photo: '' });
+        saveContact(slim);
+        toast('저장 공간이 부족해 사진 없이 연락처만 저장했습니다.');
+        return true;
+      } catch (e2) {
+        toast('저장 공간이 부족합니다. 오래된 명함 사진을 정리해 주세요.');
+        return false;
+      }
+    }
+  }
+  function showReplyLast() {
+    if (lastSaved && lastSaved.name) {
+      $('replyLastBtn').hidden = false;
+      $('replyLastBtn').textContent = '방금 받은 ' + lastSaved.name + '님께 내 명함 바로 보내기';
+    } else {
+      $('replyLastBtn').hidden = true;
+    }
+  }
+  $('saveVcfBtn').addEventListener('click', () => {
+    const obj = collectForm();
+    if (!obj) return;
+    if (!persistCard(obj)) return;
+    downloadText(safeFileName(obj.name) + '.vcf', makeVcard(obj), 'text/vcard;charset=utf-8');
+    lastSaved = obj;
+    clearForm();
+    showReplyLast();
+    renderList();
+    toast(obj.name + '님 저장 완료 · .vcf를 내려받았습니다. 알림을 누르면 연락처에 들어갑니다.');
+  });
+  $('replyLastBtn').addEventListener('click', () => {
+    if (!lastSaved) return;
+    currentTarget = lastSaved;
+    updateActionLinks();
+    switchTab('viewMy');
+    toast(lastSaved.name + '님께 보낼 문자·메일 주소를 채웠습니다.');
+  });
+
+  // ---------- 저장한 명함 목록 ----------
+  function renderList() {
+    const all = loadContacts();
+    const q = $('searchInput').value.trim().toLowerCase();
+    const filtered = all.filter((c) => {
+      if (!q) return true;
+      const hay = [c.name, c.title, c.company, c.phone, c.tel, c.email, c.address, c.memo].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    $('listCount').textContent = all.length
+      ? (q ? filtered.length + '장 / 전체 ' + all.length + '장' : '저장한 명함 ' + all.length + '장')
+      : '0장';
+
+    const box = $('contactList');
+    box.innerHTML = '';
+
+    if (!all.length) {
+      const d = document.createElement('div');
+      d.className = 'empty';
+      d.innerHTML = '아직 저장한 명함이 없습니다.<br>위에서 <b>명함 사진 찍기</b>로 찍거나 <b>텍스트를 붙여넣어</b> 추가해 보세요.<br>저장한 명함은 이 휴대폰 안에만 보관됩니다.';
+      box.appendChild(d);
+      return;
+    }
+    if (!filtered.length) {
+      const d = document.createElement('div');
+      d.className = 'empty';
+      d.textContent = '검색어에 맞는 명함이 없습니다.';
+      box.appendChild(d);
+      return;
+    }
+
+    filtered.forEach((c) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'item';
+
+      const thumb = document.createElement('span');
+      thumb.className = 'thumb';
+      if (c.photo) {
+        const im = document.createElement('img');
+        im.src = c.photo;
+        im.alt = '';
+        thumb.appendChild(im);
+      } else {
+        thumb.textContent = (c.name || '?').slice(0, 1);
+      }
+
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      const line1 = document.createElement('span');
+      line1.className = 'name-line';
+      const nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = c.name || '';
+      line1.appendChild(nm);
+      if (c.title) {
+        const tl = document.createElement('span');
+        tl.className = 'tl';
+        tl.textContent = c.title;
+        line1.appendChild(tl);
+      }
+      const sub = document.createElement('span');
+      sub.className = 'sub';
+      sub.textContent = [c.company, c.phone || c.tel || c.email].filter(Boolean).join(' · ');
+      meta.appendChild(line1);
+      meta.appendChild(sub);
+
+      const go = document.createElement('span');
+      go.className = 'go';
+      go.textContent = '›';
+
+      row.appendChild(thumb);
+      row.appendChild(meta);
+      row.appendChild(go);
+      row.addEventListener('click', () => openDetail(c));
+      box.appendChild(row);
+    });
+  }
+  $('searchInput').addEventListener('input', renderList);
+
+  // ---------- 전체 내보내기 / 가져오기 ----------
+  function csvCell(v) {
+    const s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCsv(list) {
+    const head = ['이름', '직함', '회사', '휴대폰', '유선·팩스', '이메일', '주소', '메모', '등록일'];
+    const rows = list.map((c) => [c.name, c.title, c.company, c.phone, c.tel, c.email, c.address, c.memo, c.createdAt].map(csvCell).join(','));
+    return '\ufeff' + [head.join(',')].concat(rows).join('\r\n') + '\r\n';
+  }
+  $('exportVcfBtn').addEventListener('click', () => {
+    const all = loadContacts();
+    if (!all.length) { toast('내보낼 명함이 없습니다.'); return; }
+    downloadText('한국농수산TV_명함_' + all.length + '장.vcf', all.map((c) => makeVcard(c)).join(''), 'text/vcard;charset=utf-8');
+    toast(all.length + '장을 .vcf 파일로 내보냈습니다.');
+  });
+  $('exportCsvBtn').addEventListener('click', () => {
+    const all = loadContacts();
+    if (!all.length) { toast('내보낼 명함이 없습니다.'); return; }
+    downloadText('한국농수산TV_명함_' + all.length + '장.csv', toCsv(all), 'text/csv;charset=utf-8');
+    toast(all.length + '장을 .csv 파일로 내보냈습니다.');
+  });
+
+  function decodeQP(str) {
+    try {
+      const hex = str.replace(/=\r?\n/g, '').replace(/=([0-9A-F]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+      const bytes = new Uint8Array(hex.length);
+      for (let i = 0; i < hex.length; i++) bytes[i] = hex.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { return str; }
+  }
+  function parseVcfFile(raw) {
+    const unfolded = String(raw || '').replace(/\r?\n[ \t]/g, '');
+    const blocks = unfolded.split(/BEGIN:VCARD/i).slice(1);
+    const results = [];
+    for (const blk of blocks) {
+      const lines = blk.split(/\r?\n/);
+      let fn = '', org = '', title = '', phone = '', tel = '', email = '', addr = '', memo = '';
+      for (const ln of lines) {
+        const idx = ln.indexOf(':');
+        if (idx < 0) continue;
+        const left = ln.slice(0, idx);
+        const leftU = left.toUpperCase();
+        let val = ln.slice(idx + 1).trim();
+        if (!val) continue;
+        if (leftU.indexOf('QUOTED-PRINTABLE') >= 0) val = decodeQP(val);
+        val = val.replace(/\\n/gi, ' ').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\\\/g, '\\');
+        let nameU = leftU.split(';')[0];
+        if (nameU.indexOf('.') >= 0) nameU = nameU.slice(nameU.lastIndexOf('.') + 1);
+        const props = leftU;
+        if (nameU === 'FN') fn = val;
+        else if (nameU === 'ORG') org = val.split(';')[0].trim();
+        else if (nameU === 'TITLE') title = val;
+        else if (nameU === 'TEL') {
+          if (props.indexOf('CELL') >= 0 || /^01[016789]/.test(cleanPhone(val)) || /^\+8210/.test(cleanPhone(val))) {
+            if (!phone) phone = val;
+          } else if (!tel) tel = val;
+        } else if (nameU === 'EMAIL') { if (!email) email = val; }
+        else if (nameU === 'ADR') {
+          const parts = val.split(';').map((s) => s.trim()).filter(Boolean);
+          if (parts.length && !addr) addr = parts.join(' ');
+        } else if (nameU === 'NOTE') { if (!memo) memo = val.slice(0, 200); }
+      }
+      if (!fn && !org && !phone && !tel && !email) continue;
+      results.push({
+        name: fn || org || phone || tel || email,
+        title: title, company: org, phone: phone, tel: tel,
+        email: email, address: addr, memo: memo, photo: ''
+      });
+    }
+    return results;
+  }
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], cur = '', q = false;
+    const s = String(text || '').replace(/^\ufeff/, '');
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (q) {
+        if (ch === '"') {
+          if (s[i + 1] === '"') { cur += '"'; i++; } else q = false;
+        } else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; }
+      else if (ch === '\r') { /* skip */ }
+      else cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter((r) => r.some((x) => String(x).trim() !== ''));
+  }
+  const CSV_HEAD = {
+    '이름': 'name', '성명': 'name', 'name': 'name', 'full name': 'name',
+    '직함': 'title', '직책': 'title', 'title': 'title', 'position': 'title',
+    '회사': 'company', '회사명': 'company', '소속': 'company', 'company': 'company', 'organization': 'company',
+    '휴대폰': 'phone', '휴대전화': 'phone', '전화': 'phone', 'phone': 'phone', 'mobile': 'phone', 'cell': 'phone',
+    '유선·팩스': 'tel', '유선': 'tel', '팩스': 'tel', 'tel': 'tel', 'fax': 'tel', 'work': 'tel',
+    '이메일': 'email', '메일': 'email', 'email': 'email', 'e-mail': 'email',
+    '주소': 'address', 'address': 'address',
+    '메모': 'memo', 'note': 'memo', 'memo': 'memo',
+    '등록일': 'createdAt', 'createdat': 'createdAt'
+  };
+  function parseCsvContacts(text) {
+    const rows = parseCsv(text);
+    if (!rows.length) return [];
+    const header = rows[0].map((h) => String(h).trim().toLowerCase());
+    const isHeader = header.some((h) => CSV_HEAD[h]);
+    const keys = ['name', 'title', 'company', 'phone', 'tel', 'email', 'address', 'memo', 'createdAt'];
+    const map = [];
+    if (isHeader) {
+      header.forEach((h, i) => { const k = CSV_HEAD[h]; if (k) map.push([i, k]); });
+    } else {
+      keys.forEach((k, i) => map.push([i, k]));
+    }
+    const out = [];
+    for (let r = isHeader ? 1 : 0; r < rows.length; r++) {
+      const row = rows[r];
+      const o = {};
+      for (const [i, k] of map) o[k] = String(row[i] == null ? '' : row[i]).trim();
+      if (!o.name && !o.company && !o.phone && !o.email) continue;
+      o.name = o.name || o.company || o.phone || o.email;
+      out.push(o);
+    }
+    return out;
+  }
+  function importContacts(parsed, label) {
+    if (!parsed.length) { toast(label + '에서 연락처를 찾지 못했습니다.'); return; }
+    const existing = loadContacts();
+    const seenPhones = new Set(existing.map((x) => cleanPhone(x.phone || x.tel)).filter(Boolean));
+    const seenEmails = new Set(existing.map((x) => (x.email || '').toLowerCase()).filter(Boolean));
+    let added = 0, skipped = 0;
+    parsed.forEach((c) => {
+      const cp = cleanPhone(c.phone || c.tel);
+      const ce = (c.email || '').toLowerCase();
+      if ((cp && seenPhones.has(cp)) || (ce && seenEmails.has(ce))) { skipped++; return; }
+      const obj = {
+        id: newId(),
+        name: c.name || '', title: c.title || '', company: c.company || '',
+        phone: c.phone || '', tel: c.tel || '', email: c.email || '',
+        address: c.address || '', memo: c.memo || '', photo: c.photo || '',
+        createdAt: c.createdAt || new Date().toISOString().slice(0, 10)
+      };
+      try {
+        saveContact(obj);
+        if (cp) seenPhones.add(cp);
+        if (ce) seenEmails.add(ce);
+        added++;
+      } catch (e) {}
+    });
+    renderList();
+    toast(added + '명 추가 완료' + (skipped ? ' (중복 ' + skipped + '명 제외)' : ''));
+  }
+  $('importVcfInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { importContacts(parseVcfFile(r.result), '.vcf 파일'); e.target.value = ''; };
+    r.readAsText(file);
+  });
+  $('importCsvInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { importContacts(parseCsvContacts(r.result), '.csv 파일'); e.target.value = ''; };
+    r.readAsText(file);
+  });
+
+  // ---------- 명함 상세 시트 ----------
+  function closeSheet() { $('sheetBg').classList.remove('open'); }
+  $('sheetBg').addEventListener('click', (e) => { if (e.target === $('sheetBg')) closeSheet(); });
+  function addFact(parent, label, value) {
+    if (!value) return;
+    const d = document.createElement('div');
+    d.className = 'fact';
+    const k = document.createElement('div');
+    k.className = 'k';
+    k.textContent = label;
+    const v = document.createElement('div');
+    v.className = 'v';
+    v.textContent = value;
+    d.appendChild(k);
+    d.appendChild(v);
+    parent.appendChild(d);
+  }
+  function smsHref(num, body) {
+    const ua = navigator.userAgent || '';
+    const sep = /iPhone|iPad|iPod/i.test(ua) ? '&' : '?';
+    return 'sms:' + (num || '') + sep + 'body=' + encodeURIComponent(body);
+  }
+  function mailHref(email, subject, body) {
+    return 'mailto:' + encodeURIComponent(email || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function openDetail(c) {
+    const body = $('sheetBody');
+    body.innerHTML = '';
+
+    const head = document.createElement('div');
+    head.className = 'sheet-head';
+    const h3 = document.createElement('h3');
+    h3.textContent = (c.name || '') + (c.title ? ' ' + c.title : '');
+    const xBtn = document.createElement('button');
+    xBtn.type = 'button';
+    xBtn.className = 'ghost';
+    xBtn.textContent = '닫기';
+    xBtn.addEventListener('click', closeSheet);
+    head.appendChild(h3);
+    head.appendChild(xBtn);
+    body.appendChild(head);
+
+    if (c.photo) {
+      const im = document.createElement('img');
+      im.className = 'sheet-photo';
+      im.src = c.photo;
+      im.alt = c.name || '명함 사진';
+      body.appendChild(im);
+    }
+
+    const replyBtn = document.createElement('button');
+    replyBtn.type = 'button';
+    replyBtn.className = 'primary full';
+    replyBtn.textContent = (c.name || '이분') + '님께 내 최신 명함 보내기';
+    replyBtn.addEventListener('click', () => {
+      currentTarget = c;
+      closeSheet();
+      updateActionLinks();
+      switchTab('viewMy');
+      toast(c.name + '님께 보낼 문자·메일 주소를 채웠습니다.');
+    });
+    body.appendChild(replyBtn);
+
+    const my = getMy();
+    const num = cleanPhone(c.phone || c.tel);
+    const sig = mySignatureText(c);
+
+    const grid = document.createElement('div');
+    grid.className = 'btn-grid';
+    if (num) {
+      const callA = document.createElement('a');
+      callA.className = 'btn';
+      callA.href = 'tel:' + num;
+      callA.textContent = '전화 걸기';
+      grid.appendChild(callA);
+    }
+    const smsA = document.createElement('a');
+    smsA.className = 'btn green';
+    smsA.href = smsHref(num, sig);
+    smsA.textContent = '문자 보내기';
+    grid.appendChild(smsA);
+    if (c.email) {
+      const mailA = document.createElement('a');
+      mailA.className = 'btn';
+      mailA.href = mailHref(c.email, my.name + ' (' + my.org + ') 연락처입니다', sig);
+      mailA.textContent = '메일 보내기';
+      grid.appendChild(mailA);
+    }
+    const vcfBtn = document.createElement('button');
+    vcfBtn.type = 'button';
+    vcfBtn.textContent = '연락처(.vcf) 저장';
+    vcfBtn.addEventListener('click', () => {
+      downloadText(safeFileName(c.name) + '.vcf', makeVcard(c), 'text/vcard;charset=utf-8');
+      toast(c.name + '님 .vcf를 내려받았습니다.');
+    });
+    grid.appendChild(vcfBtn);
+    body.appendChild(grid);
+
+    const info = document.createElement('div');
+    info.style.marginTop = '12px';
+    addFact(info, '회사 · 기관', c.company);
+    addFact(info, '직함', c.title);
+    addFact(info, '휴대폰', c.phone);
+    addFact(info, '유선 · 팩스', c.tel);
+    addFact(info, '이메일', c.email);
+    addFact(info, '주소', c.address);
+    addFact(info, '메모', c.memo);
+    addFact(info, '등록일', c.createdAt);
+    body.appendChild(info);
+
+    const foot = document.createElement('div');
+    foot.className = 'btn-grid';
+    foot.style.marginTop = '14px';
+
+    const edBtn = document.createElement('button');
+    edBtn.type = 'button';
+    edBtn.textContent = '수정';
+    edBtn.addEventListener('click', () => {
+      editingId = c.id;
+      $('fName').value = c.name || '';
+      $('fTitle').value = c.title || '';
+      $('fCompany').value = c.company || '';
+      $('fPhone').value = c.phone || '';
+      $('fTel').value = c.tel || '';
+      $('fEmail').value = c.email || '';
+      $('fAddr').value = c.address || '';
+      $('fMemo').value = c.memo || '';
+      autoFields.clear();
+      if (c.photo) {
+        pendingPhotoThumb = c.photo;
+        $('photoPreviewImg').src = c.photo;
+        $('photoPreviewWrap').classList.add('show');
+        $('photoActions').hidden = false;
+        $('removePhotoBtn').textContent = '사진 빼기';
+      } else {
+        pendingPhotoThumb = '';
+        $('photoPreviewWrap').classList.remove('show');
+        $('photoActions').hidden = true;
+      }
+      closeSheet();
+      switchTab('viewGet');
+      toast('내용을 고친 뒤 「저장」을 눌러 주세요.');
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'danger';
+    delBtn.textContent = '삭제';
+    let armed = false;
+    delBtn.addEventListener('click', () => {
+      if (!armed) { armed = true; delBtn.textContent = '한 번 더 누르면 삭제'; return; }
+      deleteContact(c.id);
+      if (currentTarget && currentTarget.id === c.id) { currentTarget = null; updateActionLinks(); }
+      if (lastSaved && lastSaved.id === c.id) { lastSaved = null; showReplyLast(); }
+      closeSheet();
+      renderList();
+      toast('삭제했습니다.');
+    });
+    foot.appendChild(edBtn);
+    foot.appendChild(delBtn);
+    body.appendChild(foot);
+
+    $('sheetBg').classList.add('open');
+  }
+
+  // ---------- 홈 화면에 설치 ----------
+  let deferredInstall = null;
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function showInstallBanner() {
+    if (isStandalone()) return;
+    if (!deferredInstall) return;
+    try { if (localStorage.getItem(LS.installDismissed) === '1') return; } catch (e) {}
+    $('installBanner').hidden = false;
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    showInstallBanner();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstall = null;
+    $('installBanner').hidden = true;
+    $('installGuide').hidden = true;
+    toast('홈 화면에 설치했습니다.');
+  });
+  $('installBtn').addEventListener('click', async () => {
+    if (!deferredInstall) { $('installGuide').hidden = false; return; }
+    const ev = deferredInstall;
+    deferredInstall = null;
+    $('installBanner').hidden = true;
+    try {
+      await ev.prompt();
+      const choice = await ev.userChoice;
+      if (choice && choice.outcome === 'accepted') toast('홈 화면에 설치했습니다.');
+    } catch (e) {}
+  });
+  $('installCloseBtn').addEventListener('click', () => {
+    $('installBanner').hidden = true;
+    try { localStorage.setItem(LS.installDismissed, '1'); } catch (e) {}
+  });
+  $('installGuideBtn').addEventListener('click', () => {
+    $('installGuide').hidden = !$('installGuide').hidden;
+  });
+  $('installGuideClose').addEventListener('click', () => { $('installGuide').hidden = true; });
+
+  // ---------- service worker (/card/ 안에서만) ----------
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: '/card/' }).catch(() => {});
+    });
+  }
+
+  // ---------- Boot ----------
+  syncChips();
+  preloadQrs();
+  syncMyEditInputs();
+  updateActionLinks();
+  showReplyLast();
+  renderList();
+  drawCard();
+  setOcrMessage('처음 한 번은 한국어 글자 데이터를 내려받느라 몇 초 걸립니다(인터넷 필요).');
+  if (isStandalone()) $('installGuideBtn').hidden = true;
+})();
+</script>
+</body>
+</html>
